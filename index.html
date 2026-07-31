@@ -532,7 +532,8 @@ function addMeses(dt,n){ const r=new Date(dt); r.setMonth(r.getMonth()+n); retur
 
 function calcular(m){
   const entrada = d(m.entrada);
-  const renov = addMeses(entrada, PROGRAMAS[m.programa].ciclo);
+  const cfgProg = PROGRAMAS[m.programa] || { ciclo: 12 };
+  const renov = addMeses(entrada, cfgProg.ciclo);
   const restam = Math.round((renov-HOJE)/DIA);
   const totalDias = Math.round((renov-entrada)/DIA);
   const decorrido = Math.min(100, Math.max(0, Math.round(((HOJE-entrada)/DIA/totalDias)*100)));
@@ -758,24 +759,24 @@ async function entrar(){
     if(!j.ok) throw new Error(j.erro || 'senha incorreta');
     PAPEL = j.papel;
     SENHA_ATUAL = senha;
+    carregar(j);
+    if(!DADOS.length) throw new Error('A planilha respondeu, mas veio sem alunos. Rode "Consolidar agora" na planilha-banco.');
     document.getElementById('login').classList.add('saindo');
-    await espera(220);
+    await espera(200);
     document.getElementById('login').classList.add('hidden');
     document.getElementById('app').classList.remove('hidden');
-    esqueleto(true);
-    await espera(60);          /* deixa o esqueleto aparecer antes de travar a thread */
-    carregar(j);
     const b = document.getElementById('papel');
     b.textContent = ehAdmin() ? 'Administrador' : 'Equipe';
     b.className = 'papel' + (ehAdmin() ? ' adm' : '');
-    iniciar();
-    esqueleto(false);
     document.querySelector('.layout').classList.add('entrou');
+    iniciar();
   }catch(e){
-    erro.textContent = e.message === 'Failed to fetch'
-      ? 'Não consegui falar com a planilha. Verifique a conexão e a publicação do script.'
-      : 'Senha incorreta';
+    erro.textContent =
+      e.message === 'Failed to fetch' ? 'Não consegui falar com a planilha. Verifique a conexão e a publicação do script.'
+      : /senha|autoriz/i.test(e.message) ? 'Senha incorreta'
+      : 'Erro ao montar a tela: ' + e.message;
     erro.classList.remove('hidden');
+    console.error(e);
   }finally{
     btn.disabled = false; btn.textContent = 'Entrar';
   }
@@ -815,7 +816,7 @@ function carregar(j){
     if(p && !PROGRAMAS[p]) PROGRAMAS[p] = { ciclo: num(m.CICLO_MESES) || 12 };
   });
 
-  PESSOAS = (j.alunos || []).map(a => ({
+  PESSOAS = (j.alunos || []).filter(a => txt(a.MATRICULA) && txt(a.NOME)).map(a => ({
     cpf: txt(a.MATRICULA),
     cpfReal: txt(a.CPF).replace(/\D/g,'').length === 11 ? txt(a.CPF).replace(/\D/g,'') : '',
     cpfMasc: /\*/.test(txt(a.CPF)) ? txt(a.CPF) : '',
@@ -830,7 +831,7 @@ function carregar(j){
     nicho: '', cidade: '', uf: ''
   }));
 
-  MATRICULAS = (j.matriculas || []).map(m => ({
+  MATRICULAS = (j.matriculas || []).filter(m => txt(m.MATRICULA) && txt(m.PROGRAMA)).map(m => ({
     cpf: txt(m.MATRICULA),
     programa: txt(m.PROGRAMA),
     turma: txt(m.TURMA),
