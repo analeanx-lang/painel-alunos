@@ -529,12 +529,12 @@ button,input,select{font-family:inherit;font-size:inherit}
   <header class="top">
     <button class="logo" onclick="limpar()">GH MEMBERS</button>
     <div class="abas">
-      <button class="aba on" id="abaAlunos" onclick="verAba('alunos')">Alunos</button>
-      <button class="aba" id="abaTurmas" onclick="verAba('turmas')">Turmas</button>
+      <button class="aba on" id="abaTurmas" onclick="verAba('turmas')">Início</button>
+      <button class="aba" id="abaAlunos" onclick="verAba('alunos')">Alunos</button>
     </div>
     <div class="searchbox">
       <svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.8-3.8"/></svg>
-      <input id="q" type="search" placeholder="Buscar por nome, telefone ou matrícula" oninput="render()">
+      <input id="q" type="search" placeholder="Buscar por nome, telefone ou matrícula" oninput="aoBuscar()">
     </div>
     <div class="topmeta" id="topmeta"></div>
     <button class="avisobtn hidden" id="btnAviso" onclick="verAvisos()" aria-label="Ver avisos">
@@ -1049,6 +1049,7 @@ async function entrar(){
     b.className = 'papel' + (ehAdmin() ? ' adm' : '');
     document.querySelector('.layout').classList.add('entrou');
     iniciar();
+    verAba('turmas');
   }catch(e){
     erro.textContent =
       e.message === 'Failed to fetch' ? 'Não consegui falar com a planilha. Verifique a conexão e a publicação do script.'
@@ -1240,7 +1241,7 @@ function setFin(s){
   });
   render();
 }
-function limpar(){ document.getElementById('q').value=''; sel=null; verAba('alunos'); render(); }
+function limpar(){ document.getElementById('q').value=''; sel=null; verAba('turmas'); render(); }
 function fechar(){ sel=null; render(); }
 
 function filtrados(){
@@ -1289,7 +1290,14 @@ function render(){
 
 function abrir(cpf){ sel=cpf; render(); }
 
-let ABA = 'alunos';
+/* Digitar na busca joga direto na lista: procurar aluno estando
+   na home nao faria nada visivel. */
+function aoBuscar(){
+  if(document.getElementById('q').value.trim() && ABA !== 'alunos') verAba('alunos');
+  render();
+}
+
+let ABA = 'turmas';
 function verAba(qual){
   ABA = qual;
   document.getElementById('abaAlunos').classList.toggle('on', qual==='alunos');
