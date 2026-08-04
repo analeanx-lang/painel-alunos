@@ -187,7 +187,44 @@ button,input,select{font-family:inherit;font-size:inherit}
 .avisobtn:hover{border-color:var(--danger)}
 .avisobtn svg{width:13px;height:13px;stroke:currentColor;fill:none;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
 .avisobtn span{font-weight:600}
-.layout{display:grid;grid-template-columns:340px 1fr;height:calc(100vh - 53px)}
+.layout{display:flex;flex-direction:column;height:calc(100vh - 53px);min-height:0}
+
+/* Filtros em barra horizontal: a coluna lateral roubava metade da
+   largura util e a ficha nao mora mais ao lado. */
+.filtrobar{display:flex;align-items:center;gap:10px;flex-wrap:wrap;
+  padding:11px 20px;border-bottom:1px solid var(--line-soft);background:var(--panel)}
+.filtrobar select{padding:6px 10px;border-radius:var(--r);background:var(--panel-2);
+  border:1px solid var(--line);color:var(--text-2);font-size:12.5px;max-width:210px}
+.filtrobar select:focus{outline:none;border-color:var(--brass-dim)}
+.fgrupo{display:flex;align-items:center;gap:7px}
+.fgrupo > span{font-size:10px;letter-spacing:1.3px;text-transform:uppercase;color:var(--muted-2)}
+.limpafiltro{background:none;border:none;color:var(--muted-2);font-size:11.5px;
+  letter-spacing:.8px;text-transform:uppercase;cursor:pointer;padding:4px 2px}
+.limpafiltro:hover{color:var(--brass)}
+.contagem{margin-left:auto;font-size:11px;letter-spacing:1.5px;text-transform:uppercase;color:var(--muted-2)}
+
+.tabelawrap{flex:1;min-height:0;overflow-y:auto}
+.arow{display:grid;grid-template-columns:minmax(0,2.3fr) minmax(0,1.7fr) 1fr .8fr 1fr .6fr .8fr;
+  gap:14px;align-items:center;padding:9px 20px;border-bottom:1px solid var(--line-soft);cursor:pointer}
+.arow:hover{background:var(--panel-2)}
+.arow.ahead{position:sticky;top:0;z-index:2;background:var(--panel);cursor:default;
+  font-size:10px;letter-spacing:1.4px;text-transform:uppercase;color:var(--muted-2);padding-top:11px;padding-bottom:11px}
+.arow.ahead:hover{background:var(--panel)}
+.acel{min-width:0}
+.anome{display:flex;align-items:center;gap:10px}
+.anometxt{min-width:0;display:flex;flex-direction:column}
+.anometxt b{font-weight:500;font-size:13.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.anometxt i{font-style:normal;font-size:11px;color:var(--muted-2);margin-top:1px}
+.aprog{font-size:12.5px;color:var(--text-2);display:flex;flex-direction:column;min-width:0}
+.aprog i{font-style:normal;font-size:11px;color:var(--muted-2);margin-top:1px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.pino{font-size:10.5px;letter-spacing:.6px;text-transform:uppercase;font-weight:600}
+.acontato{display:flex;gap:9px;align-items:center}
+.acontato a{color:var(--muted-2);display:grid;place-items:center;width:22px;height:22px;border-radius:4px}
+.acontato a svg{width:15px;height:15px;fill:currentColor}
+.acontato a.ico-ig svg{fill:none;stroke:currentColor;stroke-width:1.7}
+.acontato a:hover{color:var(--ok);background:var(--panel-3)}
+.acontato a.ico-ig:hover{color:var(--brass)}
+.detail{display:none}
 .list{border-right:1px solid var(--line);display:flex;flex-direction:column;min-height:0;background:var(--panel)}
 .filters{padding:12px;border-bottom:1px solid var(--line-soft);display:flex;flex-direction:column;gap:10px}
 .filters select{width:100%;padding:7px 10px;border-radius:var(--r);background:var(--panel-2);border:1px solid var(--line);color:var(--text-2);font-size:13px}
@@ -478,9 +515,14 @@ button,input,select{font-family:inherit;font-size:inherit}
 }
 
 @media(max-width:860px){
-  .layout{grid-template-columns:1fr;height:auto}
-  .list{border-right:none;border-bottom:1px solid var(--line)}
-  .rows{max-height:42vh}
+  .layout{height:auto}
+  .filtrobar{padding:10px 14px;gap:8px}
+  .filtrobar select{max-width:none;flex:1}
+  .fgrupo{width:100%}
+  .contagem{margin-left:0}
+  .arow{grid-template-columns:1fr auto auto;gap:8px;padding:10px 14px}
+  .arow > span:nth-child(2),.arow > span:nth-child(4),.arow > span:nth-child(6){display:none}
+  .arow.ahead{display:none}
   .detail{padding:20px 16px 50px}
   .fname{font-size:23px}
   .fhead{padding-right:40px}
@@ -508,6 +550,124 @@ button,input,select{font-family:inherit;font-size:inherit}
   .layout{opacity:1}
   .layout.entrou,.detail > .fhead,.sk{animation:none !important;opacity:1 !important}
   .spin,.skav,.sklinha,.atu.girando svg{animation-duration:2s !important}
+}
+
+/* ============================================================
+   ACABAMENTO
+   Movimento curto e discreto. Tudo abaixo de 300ms, sem quique:
+   a tela precisa parecer rapida, nao animada.
+   ============================================================ */
+
+:root{
+  --mola:cubic-bezier(.16,.84,.44,1);
+  --rapido:.14s var(--mola);
+  --medio:.22s var(--mola);
+}
+
+/* barra de rolagem discreta, no tom do painel */
+*{scrollbar-width:thin;scrollbar-color:var(--line) transparent}
+*::-webkit-scrollbar{width:9px;height:9px}
+*::-webkit-scrollbar-track{background:transparent}
+*::-webkit-scrollbar-thumb{background:var(--line);border-radius:5px;
+  border:2px solid var(--bg);background-clip:padding-box}
+*::-webkit-scrollbar-thumb:hover{background:var(--panel-3);background-clip:padding-box}
+
+/* foco visivel sem o retangulo duro do navegador */
+:focus-visible{outline:none;box-shadow:0 0 0 1px var(--bg),0 0 0 3px var(--brass-dim);border-radius:var(--r)}
+
+/* ---------- entrada dos elementos ---------- */
+@keyframes surge{from{opacity:0;transform:translateY(7px)}to{opacity:1;transform:none}}
+@keyframes anel{from{opacity:0;transform:scale(.86) rotate(-25deg)}to{opacity:1;transform:none}}
+
+.arow:not(.ahead){opacity:0;animation:surge .3s var(--mola) forwards}
+.pcard{opacity:0;animation:surge .34s var(--mola) forwards}
+.pcirc{opacity:0;animation:anel .4s var(--mola) forwards}
+.tprow:not(.tphead){opacity:0;animation:surge .26s var(--mola) forwards}
+.kpicel{opacity:0;animation:surge .3s var(--mola) forwards}
+.kpicel:nth-child(1){animation-delay:20ms}  .kpicel:nth-child(2){animation-delay:55ms}
+.kpicel:nth-child(3){animation-delay:90ms}  .kpicel:nth-child(4){animation-delay:125ms}
+.kpicel:nth-child(5){animation-delay:160ms} .kpicel:nth-child(6){animation-delay:195ms}
+.hero{opacity:0;animation:surge .4s var(--mola) forwards}
+.tprow:nth-child(2){animation-delay:30ms}  .tprow:nth-child(3){animation-delay:60ms}
+.tprow:nth-child(4){animation-delay:90ms}  .tprow:nth-child(5){animation-delay:120ms}
+.tprow:nth-child(6){animation-delay:150ms} .tprow:nth-child(7){animation-delay:180ms}
+
+/* ---------- linhas da tabela ---------- */
+.arow{position:relative;transition:background var(--rapido)}
+.arow:not(.ahead)::before{content:'';position:absolute;left:0;top:0;bottom:0;width:2px;
+  background:var(--brass);transform:scaleY(0);transform-origin:center;transition:transform var(--medio)}
+.arow:not(.ahead):hover::before{transform:scaleY(1)}
+.arow:not(.ahead):active{background:var(--panel-3)}
+.anometxt b{transition:color var(--rapido)}
+.arow:hover .anometxt b{color:var(--brass)}
+
+/* ---------- avatar ---------- */
+.av{transition:border-color var(--rapido),transform var(--rapido)}
+.arow:hover .av{border-color:var(--brass-dim)}
+.av img{transition:transform .3s var(--mola)}
+.arow:hover .av img{transform:scale(1.07)}
+
+/* ---------- selos ---------- */
+.badge{transition:transform var(--rapido)}
+.arow:hover .badge{transform:translateX(1px)}
+
+/* ---------- botoes e campos ---------- */
+button,select,input,a.wa,a.ig{transition:background var(--rapido),border-color var(--rapido),
+  color var(--rapido),transform var(--rapido),box-shadow var(--rapido)}
+.chip:active,.rel:active,.atu:active,.lbtn:active,.tver:active{transform:scale(.97)}
+.chip.on{box-shadow:0 1px 8px -2px rgba(212,175,106,.4)}
+.chip.on.fin{box-shadow:0 1px 8px -2px rgba(214,106,92,.4)}
+.lbtn:hover{box-shadow:0 2px 14px -4px rgba(212,175,106,.5)}
+.searchbox input{transition:border-color var(--rapido),background var(--rapido),box-shadow var(--rapido)}
+.searchbox input:focus{box-shadow:0 0 0 3px rgba(140,116,64,.14)}
+.searchbox svg{transition:stroke var(--rapido)}
+.searchbox input:focus + svg,.searchbox:focus-within svg{stroke:var(--brass)}
+
+/* ---------- abas ---------- */
+.aba,.fabtn,.subaba{transition:color var(--rapido),background var(--rapido),border-color var(--rapido)}
+.fabtn,.subaba{position:relative}
+.fabtn::after,.subaba::after{content:'';position:absolute;left:0;right:0;bottom:-1px;height:2px;
+  background:var(--brass);transform:scaleX(0);transition:transform var(--medio)}
+.fabtn.on::after,.subaba.on::after{transform:scaleX(1)}
+.fabtn.on,.subaba.on{border-bottom-color:transparent}
+
+/* ---------- cartoes ---------- */
+.pcard,.tcard,.enr,.fin{transition:border-color var(--medio),transform var(--medio),background var(--medio)}
+.pcard:hover{transform:translateY(-2px);border-color:var(--brass-dim);background:var(--panel-2)}
+.pcard:active{transform:translateY(0)}
+.tprow{transition:background var(--rapido)}
+
+/* barras crescem em vez de aparecer prontas */
+.pbar span,.tpbar i,.finbar div,.entbar div,.rfill{
+  animation:cresce .5s var(--mola) both;transform-origin:left}
+@keyframes cresce{from{transform:scaleX(0)}to{transform:scaleX(1)}}
+
+/* ---------- ficha ---------- */
+.fichabg{animation:apaga .18s ease}
+@keyframes apaga{from{opacity:0}to{opacity:1}}
+.fichacx{box-shadow:0 24px 70px -20px rgba(0,0,0,.8),0 0 0 1px rgba(255,255,255,.02)}
+.fichacorpo > *{animation:surge .26s var(--mola) both}
+.drow{transition:background var(--rapido)}
+.drow:hover{background:var(--panel-2)}
+
+/* ---------- modal do resumo ---------- */
+.modalbg{animation:apaga .18s ease}
+.modal{animation:surge .24s var(--mola);box-shadow:0 24px 70px -20px rgba(0,0,0,.8)}
+
+/* ---------- barra do topo ---------- */
+.top{backdrop-filter:blur(8px);background:rgba(23,24,27,.9)}
+.logo{transition:opacity var(--rapido),letter-spacing var(--medio)}
+.logo:hover{opacity:.75;letter-spacing:4.6px}
+
+/* ---------- links de contato ---------- */
+.acontato a{transition:color var(--rapido),background var(--rapido),transform var(--rapido)}
+.acontato a:hover{transform:translateY(-1px)}
+
+/* ---------- respeita quem desliga movimento ---------- */
+@media(prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation-duration:.01ms !important;animation-iteration-count:1 !important;
+    transition-duration:.01ms !important}
+  .arow,.pcard,.pcirc,.tprow,.kpicel,.hero,.fichacorpo > *{opacity:1 !important}
 }
 </style>
 </head>
@@ -551,24 +711,17 @@ button,input,select{font-family:inherit;font-size:inherit}
 
   <div id="alerta" class="alerta hidden"></div>
   <div class="layout">
-    <aside class="list">
-      <div class="filters">
-        <select id="fprog" onchange="render()"></select>
-        <select id="fnicho" onchange="render()"></select>
-        <select id="fturma" onchange="render()" class="hidden"></select>
-        <div class="fgroup">
-          <div class="flab">Ciclo do contrato</div>
-          <div class="chips" id="fciclo"></div>
-        </div>
-        <div class="fgroup">
-          <div class="flab">Financeiro</div>
-          <div class="chips" id="ffin"></div>
-        </div>
-      </div>
-      <div class="listcount" id="lcount"></div>
-      <div class="rows" id="rows"></div>
-    </aside>
-    <main class="detail" id="detail"></main>
+    <div class="filtrobar">
+      <select id="fprog" onchange="render()"></select>
+      <select id="fturma" onchange="render()" class="hidden"></select>
+      <select id="fnicho" onchange="render()"></select>
+      <div class="fgrupo"><span>Ciclo</span><div class="chips" id="fciclo"></div></div>
+      <div class="fgrupo"><span>Financeiro</span><div class="chips" id="ffin"></div></div>
+      <button class="limpafiltro" onclick="limparFiltros()">Limpar</button>
+      <span class="contagem" id="lcount"></span>
+    </div>
+    <div class="tabelawrap"><div id="rows"></div></div>
+    <div class="detail hidden" id="detail"></div>
   </div>
 
   <div class="turmasview hidden" id="turmasview"></div>
@@ -1262,29 +1415,55 @@ function filtrados(){
 
 function render(){
   atualizarTurmas();
-  const lista=filtrados();
-  document.getElementById('lcount').textContent = lista.length + (lista.length===1?' aluno':' alunos');
-  document.getElementById('rows').innerHTML = lista.length ? lista.map(p=>`
-    <button class="row ${sel===p.cpf?'on':''}" onclick="abrir('${p.cpf}')">
-      <span class="av">${p.foto ? `<img src="${fotoDoDrive(p.foto,80)}" alt="" onerror="this.replaceWith(document.createTextNode('${iniciais(p.nome)}'))">` : iniciais(p.nome)}</span>
-      <span class="rowmain">
-        <span class="rowname">${p.nome}</span>
-        <span class="rowsub">${(() => {
-          const prog = document.getElementById('fprog').value;
-          const turma = document.getElementById('fturma').value;
-          if(prog && turma) return prog + ' · ' + turma;
-          if(prog) return p.matriculas.filter(m=>m.programa===prog).map(m=>prog + ' · ' + m.turma).join(' | ');
-          return (p.nicho ? p.nicho + ' · ' : '') + [...new Set(p.matriculas.map(m=>m.programa))].join(' · ');
-        })()}</span>
-      </span>
-      <span class="rowtag">
-        <span class="dot" style="background:${COR[p.tom]}"></span>
-        ${p.fin==='Atrasado' ? '<span class="atr">atraso</span>' : ''}
-        ${p.matriculas.some(m=>m.cadeira===2) ? '<span class="seg2">2ª cad.</span>' : ''}
-        ${p.foraDoGrupo && p.foraDoGrupo.length ? '<span class="semgrupo" title="Fora do grupo de WhatsApp">sem grupo</span>' : ''}
-      </span>
-    </button>`).join('')
-    : `<div style="padding:36px 20px;text-align:center;color:var(--muted-2);font-size:13px">Nenhum aluno com esses filtros.<br>Tente limpar a busca.</div>`;
+  const lista = filtrados();
+  const prog = document.getElementById('fprog').value;
+  document.getElementById('lcount').textContent =
+    lista.length + (lista.length === 1 ? ' aluno' : ' alunos');
+
+  if(!lista.length){
+    document.getElementById('rows').innerHTML =
+      `<div class="vaziot">Nenhum aluno com esses filtros.<br><span>Tente limpar a busca.</span></div>`;
+    ficha();
+    return;
+  }
+
+  document.getElementById('rows').innerHTML = `
+    <div class="arow ahead">
+      <span>Aluno</span><span>Programa · turma</span><span>Ciclo</span>
+      <span>Renova</span><span>Financeiro</span><span>Grupo</span><span>Contato</span>
+    </div>
+    ${lista.map((p, i) => {
+      /* Quando ha um programa filtrado, mostra a matricula dele;
+         senao, a mais critica, que ja vem ordenada em primeiro. */
+      const m = (prog && p.matriculas.find(x => x.programa === prog)) || p.matriculas[0];
+      const outros = p.matriculas.length - 1;
+      const wa = linkWhats(p);
+      return `
+      <div class="arow" style="animation-delay:${Math.min(i,18)*22}ms" onclick="abrir('${p.cpf}')">
+        <span class="acel anome">
+          <span class="av">${p.foto ? `<img src="${fotoDoDrive(p.foto,80)}" alt="" onerror="this.parentNode.textContent='${iniciais(p.nome)}'">` : iniciais(p.nome)}</span>
+          <span class="anometxt">
+            <b>${p.nome}</b>
+            ${p.nicho ? `<i>${p.nicho}</i>` : ''}
+          </span>
+        </span>
+        <span class="acel aprog">
+          ${m ? `${m.programa}<i>${m.turma || 'sem turma'}${outros > 0 ? ` · +${outros}` : ''}</i>` : '<i>—</i>'}
+        </span>
+        <span class="acel">${m ? `<span class="badge b-${m.tom}">${m.ciclo}</span>` : ''}</span>
+        <span class="acel mono cinza">${m && !m.semData ? br(m.renovD) : '—'}</span>
+        <span class="acel">${p.fin && p.fin !== '—' ? `<span class="badge b-${p.finTom}">${p.fin}</span>` : '<span class="cinza">—</span>'}</span>
+        <span class="acel">${p.foraDoGrupo && p.foraDoGrupo.length
+          ? `<span class="pino t-warn" title="Falta em: ${p.foraDoGrupo.join(', ')}">fora</span>`
+          : (p.nosGrupos && p.nosGrupos.length ? `<span class="pino t-ok">ok</span>` : '<span class="cinza">—</span>')}</span>
+        <span class="acel acontato" onclick="event.stopPropagation()">
+          ${wa ? `<a href="${wa}" target="_blank" rel="noopener" title="WhatsApp" aria-label="WhatsApp">
+            <svg viewBox="0 0 24 24"><path d="M12 2a10 10 0 0 0-8.6 15L2 22l5.2-1.4A10 10 0 1 0 12 2zm5.8 14.2c-.2.7-1.2 1.3-2 1.4-.5.1-1.2.1-1.9-.1-.4-.2-1-.4-1.8-.7-3.1-1.3-5.1-4.4-5.3-4.6-.1-.2-1.2-1.6-1.2-3s.7-2.1 1-2.4c.3-.3.6-.4.8-.4h.6c.2 0 .4 0 .7.5l.9 2.2c.1.2.1.4 0 .5l-.4.5-.3.4c-.1.1-.3.3-.1.6.1.3.7 1.2 1.5 1.9 1 .9 1.8 1.2 2.1 1.3.3.1.4.1.6-.1l.9-1c.2-.2.4-.2.6-.1l2 1c.3.1.5.2.5.3.1.2.1.7-.1 1.3z"/></svg></a>` : ''}
+          ${p.insta ? `<a href="${linkInsta(p.insta)}" target="_blank" rel="noopener" title="Instagram" aria-label="Instagram" class="ico-ig">
+            <svg viewBox="0 0 24 24"><rect x="2.5" y="2.5" width="19" height="19" rx="5.5"/><circle cx="12" cy="12" r="4.2"/><circle cx="17.6" cy="6.4" r="1.2" fill="currentColor" stroke="none"/></svg></a>` : ''}
+        </span>
+      </div>`;
+    }).join('')}`;
   ficha();
 }
 
@@ -1450,7 +1629,7 @@ function telaProgramas(){
     </div>
 
     <div class="pgrid">
-      ${nomes.map(n => {
+      ${nomes.map((n, i) => {
         const P = progs[n], c = contar(P.alunos);
         const nT = Object.keys(P.turmas).length;
         const vivos = P.alunos.length - c.Cancelado;
@@ -1462,13 +1641,13 @@ function telaProgramas(){
           ['Cancelado', c.Cancelado, 'off']
         ].filter(x => x[1]);
         return `
-        <button class="pcard" onclick="abrirPrograma('${n.replace(/'/g,"\\'")}')">
+        <button class="pcard" style="animation-delay:${i*45}ms" onclick="abrirPrograma('${n.replace(/'/g,"\\'")}')">
           <div class="pcardtop">
             <div>
               <div class="pnome">${n}</div>
               <div class="psub">${nT} turma${nT===1?'':'s'} · ${P.alunos.length} matrícula${P.alunos.length===1?'':'s'}</div>
             </div>
-            <div class="pcirc" style="--pct:${saude}%;--cor:${COR[cor]}"><span>${saude}<i>%</i></span></div>
+            <div class="pcirc" style="--pct:${saude}%;--cor:${COR[cor]};animation-delay:${i*45+120}ms"><span>${saude}<i>%</i></span></div>
           </div>
           <div class="pbar">
             ${partes.map(([k,v,cc]) => `<span style="flex:${v};background:${COR[cc]}" title="${k}: ${v}"></span>`).join('')}
@@ -1595,14 +1774,11 @@ function irParaAluno(cpf){
 let abaFicha = 'resumo';
 
 function ficha(){
-  const el = document.getElementById('detail');
   const p = DADOS.find(x => x.cpf === sel);
   if(!p){
-    el.innerHTML = `<div class="blank"><strong>Escolha um aluno</strong><span>A ficha abre aqui.</span></div>`;
     document.getElementById('fichamodal').classList.add('hidden');
     return;
   }
-  el.innerHTML = `<div class="blank"><strong>${p.nome}</strong><span>Ficha aberta</span></div>`;
   desenharFicha(p);
 }
 
