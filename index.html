@@ -47,21 +47,40 @@ button,input,select{font-family:inherit;font-size:inherit}
 .aba.on{background:var(--panel-3);color:var(--brass);font-weight:600}
 
 .turmasview{padding:26px 30px 60px;overflow-y:auto;height:calc(100vh - 53px)}
+.topo{display:flex;align-items:flex-end;justify-content:space-between;gap:24px;flex-wrap:wrap;margin-bottom:26px}
+.topo h1{font-family:'Archivo',sans-serif;font-size:29px;font-weight:600;letter-spacing:-.7px;line-height:1.1}
+.topsub{font-size:13px;color:var(--muted);margin-top:5px}
+.kpis{display:flex;gap:26px}
+.kpi{text-align:right}
+.kpi b{display:block;font-family:'Archivo',sans-serif;font-size:23px;font-weight:600;letter-spacing:-.4px;line-height:1}
+.kpi span{display:block;font-size:10.5px;letter-spacing:1.3px;text-transform:uppercase;color:var(--muted-2);margin-top:4px}
+
 .pvhead{display:flex;align-items:baseline;justify-content:space-between;gap:16px;flex-wrap:wrap;margin-bottom:20px}
 .pvhead h1{font-family:'Archivo',sans-serif;font-size:26px;font-weight:600;letter-spacing:-.5px}
 .pvhead span{font-size:11.5px;letter-spacing:1.6px;text-transform:uppercase;color:var(--muted-2)}
 
-.pgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:14px}
-.pcard{text-align:left;background:var(--panel);border:1px solid var(--line-soft);border-radius:8px;padding:0;color:inherit;cursor:pointer;overflow:hidden;display:flex;flex-direction:column}
-.pcard:hover{border-color:var(--brass-dim)}
-.pcardhead{padding:16px 18px 14px;border-bottom:1px solid var(--line-soft)}
-.pnome{font-family:'Archivo',sans-serif;font-size:19px;font-weight:600;letter-spacing:-.3px}
-.psub{font-size:11.5px;letter-spacing:1.4px;text-transform:uppercase;color:var(--muted-2);margin-top:5px}
-.pcardbody{padding:14px 18px 16px}
-.plinha{display:flex;justify-content:space-between;align-items:baseline;padding:5px 0;font-size:13.5px;color:var(--muted)}
-.plinha b{font-family:'Archivo',sans-serif;font-size:17px;font-weight:600;color:var(--text)}
-.ptags{display:flex;gap:7px;flex-wrap:wrap;margin-top:11px}
-.ptag{font-size:10.5px;letter-spacing:.8px;text-transform:uppercase;padding:4px 9px;border-radius:3px;border:1px solid currentColor;font-weight:600}
+.pgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(268px,1fr));gap:14px}
+.pcard{text-align:left;background:var(--panel);border:1px solid var(--line-soft);border-radius:8px;padding:17px 18px 16px;color:inherit;cursor:pointer;display:flex;flex-direction:column;transition:border-color .15s ease,transform .15s ease}
+.pcard:hover{border-color:var(--brass-dim);transform:translateY(-1px)}
+.pcardtop{display:flex;align-items:flex-start;justify-content:space-between;gap:14px}
+.pnome{font-family:'Archivo',sans-serif;font-size:18px;font-weight:600;letter-spacing:-.3px;line-height:1.25;padding-top:3px}
+.psub{font-size:11px;letter-spacing:1.3px;text-transform:uppercase;color:var(--muted-2);margin-top:6px}
+
+/* Anel de saude: proporcao de ativos entre os contratos vivos.
+   Mostra em um numero o que a barra mostra em detalhe. */
+.pcirc{position:relative;width:52px;height:52px;flex-shrink:0;border-radius:50%;
+  background:conic-gradient(var(--cor) var(--pct), var(--panel-3) 0)}
+.pcirc::after{content:'';position:absolute;inset:5px;border-radius:50%;background:var(--panel)}
+.pcirc span{position:absolute;inset:0;display:grid;place-items:center;z-index:1;
+  font-family:'Archivo',sans-serif;font-size:15px;font-weight:600;color:var(--text)}
+.pcirc i{font-style:normal;font-size:9px;color:var(--muted-2);margin-left:1px}
+
+.pbar{display:flex;height:6px;border-radius:3px;overflow:hidden;background:var(--panel-3);gap:1px;margin-top:16px}
+.pbar span{display:block;min-width:2px}
+.plegenda{display:flex;gap:13px;flex-wrap:wrap;margin-top:10px;font-size:12px}
+.plegenda span{display:inline-flex;align-items:center;gap:5px}
+.plegenda i{width:6px;height:6px;border-radius:50%;display:inline-block}
+.palerta{margin-top:12px;padding-top:10px;border-top:1px solid var(--line-soft);font-size:12px;color:var(--danger)}
 
 .voltar{background:none;border:none;color:var(--muted);font-size:12px;letter-spacing:1.2px;text-transform:uppercase;cursor:pointer;padding:0 0 16px}
 .voltar:hover{color:var(--brass)}
@@ -128,6 +147,10 @@ button,input,select{font-family:inherit;font-size:inherit}
 .escopo b{color:var(--cool)}
 .vazio{color:var(--muted-2)}
 .alerta{padding:10px 20px;background:var(--danger-bg);border-bottom:1px solid #3E1F1B;color:var(--danger);font-size:12.5px}
+.avisobtn{display:inline-flex;align-items:center;gap:5px;padding:5px 9px;border-radius:var(--r);background:var(--danger-bg);border:1px solid #3E1F1B;color:var(--danger);font-size:12px;cursor:pointer;flex-shrink:0}
+.avisobtn:hover{border-color:var(--danger)}
+.avisobtn svg{width:13px;height:13px;stroke:currentColor;fill:none;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
+.avisobtn span{font-weight:600}
 .layout{display:grid;grid-template-columns:340px 1fr;height:calc(100vh - 53px)}
 .list{border-right:1px solid var(--line);display:flex;flex-direction:column;min-height:0;background:var(--panel)}
 .filters{padding:12px;border-bottom:1px solid var(--line-soft);display:flex;flex-direction:column;gap:10px}
@@ -367,6 +390,10 @@ button,input,select{font-family:inherit;font-size:inherit}
   .fname{font-size:23px}
   .fhead{padding-right:40px}
   .close{top:14px;right:14px}
+  .topo{gap:14px}
+  .topo h1{font-size:23px}
+  .kpis{gap:18px}
+  .kpi b{font-size:19px}
   .abas{order:3}
   .turmasview{padding:16px 14px 50px;height:auto}
   .pgrid{grid-template-columns:1fr}
@@ -411,6 +438,10 @@ button,input,select{font-family:inherit;font-size:inherit}
       <input id="q" type="search" placeholder="Buscar por nome, telefone ou matrícula" oninput="render()">
     </div>
     <div class="topmeta" id="topmeta"></div>
+    <button class="avisobtn hidden" id="btnAviso" onclick="verAvisos()" aria-label="Ver avisos">
+      <svg viewBox="0 0 24 24"><path d="M12 9v4M12 17h.01M10.3 3.9 1.8 18a2 2 0 0 0 1.7 3h17a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0z"/></svg>
+      <span></span>
+    </button>
     <button class="atu" id="btnAtu" onclick="forcarAtualizacao()" title="Reler as planilhas agora">
       <svg viewBox="0 0 24 24"><path d="M21 12a9 9 0 1 1-2.6-6.4"/><path d="M21 3v6h-6"/></svg>
       <span>Atualizar</span>
@@ -419,10 +450,6 @@ button,input,select{font-family:inherit;font-size:inherit}
     <button class="sair" onclick="sair()" title="Sair">Sair</button>
   </header>
 
-  <div class="escopo">
-    <b>Ligado na planilha-banco.</b> Os dados vêm do Apps Script a cada acesso, e o botão Atualizar força a releitura.
-    Presença em mentoria e diagnóstico ainda não têm fonte. Parcela paga também não: o financeiro mostra o que a condição permite ler.
-  </div>
   <div id="alerta" class="alerta hidden"></div>
   <div class="layout">
     <aside class="list">
@@ -1016,9 +1043,12 @@ function iniciar(){
   const totalM = DADOS.reduce((s,p)=>s+p.matriculas.length,0);
   const emAtraso = DADOS.filter(p=>p.fin==='Atrasado').length;
   if(DUPLICADAS.length){
-    const al = document.getElementById('alerta');
-    al.textContent = DUPLICADAS.length + ' matrícula(s) repetida(s): ' + DUPLICADAS.join(', ') + ' — corrija na planilha.';
-    al.classList.remove('hidden');
+    /* Antes isso era uma faixa vermelha fixa ocupando a tela inteira
+       todos os dias. Vira um marcador discreto que abre o detalhe. */
+    const b = document.getElementById('btnAviso');
+    b.classList.remove('hidden');
+    b.querySelector('span').textContent = DUPLICADAS.length;
+    b.title = 'Matrícula repetida: ' + DUPLICADAS.join(', ');
   }
   document.getElementById('topmeta').textContent =
     `${DADOS.length} alunos · ${totalM} matrículas · ${emAtraso} em atraso`;
@@ -1172,33 +1202,65 @@ function montarTurmas(){
 function telaProgramas(){
   const progs = agruparProgramas();
   const nomes = Object.keys(progs).sort((a,b) => progs[b].alunos.length - progs[a].alunos.length);
-  const totalAlunos = new Set(DADOS.filter(p => p.matriculas.some(m=>m.programa)).map(p=>p.matricula)).size;
+
+  /* Totais da operacao inteira, para dar escala antes do detalhe. */
+  const geral = { alunos:new Set(), ativo:0, vencido:0, breve:0, cancelado:0, atraso:0 };
+  DADOS.forEach(p => {
+    if(!p.matriculas.some(m=>m.programa)) return;
+    geral.alunos.add(p.matricula);
+    if(p.fin === 'Atrasado') geral.atraso++;
+    p.matriculas.forEach(m => {
+      if(m.ciclo === 'Ativo') geral.ativo++;
+      else if(m.ciclo === 'Vencido') geral.vencido++;
+      else if(m.ciclo === 'Vence em breve') geral.breve++;
+      else if(m.ciclo === 'Cancelado') geral.cancelado++;
+    });
+  });
 
   document.getElementById('turmasview').innerHTML = `
-    <div class="pvhead">
-      <h1>Programas</h1>
-      <span>${nomes.length} programas · ${totalAlunos} alunos</span>
+    <div class="topo">
+      <div>
+        <h1>Programas</h1>
+        <p class="topsub">${nomes.length} programas · ${geral.alunos.size} alunos · ${DADOS.reduce((a,p)=>a+p.matriculas.length,0)} matrículas</p>
+      </div>
+      <div class="kpis">
+        <div class="kpi"><b class="t-ok">${geral.ativo}</b><span>ativos</span></div>
+        <div class="kpi"><b class="t-warn">${geral.breve}</b><span>vencendo</span></div>
+        <div class="kpi"><b class="t-danger">${geral.vencido}</b><span>vencidos</span></div>
+        <div class="kpi"><b class="t-off">${geral.cancelado}</b><span>cancelados</span></div>
+      </div>
     </div>
+
     <div class="pgrid">
       ${nomes.map(n => {
         const P = progs[n], c = contar(P.alunos);
         const nT = Object.keys(P.turmas).length;
+        const vivos = P.alunos.length - c.Cancelado;
+        const saude = vivos ? Math.round(c.Ativo / vivos * 100) : 0;
+        const cor = saude >= 70 ? 'ok' : saude >= 40 ? 'warn' : 'danger';
+        const partes = [
+          ['Ativo', c.Ativo, 'ok'], ['Vence em breve', c['Vence em breve'], 'warn'],
+          ['Vencido', c.Vencido, 'danger'], ['Congelado', c.Congelado, 'cool'],
+          ['Cancelado', c.Cancelado, 'off']
+        ].filter(x => x[1]);
         return `
         <button class="pcard" onclick="abrirPrograma('${n.replace(/'/g,"\\'")}')">
-          <div class="pcardhead">
+          <div class="pcardtop">
             <div class="pnome">${n}</div>
-            <div class="psub">${nT} turma${nT===1?'':'s'} · ${P.alunos.length} matrícula${P.alunos.length===1?'':'s'}</div>
-          </div>
-          <div class="pcardbody">
-            <div class="plinha"><span>Ativos no ciclo</span><b class="t-ok">${c.Ativo}</b></div>
-            <div class="plinha"><span>Cancelados</span><b>${c.Cancelado}</b></div>
-            <div class="ptags">
-              ${c.Vencido ? `<span class="ptag t-danger">${c.Vencido} vencidos</span>` : ''}
-              ${c['Vence em breve'] ? `<span class="ptag t-warn">${c['Vence em breve']} p/ vencer</span>` : ''}
-              ${c.atraso ? `<span class="ptag t-danger">${c.atraso} em atraso</span>` : ''}
-              ${(!c.Vencido && !c['Vence em breve'] && !c.atraso) ? `<span class="ptag t-ok">sem pendência agora</span>` : ''}
+            <div class="pcirc" style="--pct:${saude}%;--cor:${COR[cor]}">
+              <span>${saude}<i>%</i></span>
             </div>
           </div>
+          <div class="psub">${nT} turma${nT===1?'':'s'} · ${P.alunos.length} matrícula${P.alunos.length===1?'':'s'}</div>
+
+          <div class="pbar">
+            ${partes.map(([k,v,cc]) => `<span style="flex:${v};background:${COR[cc]}" title="${k}: ${v}"></span>`).join('')}
+          </div>
+          <div class="plegenda">
+            ${partes.map(([k,v,cc]) => `<span class="t-${cc}"><i style="background:${COR[cc]}"></i>${v}</span>`).join('')}
+          </div>
+
+          ${c.atraso ? `<div class="palerta">${c.atraso} em atraso financeiro</div>` : ''}
         </button>`;
       }).join('')}
     </div>`;
@@ -1673,6 +1735,7 @@ function textoResumo(p){
 function abrirRelatorio(){
   const p = DADOS.find(x => x.cpf === sel);
   if(!p) return;
+  document.getElementById('modalwa').classList.remove('hidden');
   const txt = textoResumo(p);
   document.getElementById('modaltxt').value = txt;
   document.getElementById('modalsub').textContent = p.nome + ' — ' + p.matricula +
@@ -1686,7 +1749,21 @@ function filtrarTl(btn, tipo){
   btn.parentNode.querySelectorAll('.chip').forEach(c => c.classList.remove('on'));
   btn.classList.add('on');
 }
-function fecharModal(){ document.getElementById('modal').classList.add('hidden'); }
+function verAvisos(){
+  const txt = DUPLICADAS.length
+    ? 'Matrícula repetida\n\n' + DUPLICADAS.join('\n') +
+      '\n\nDuas pessoas com CPFs diferentes caíram no mesmo número.\n' +
+      'Corrija na planilha de origem: a segunda recebe um sufixo.'
+    : 'Nenhum aviso.';
+  document.getElementById('modaltxt').value = txt;
+  document.getElementById('modalsub').textContent = 'Avisos do sistema';
+  document.getElementById('modalwa').classList.add('hidden');
+  document.getElementById('modalok').classList.add('hidden');
+  document.getElementById('modal').classList.remove('hidden');
+}
+
+function fecharModal(){
+  document.getElementById('modalwa').classList.remove('hidden'); document.getElementById('modal').classList.add('hidden'); }
 function copiarResumo(){
   const ta = document.getElementById('modaltxt');
   const ok = () => document.getElementById('modalok').classList.remove('hidden');
