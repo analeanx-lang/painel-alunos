@@ -47,13 +47,32 @@ button,input,select{font-family:inherit;font-size:inherit}
 .aba.on{background:var(--panel-3);color:var(--brass);font-weight:600}
 
 .turmasview{padding:26px 30px 60px;overflow-y:auto;height:calc(100vh - 53px)}
-.topo{display:flex;align-items:flex-end;justify-content:space-between;gap:24px;flex-wrap:wrap;margin-bottom:26px}
-.topo h1{font-family:'Archivo',sans-serif;font-size:29px;font-weight:600;letter-spacing:-.7px;line-height:1.1}
-.topsub{font-size:13px;color:var(--muted);margin-top:5px}
-.kpis{display:flex;gap:26px}
-.kpi{text-align:right}
-.kpi b{display:block;font-family:'Archivo',sans-serif;font-size:23px;font-weight:600;letter-spacing:-.4px;line-height:1}
-.kpi span{display:block;font-size:10.5px;letter-spacing:1.3px;text-transform:uppercase;color:var(--muted-2);margin-top:4px}
+.hero{padding:14px 0 0}
+.heroeyebrow{font-size:11px;letter-spacing:3.4px;text-transform:uppercase;color:var(--brass-dim)}
+.herotitulo{font-family:'Archivo',sans-serif;font-size:46px;font-weight:700;letter-spacing:-1.6px;line-height:1;margin-top:14px}
+.herotitulo em{font-style:italic;font-weight:600;color:var(--brass)}
+.herosub{font-size:14.5px;color:var(--muted);margin-top:12px}
+.herolinha{height:1px;background:linear-gradient(90deg,var(--brass-dim),transparent 70%);margin-top:26px}
+
+.kpibar{display:grid;grid-template-columns:repeat(auto-fit,minmax(126px,1fr));
+  background:var(--panel);border:1px solid var(--line-soft);border-radius:8px;
+  margin-top:26px;overflow:hidden}
+.kpicel{padding:20px 22px;border-right:1px solid var(--line-soft)}
+.kpicel:last-child{border-right:none}
+.kpicel b{display:block;font-family:'Archivo',sans-serif;font-size:34px;font-weight:700;letter-spacing:-1.2px;line-height:1}
+.kpicel span{display:block;font-size:10.5px;letter-spacing:1.8px;text-transform:uppercase;color:var(--muted-2);margin-top:9px}
+
+.herolerta{display:flex;align-items:center;gap:11px;margin-top:14px;padding:11px 16px;
+  border-radius:8px;background:var(--danger-bg);border:1px solid #3E1F1B;font-size:13px;color:var(--text-2)}
+.herolerta svg{width:16px;height:16px;stroke:var(--danger);fill:none;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round;flex-shrink:0}
+.herolerta b{color:var(--danger)}
+.herolerta button{margin-left:auto;background:none;border:none;color:var(--danger);font-size:12px;
+  letter-spacing:.8px;text-transform:uppercase;cursor:pointer;border-bottom:1px solid currentColor;padding:0 0 1px}
+.herolerta button:hover{color:var(--text)}
+
+.secao{display:flex;align-items:baseline;justify-content:space-between;gap:16px;margin:34px 0 16px}
+.secao h2{font-family:'Archivo',sans-serif;font-size:21px;font-weight:600;letter-spacing:-.4px}
+.secao span{font-size:11px;letter-spacing:1.6px;text-transform:uppercase;color:var(--muted-2)}
 
 .pvhead{display:flex;align-items:baseline;justify-content:space-between;gap:16px;flex-wrap:wrap;margin-bottom:20px}
 .pvhead h1{font-family:'Archivo',sans-serif;font-size:26px;font-weight:600;letter-spacing:-.5px}
@@ -331,6 +350,60 @@ button,input,select{font-family:inherit;font-size:inherit}
 .p-futura .sesmarca{color:var(--cool)}
 .sesvazio{padding:11px;background:var(--panel-2);font-size:12.5px;color:var(--muted-2)}
 @media(max-width:600px){ .sesitem{grid-template-columns:70px 1fr;row-gap:2px} .sesmarca{grid-column:2} }
+/* ---------- FICHA EM MODAL ---------- */
+.fichabg{position:fixed;inset:0;z-index:55;background:rgba(6,6,8,.72);
+  display:flex;align-items:flex-start;justify-content:center;padding:34px 20px;overflow-y:auto}
+.fichacx{background:var(--panel);border:1px solid var(--line);border-radius:10px;
+  width:100%;max-width:720px;overflow:hidden;animation:sobe .22s ease}
+@keyframes sobe{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+
+.fichatopo{display:flex;gap:16px;align-items:flex-start;padding:20px 22px 16px;position:relative}
+.fichaid{flex:1;min-width:0}
+.fichatopo .fphoto{width:66px;height:66px}
+.fichatopo .fnome{font-family:'Archivo',sans-serif;font-size:23px;font-weight:600;letter-spacing:-.5px;line-height:1.15}
+.statuslinha{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-top:10px}
+.statusfrase{font-size:12.5px;color:var(--muted)}
+.fecharx{position:absolute;top:16px;right:16px;width:30px;height:30px;border-radius:var(--r);
+  background:var(--panel-2);border:1px solid var(--line);color:var(--muted);cursor:pointer;display:grid;place-items:center}
+.fecharx:hover{border-color:var(--danger);color:var(--danger)}
+.fecharx svg{width:13px;height:13px;stroke:currentColor;fill:none;stroke-width:2}
+
+.fichaacoes{display:flex;gap:8px;flex-wrap:wrap;padding:0 22px 16px}
+.fichaabas{display:flex;gap:2px;padding:0 22px;border-bottom:1px solid var(--line-soft)}
+.fabtn{background:none;border:none;border-bottom:2px solid transparent;padding:9px 13px;
+  color:var(--muted);font-size:13px;cursor:pointer;margin-bottom:-1px}
+.fabtn:hover{color:var(--text-2)}
+.fabtn.on{color:var(--brass);border-bottom-color:var(--brass);font-weight:600}
+.fichacorpo{padding:18px 22px 24px;max-height:56vh;overflow-y:auto}
+.fichacorpo .sech{margin-top:20px}
+.fichacorpo .sech:first-child{margin-top:0}
+
+.minigrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(112px,1fr));gap:1px;
+  background:var(--line-soft);border:1px solid var(--line-soft);border-radius:var(--r);overflow:hidden;margin-bottom:18px}
+.mini{background:var(--panel-2);padding:12px 14px}
+.mini span{display:block;font-size:10px;letter-spacing:1.3px;text-transform:uppercase;color:var(--muted-2)}
+.mini b{display:block;font-family:'Archivo',sans-serif;font-size:22px;font-weight:600;letter-spacing:-.4px;margin-top:5px;line-height:1}
+.mini b.peq{font-size:15px;letter-spacing:-.2px}
+.mini b i{font-style:normal;font-size:10.5px;color:var(--muted-2);margin-left:4px;letter-spacing:0}
+
+.dtabela{display:flex;flex-direction:column}
+.drow{display:grid;grid-template-columns:130px 1fr;gap:14px;padding:10px 2px;border-bottom:1px solid var(--line-soft);align-items:baseline}
+.drow:last-child{border-bottom:none}
+.dk{font-size:11px;letter-spacing:1.3px;text-transform:uppercase;color:var(--muted-2)}
+.dv{font-size:13.5px;color:var(--text)}
+.dv.vazio{color:var(--muted-2)}
+.vaziob{padding:34px 20px;text-align:center;color:var(--muted);font-size:13.5px;line-height:1.7}
+.vaziob span{font-size:12px;color:var(--muted-2)}
+.semdata{font-size:12px;color:var(--muted-2);padding:8px 0}
+
+@media(max-width:700px){
+  .fichabg{padding:0}
+  .fichacx{max-width:none;border-radius:0;min-height:100vh}
+  .fichacorpo{max-height:none}
+  .drow{grid-template-columns:1fr;gap:3px}
+  .fichaabas{overflow-x:auto}
+}
+
 .modalbg{position:fixed;inset:0;z-index:60;background:rgba(6,6,8,.78);display:flex;align-items:center;justify-content:center;padding:20px}
 .modal{background:var(--panel);border:1px solid var(--line);border-radius:8px;width:100%;max-width:560px;padding:20px}
 .modalhead{display:flex;justify-content:space-between;align-items:flex-start;gap:16px;margin-bottom:14px}
@@ -364,7 +437,11 @@ button,input,select{font-family:inherit;font-size:inherit}
     --off:#6A6A66; --off-bg:#FFFFFF;
   }
   html,body{background:#FFFFFF !important;color:#141414 !important}
-  #login,.top,.list,.close,.wa,.ig,.rel,.addfoto,.modalbg,.tlfiltros,#alerta{display:none !important}
+  #login,.top,.list,.close,.wa,.ig,.rel,.addfoto,.modalbg,.tlfiltros,#alerta,
+  .fichaacoes,.fecharx,.fichaabas,.avisobtn{display:none !important}
+  .fichabg{position:static !important;background:none !important;padding:0 !important;display:block !important}
+  .fichacx{max-width:none !important;border:none !important;animation:none !important}
+  .fichacorpo{max-height:none !important;overflow:visible !important;padding:0 !important}
   .layout{display:block !important;height:auto !important}
   .detail{overflow:visible !important;padding:0 !important;height:auto !important}
   .fhead{padding-right:0 !important}
@@ -390,10 +467,13 @@ button,input,select{font-family:inherit;font-size:inherit}
   .fname{font-size:23px}
   .fhead{padding-right:40px}
   .close{top:14px;right:14px}
-  .topo{gap:14px}
-  .topo h1{font-size:23px}
-  .kpis{gap:18px}
-  .kpi b{font-size:19px}
+  .herotitulo{font-size:32px;letter-spacing:-1px}
+  .heroeyebrow{font-size:10px;letter-spacing:2.4px}
+  .herosub{font-size:13px}
+  .kpibar{grid-template-columns:repeat(2,1fr)}
+  .kpicel{padding:15px 16px;border-bottom:1px solid var(--line-soft)}
+  .kpicel:nth-child(2n){border-right:none}
+  .kpicel b{font-size:26px}
   .abas{order:3}
   .turmasview{padding:16px 14px 50px;height:auto}
   .pgrid{grid-template-columns:1fr}
@@ -473,6 +553,7 @@ button,input,select{font-family:inherit;font-size:inherit}
   </div>
 
   <div class="turmasview hidden" id="turmasview"></div>
+  <div id="fichamodal" class="hidden"></div>
 
   <div id="modal" class="modalbg hidden" onclick="if(event.target===this)fecharModal()">
     <div class="modal">
@@ -838,9 +919,50 @@ function instaUser(v){
 }
 const linkInsta = v => { const u = instaUser(v); return u ? 'https://instagram.com/' + u : null; };
 
+/* A coluna de mes vem como "05/2025", mas o Sheets converte para data
+   e o JSON entrega "2026-01-01T03:00:00.000Z". Aqui vira "jan/2026". */
+const MESES = ['jan','fev','mar','abr','mai','jun','jul','ago','set','out','nov','dez'];
+function mesBonito(v){
+  const t = String(v == null ? '' : v).trim();
+  if(!t) return '';
+  let m = t.match(/^(\d{4})-(\d{2})/);
+  if(m) return MESES[+m[2]-1] + '/' + m[1];
+  m = t.match(/^(\d{1,2})\/(\d{4})$/);
+  if(m) return MESES[+m[1]-1] + '/' + m[2];
+  const d2 = new Date(t);
+  if(!isNaN(d2)) return MESES[d2.getMonth()] + '/' + d2.getFullYear();
+  return t;
+}
+
+/* Antes o painel so olhava se tinha 11 digitos, entao numero de 10
+   digitos ou com o 55 na frente aparecia como "sem WhatsApp" mesmo
+   sendo valido. Aqui a normalizacao e a mesma do script. */
+function telWhats(t){
+  let x = String(t == null ? '' : t).replace(/\D/g,'');
+  if(!x) return '';
+  if(x.length >= 12 && x.indexOf('55') === 0) x = x.substring(2);
+  if(x.length === 10) x = x.substring(0,2) + '9' + x.substring(2);
+  if(x.length !== 11) return '';
+  /* Nem todo par 11-99 e DDD. Sem essa lista, um numero americano
+     de 11 digitos vira "(15) 12785-5516" e o link sai quebrado. */
+  const DDD = [11,12,13,14,15,16,17,18,19,21,22,24,27,28,31,32,33,34,35,37,38,
+               41,42,43,44,45,46,47,48,49,51,53,54,55,61,62,63,64,65,66,67,68,
+               69,71,73,74,75,77,79,81,82,83,84,85,86,87,88,89,91,92,93,94,95,96,97,98,99];
+  if(DDD.indexOf(parseInt(x.substring(0,2),10)) === -1) return '';
+  /* Celular brasileiro comeca com 9 na terceira casa. */
+  if(x.charAt(2) !== '9') return '';
+  return x;
+}
+function linkWhats(p){
+  const n = telWhats(p.tel);
+  return n ? 'https://wa.me/55' + n : '';
+}
+
 function telBonito(t){
-  const x=t.replace(/\D/g,'');
-  return x.length===11 ? `(${x.slice(0,2)}) ${x.slice(2,7)}-${x.slice(7)}` : t;
+  const x = telWhats(t) || String(t||'').replace(/\D/g,'');
+  if(x.length === 11) return `(${x.slice(0,2)}) ${x.slice(2,7)}-${x.slice(7)}`;
+  if(x.length === 10) return `(${x.slice(0,2)}) ${x.slice(2,6)}-${x.slice(6)}`;
+  return t;
 }
 function cpfMascarado(c){ return `•••.${c.slice(3,6)}.${c.slice(6,9)}-••`; }
 const COR = { ok:'var(--ok)', warn:'var(--warn)', danger:'var(--danger)', cool:'var(--cool)', off:'var(--off)' };
@@ -939,7 +1061,7 @@ function carregar(j){
     matriculaFixa: txt(a.MATRICULA),
     nome: txt(a.NOME),
     tel: txt(a.TELEFONE).replace(/\D/g,''),
-    telEstr: txt(a.TELEFONE).replace(/\D/g,'').length !== 11,
+    telEstr: false,
     nasc: txt(a.NASCIMENTO),
     email: txt(a.EMAIL),
     insta: txt(a.INSTAGRAM),
@@ -986,7 +1108,7 @@ function carregar(j){
     plataforma: txt(x.PLATAFORMA),
     vencimento: txt(x.DIA_VENCIMENTO),
     ultimoPago: txt(x.ULTIMO_MES_PAGO),
-    meses: txt(x.MESES_PAGOS) ? txt(x.MESES_PAGOS).split(' ') : []
+    meses: txt(x.MESES_PAGOS) ? txt(x.MESES_PAGOS).split(' ').map(mesBonito) : []
   }));
 
   /* Cada check da planilha vira uma linha do historico. Sem data:
@@ -1198,37 +1320,56 @@ function montarTurmas(){
   progAberto ? telaPrograma() : telaProgramas();
 }
 
-/* ---------- nivel 1: os programas ---------- */
+/* ---------- nivel 1: a home ---------- */
 function telaProgramas(){
   const progs = agruparProgramas();
   const nomes = Object.keys(progs).sort((a,b) => progs[b].alunos.length - progs[a].alunos.length);
 
-  /* Totais da operacao inteira, para dar escala antes do detalhe. */
-  const geral = { alunos:new Set(), ativo:0, vencido:0, breve:0, cancelado:0, atraso:0 };
+  /* Totais da operacao inteira. Alunos e gente distinta; o resto
+     conta matriculas, porque a mesma pessoa pode estar ativa num
+     programa e vencida em outro. */
+  const g = { alunos:new Set(), Ativo:0, Vencido:0, 'Vence em breve':0, Congelado:0, Cancelado:0, atraso:0 };
   DADOS.forEach(p => {
     if(!p.matriculas.some(m=>m.programa)) return;
-    geral.alunos.add(p.matricula);
-    if(p.fin === 'Atrasado') geral.atraso++;
-    p.matriculas.forEach(m => {
-      if(m.ciclo === 'Ativo') geral.ativo++;
-      else if(m.ciclo === 'Vencido') geral.vencido++;
-      else if(m.ciclo === 'Vence em breve') geral.breve++;
-      else if(m.ciclo === 'Cancelado') geral.cancelado++;
-    });
+    g.alunos.add(p.matricula);
+    if(p.fin === 'Atrasado') g.atraso++;
+    p.matriculas.forEach(m => { if(g[m.ciclo] != null) g[m.ciclo]++; });
   });
 
+  const KPI = [
+    ['alunos',          g.alunos.size,        'brass'],
+    ['ativos',          g.Ativo,              'ok'],
+    ['vencidos',        g.Vencido,            'danger'],
+    ['vence em breve',  g['Vence em breve'],  'warn'],
+    ['congelados',      g.Congelado,          'cool'],
+    ['cancelados',      g.Cancelado,          'off']
+  ];
+
   document.getElementById('turmasview').innerHTML = `
-    <div class="topo">
-      <div>
-        <h1>Programas</h1>
-        <p class="topsub">${nomes.length} programas · ${geral.alunos.size} alunos · ${DADOS.reduce((a,p)=>a+p.matriculas.length,0)} matrículas</p>
-      </div>
-      <div class="kpis">
-        <div class="kpi"><b class="t-ok">${geral.ativo}</b><span>ativos</span></div>
-        <div class="kpi"><b class="t-warn">${geral.breve}</b><span>vencendo</span></div>
-        <div class="kpi"><b class="t-danger">${geral.vencido}</b><span>vencidos</span></div>
-        <div class="kpi"><b class="t-off">${geral.cancelado}</b><span>cancelados</span></div>
-      </div>
+    <header class="hero">
+      <div class="heroeyebrow">Acompanhamento de mentorados</div>
+      <h1 class="herotitulo">GH <em>Members</em></h1>
+      <p class="herosub">Controle de acesso, ciclo e renovação em todos os programas</p>
+      <div class="herolinha"></div>
+    </header>
+
+    <div class="kpibar">
+      ${KPI.map(([rot,val,cor]) => `
+        <div class="kpicel">
+          <b style="color:${cor==='brass'?'var(--brass)':COR[cor]}">${val}</b>
+          <span>${rot}</span>
+        </div>`).join('')}
+    </div>
+
+    ${g.atraso ? `<div class="herolerta">
+      <svg viewBox="0 0 24 24"><path d="M12 9v4M12 17h.01M10.3 3.9 1.8 18a2 2 0 0 0 1.7 3h17a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0z"/></svg>
+      <span><b>${g.atraso}</b> aluno${g.atraso===1?'':'s'} com parcela em atraso</span>
+      <button onclick="verAtrasados()">ver lista</button>
+    </div>` : ''}
+
+    <div class="secao">
+      <h2>Programas</h2>
+      <span>${nomes.length} programas</span>
     </div>
 
     <div class="pgrid">
@@ -1246,24 +1387,34 @@ function telaProgramas(){
         return `
         <button class="pcard" onclick="abrirPrograma('${n.replace(/'/g,"\\'")}')">
           <div class="pcardtop">
-            <div class="pnome">${n}</div>
-            <div class="pcirc" style="--pct:${saude}%;--cor:${COR[cor]}">
-              <span>${saude}<i>%</i></span>
+            <div>
+              <div class="pnome">${n}</div>
+              <div class="psub">${nT} turma${nT===1?'':'s'} · ${P.alunos.length} matrícula${P.alunos.length===1?'':'s'}</div>
             </div>
+            <div class="pcirc" style="--pct:${saude}%;--cor:${COR[cor]}"><span>${saude}<i>%</i></span></div>
           </div>
-          <div class="psub">${nT} turma${nT===1?'':'s'} · ${P.alunos.length} matrícula${P.alunos.length===1?'':'s'}</div>
-
           <div class="pbar">
             ${partes.map(([k,v,cc]) => `<span style="flex:${v};background:${COR[cc]}" title="${k}: ${v}"></span>`).join('')}
           </div>
           <div class="plegenda">
             ${partes.map(([k,v,cc]) => `<span class="t-${cc}"><i style="background:${COR[cc]}"></i>${v}</span>`).join('')}
           </div>
-
           ${c.atraso ? `<div class="palerta">${c.atraso} em atraso financeiro</div>` : ''}
         </button>`;
       }).join('')}
     </div>`;
+}
+
+/* Atalho da home para a lista de quem esta devendo. */
+function verAtrasados(){
+  document.getElementById('fprog').value = '';
+  document.getElementById('fnicho').value = '';
+  document.getElementById('q').value = '';
+  fCiclo = 'Todos';
+  sel = null;
+  verAba('alunos');
+  iniciar();
+  setFin('Atrasado');
 }
 
 /* ---------- nivel 2: um programa, com subabas de turma ---------- */
@@ -1357,59 +1508,241 @@ function irParaAluno(cpf){
   render();
 }
 
+/* ============================================================
+   FICHA DO ALUNO — modal com abas
+   A ficha antiga era uma coluna unica com oito secoes empilhadas:
+   para ver entrega era preciso rolar por financeiro e cadastro.
+   Agora abre sobre a tela, com Resumo / Dados / Financeiro / Entregas.
+   ============================================================ */
+
+let abaFicha = 'resumo';
+
 function ficha(){
-  const el=document.getElementById('detail');
-  const p=DADOS.find(x=>x.cpf===sel);
+  const el = document.getElementById('detail');
+  const p = DADOS.find(x => x.cpf === sel);
   if(!p){
-    el.innerHTML = `<div class="blank"><strong>Escolha um aluno</strong><span>A ficha completa aparece aqui.</span></div>`;
+    el.innerHTML = `<div class="blank"><strong>Escolha um aluno</strong><span>A ficha abre aqui.</span></div>`;
+    document.getElementById('fichamodal').classList.add('hidden');
     return;
   }
+  el.innerHTML = `<div class="blank"><strong>${p.nome}</strong><span>Ficha aberta</span></div>`;
+  desenharFicha(p);
+}
+
+function verAbaFicha(a){
+  abaFicha = a;
+  const p = DADOS.find(x => x.cpf === sel);
+  if(p) desenharFicha(p);
+}
+
+function fecharFicha(){
+  document.getElementById('fichamodal').classList.add('hidden');
+  sel = null;
+  abaFicha = 'resumo';
+  render();
+}
+
+/* Uma frase que resume a situacao, em vez de obrigar a cruzar
+   ciclo e financeiro na cabeca. */
+function situacaoDoAluno(p){
+  const vivas = p.matriculas.filter(m => !m.cancelado);
+  const temAtraso = p.fin === 'Atrasado';
+  const vencidas = vivas.filter(m => m.ciclo === 'Vencido');
+  const breve = vivas.filter(m => m.ciclo === 'Vence em breve');
+  const ativas = vivas.filter(m => m.ciclo === 'Ativo');
+
+  if(!vivas.length)
+    return { rot:'Cancelado', tom:'off',
+             frase:'Todos os contratos deste aluno estão cancelados.' };
+  if(temAtraso && vencidas.length)
+    return { rot:'Crítico', tom:'danger',
+             frase:'Contrato vencido e parcela em atraso. Precisa de contato.' };
+  if(temAtraso)
+    return { rot:'Em atraso', tom:'danger',
+             frase:'Contrato em dia, mas há parcela vencida sem pagamento.' };
+  if(vencidas.length)
+    return { rot:'Vencido', tom:'danger',
+             frase:`${vencidas.length} contrato${vencidas.length===1?'':'s'} fora do ciclo. Renovação pendente.` };
+  if(breve.length)
+    return { rot:'Renovação próxima', tom:'warn',
+             frase:`Vence em ${Math.min(...breve.map(m=>m.restam))} dias. Hora de falar com o aluno.` };
+  if(ativas.length)
+    return { rot:'Em dia', tom:'ok',
+             frase:`${ativas.length} contrato${ativas.length===1?'':'s'} ativo${ativas.length===1?'':'s'}, sem pendência financeira.` };
+  return { rot:'—', tom:'off', frase:'Sem informação suficiente.' };
+}
+
+function desenharFicha(p){
+  const st = situacaoDoAluno(p);
+  const wa = linkWhats(p);
+  const t = p.totais;
+  const temFin = (p.financas && p.financas.length) || t.contratado > 0 || t.pago > 0;
   const dias = p.nasc ? diasAteAniversario(p.nasc) : 999;
-  const wa = (p.tel && !p.telEstr) ? `https://wa.me/55${p.tel}` : '';
 
-  const aniversario = dias<=30 ? `<div class="sec"><div class="sech">Aniversário</div>
-    <div class="bday"><span>🎂</span><span>${dias===0?'Faz aniversário hoje':`Faz aniversário em ${dias} ${dias===1?'dia':'dias'}`} — ${br(d(p.nasc))}</span></div></div>` : '';
+  const ABAS = [
+    ['resumo', 'Resumo'],
+    ['dados', 'Dados'],
+    ['financeiro', 'Financeiro' + (temFin ? '' : ' ·')],
+    ['entregas', 'Entregas']
+  ];
 
-  const cursos = p.matriculas.map(m=>`
-    <div class="enr">
-      <div class="enrtop">
-        <div>
-          <div class="enrprog">${m.programa}</div>
-          <div class="enrturma">Turma ${m.turma}</div>
+  document.getElementById('fichamodal').classList.remove('hidden');
+  document.getElementById('fichamodal').innerHTML = `
+    <div class="fichabg" onclick="if(event.target===this)fecharFicha()">
+      <div class="fichacx">
+
+        <div class="fichatopo">
+          <div class="fotobloco">
+            <div class="fphoto">${p.foto ? `<img src="${fotoDoDrive(p.foto,300)}" alt="" onerror="this.parentNode.textContent='${iniciais(p.nome)}'">` : iniciais(p.nome)}</div>
+          </div>
+          <div class="fichaid">
+            <div class="fnome">${p.nome}</div>
+            <div class="fmeta">
+              <span class="mono fmat">${p.matricula}</span>
+              ${idade(p.nasc) != null ? `<span>${idade(p.nasc)} anos</span>` : ''}
+              ${p.nicho ? `<span class="nicho">${p.nicho}</span>` : ''}
+              <span>${p.matriculas.length} ${p.matriculas.length===1?'matrícula':'matrículas'}</span>
+            </div>
+            <div class="statuslinha">
+              <span class="badge b-${st.tom}">${st.rot}</span>
+              <span class="statusfrase">${st.frase}</span>
+            </div>
+          </div>
+          <button class="fecharx" onclick="fecharFicha()" aria-label="Fechar">
+            <svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg>
+          </button>
         </div>
-        <div class="tags">
-          ${m.cadeira===2?`<span class="badge b-cool">2ª cadeira</span>`:''}
-          <span class="badge b-${m.tom}">${m.ciclo}</span>
-          ${m.cancelado?'':`<span class="badge b-${m.ftom}">${m.fin}</span>`}
+
+        <div class="fichaacoes">
+          ${wa ? `<a class="wa" href="${wa}" target="_blank" rel="noopener">
+            <svg viewBox="0 0 24 24"><path d="M12 2a10 10 0 0 0-8.6 15L2 22l5.2-1.4A10 10 0 1 0 12 2zm5.8 14.2c-.2.7-1.2 1.3-2 1.4-.5.1-1.2.1-1.9-.1-.4-.2-1-.4-1.8-.7-3.1-1.3-5.1-4.4-5.3-4.6-.1-.2-1.2-1.6-1.2-3s.7-2.1 1-2.4c.3-.3.6-.4.8-.4h.6c.2 0 .4 0 .7.5l.9 2.2c.1.2.1.4 0 .5l-.4.5-.3.4c-.1.1-.3.3-.1.6.1.3.7 1.2 1.5 1.9 1 .9 1.8 1.2 2.1 1.3.3.1.4.1.6-.1l.9-1c.2-.2.4-.2.6-.1l2 1c.3.1.5.2.5.3.1.2.1.7-.1 1.3z"/></svg>
+            WhatsApp</a>` : ''}
+          ${p.insta ? `<a class="ig" href="${linkInsta(p.insta)}" target="_blank" rel="noopener">
+            <svg viewBox="0 0 24 24"><rect x="2.5" y="2.5" width="19" height="19" rx="5.5"/><circle cx="12" cy="12" r="4.2"/><circle cx="17.6" cy="6.4" r="1.2" fill="currentColor" stroke="none"/></svg>
+            @${instaUser(p.insta)}</a>` : ''}
+          <button class="rel" onclick="abrirRelatorio()">
+            <svg viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6"/><path d="M8 13h8M8 17h5"/></svg>
+            Resumo</button>
+          <button class="rel" onclick="baixarFicha()">
+            <svg viewBox="0 0 24 24"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><path d="M7 10l5 5 5-5"/><path d="M12 15V3"/></svg>
+            PDF</button>
+        </div>
+
+        <div class="fichaabas">
+          ${ABAS.map(([k,r]) => `<button class="fabtn ${abaFicha===k?'on':''}" onclick="verAbaFicha('${k}')">${r}</button>`).join('')}
+        </div>
+
+        <div class="fichacorpo">
+          ${abaFicha === 'resumo'     ? blocoResumo(p, st, dias) :
+            abaFicha === 'dados'      ? blocoDados(p, wa) :
+            abaFicha === 'financeiro' ? blocoFinanceiro(p, temFin) :
+                                        blocoEntregas(p)}
+        </div>
+
+        <div class="soprint">
+          <div><b>${p.nome}</b> — ${p.matricula}</div>
+          <div>Ficha gerada em ${br(HOJE)} · ${ehAdmin()?'com valores':'sem valores'} · Documento interno.</div>
         </div>
       </div>
-      ${m.titularNome?`<div class="vinc ${m.riscoTitular?'risco':''}">
-        <span>Segunda cadeira de <button class="vlink" onclick="abrir('${m.titularCpf}')">${m.titularNome}</button>${m.titularCiclo?` — contrato do titular: ${m.titularCiclo}`:''}</span>
-        ${m.riscoTitular?'<span class="vaviso">O contrato do titular não está mais em vigor. O acesso desta cadeira depende dele.</span>':''}
-      </div>`:''}
-      ${m.temSegunda?m.temSegunda.map(s=>`<div class="vinc">
-        <span>Titular da segunda cadeira de <button class="vlink" onclick="abrir('${s.cpf}')">${s.nome}</button> — ${s.ciclo}</span>
-      </div>`).join(''):''}
-      <div class="ruler">
-        <div class="rtrack"><div class="rfill" style="width:${m.decorrido}%;background:${COR[m.tom]}"></div></div>
-        <div class="rnow" style="left:calc(${m.decorrido}% - 1px)"></div>
-        <div class="rends"><span>${br(m.entradaD)}</span><span>${br(m.renovD)}</span></div>
-      </div>
-      <div class="enrfoot">
-        <span>Na casa há <b>${m.meses} ${m.meses===1?'mês':'meses'}</b></span>
-        <span>${m.restam<0?`Venceu há <b>${Math.abs(m.restam)} dias</b>`:`Renova em <b>${m.restam} dias</b>`}</span>
-      </div>
-    </div>`).join('');
+    </div>`;
+}
 
-  const finCards = p.matriculas.filter(m=>!m.cancelado).map(m=>`
-    <div class="fin">
-      <div class="fintop">
-        <span class="finprog">${m.programa}</span>
-        <span class="badge b-${m.ftom}">${m.fin}</span>
-      </div>
-      <div class="finbar"><div style="width:${Math.round(m.pagas/m.nParcelas*100)}%"></div></div>
-      ${m.cond && m.cond.original && m.cond.tipo !== 'vazio' ? `<div class="cond ${m.cond.revisar?'crev':''}">
-        <span class="condlab">Condição</span>
+/* ---------- aba resumo ---------- */
+function blocoResumo(p, st, dias){
+  const t = p.totais;
+  return `
+    ${dias <= 30 ? `<div class="bday">🎂 ${dias===0?'Faz aniversário hoje':`Aniversário em ${dias} ${dias===1?'dia':'dias'}`} — ${br(d(p.nasc))}</div>` : ''}
+
+    <div class="minigrid">
+      <div class="mini"><span>Programas</span><b>${new Set(p.matriculas.map(m=>m.programa)).size}</b></div>
+      <div class="mini"><span>Na casa há</span><b>${Math.max(...p.matriculas.map(m=>m.meses||0))}<i>meses</i></b></div>
+      ${ehAdmin() && t.contratado ? `<div class="mini"><span>Contratado</span><b class="peq">${BRL.format(t.contratado)}</b></div>` : ''}
+      ${ehAdmin() && t.aberto ? `<div class="mini"><span>Em aberto</span><b class="peq ${t.atrasado?'t-danger':''}">${BRL.format(t.aberto)}</b></div>` : ''}
+    </div>
+
+    <div class="sech">Contratos</div>
+    ${p.matriculas.map(m => `
+      <div class="enr">
+        <div class="enrtop">
+          <div>
+            <div class="enrprog">${m.programa}</div>
+            <div class="enrturma">${m.turma || 'sem turma'}</div>
+          </div>
+          <div class="tags">
+            ${m.cadeira===2?`<span class="badge b-cool">2ª cadeira</span>`:''}
+            <span class="badge b-${m.tom}">${m.ciclo}</span>
+          </div>
+        </div>
+        ${m.semData ? '<div class="semdata">Sem data de entrada na planilha</div>' : `
+        <div class="ruler">
+          <div class="rtrack"><div class="rfill" style="width:${m.decorrido}%;background:${COR[m.tom]}"></div></div>
+          <div class="rnow" style="left:calc(${m.decorrido}% - 1px)"></div>
+          <div class="rends"><span>${br(m.entradaD)}</span><span>${br(m.renovD)}</span></div>
+        </div>
+        <div class="enrfoot">
+          <span>Na casa há <b>${m.meses} ${m.meses===1?'mês':'meses'}</b></span>
+          <span>${m.restam<0?`Venceu há <b>${Math.abs(m.restam)} dias</b>`:`Renova em <b>${m.restam} dias</b>`}</span>
+        </div>`}
+        ${m.titularNome?`<div class="vinc ${m.riscoTitular?'risco':''}">
+          <span>2ª cadeira de <button class="vlink" onclick="abrir('${m.titularCpf}')">${m.titularNome}</button>${m.titularCiclo?` — titular: ${m.titularCiclo}`:''}</span>
+          ${m.riscoTitular?'<span class="vaviso">O contrato do titular não está mais em vigor.</span>':''}
+        </div>`:''}
+      </div>`).join('')}`;
+}
+
+/* ---------- aba dados ---------- */
+function blocoDados(p, wa){
+  const linha = (k, v, vazio) => `
+    <div class="drow"><span class="dk">${k}</span><span class="dv ${v?'':'vazio'}">${v || (vazio||'não cadastrado')}</span></div>`;
+  return `
+    <div class="dtabela">
+      ${linha('Nome', p.nome)}
+      ${linha('Matrícula', `<span class="mono">${p.matricula}</span>`)}
+      ${linha('CPF', p.cpfReal ? `<span class="mono">${ehAdmin() ? p.cpfReal.replace(/(\d{3})(\d{3})(\d{3})(\d{2})/,'$1.$2.$3-$4') : cpfMascarado(p.cpfReal)}</span>` : (p.cpfMasc ? `<span class="mono">${p.cpfMasc}</span>` : ''), 'sem CPF')}
+      ${linha('Nascimento', dOk(d(p.nasc)) ? `<span class="mono">${br(d(p.nasc))}</span>${idade(p.nasc)!=null?` · ${idade(p.nasc)} anos`:''}` : '')}
+      ${linha('Telefone', p.tel ? (wa ? `<a class="telink" href="${wa}" target="_blank" rel="noopener">${telBonito(p.tel)}</a>` : `<span class="mono">${telBonito(p.tel)}</span>`) : '')}
+      ${linha('E-mail', p.email ? `<a class="telink" href="mailto:${p.email}">${p.email}</a>` : '')}
+      ${linha('Instagram', p.insta ? `<a class="telink" style="color:var(--brass)" href="${linkInsta(p.insta)}" target="_blank" rel="noopener">@${instaUser(p.insta)}</a>` : '')}
+      ${linha('Especialidade', p.nicho)}
+      ${linha('Foto', p.foto ? 'no Drive' : `<a class="telink" href="${linkFoto(p.matricula)}" target="_blank" rel="noopener">enviar foto</a>${p.insta?` · <a class="telink" href="https://www.google.com/search?tbm=isch&q=${encodeURIComponent('@'+instaUser(p.insta))}" target="_blank" rel="noopener">buscar no Google</a>`:''}`)}
+    </div>`;
+}
+
+/* ---------- aba financeiro ---------- */
+function blocoFinanceiro(p, temFin){
+  if(!temFin) return `<div class="vaziob">Sem registro financeiro para este aluno.<br><span>O financeiro vem das planilhas de evento, casado por e-mail.</span></div>`;
+  const t = p.totais;
+  return `
+    ${ehAdmin() ? `<div class="minigrid">
+      <div class="mini"><span>Contratado</span><b class="peq">${BRL.format(t.contratado)}</b></div>
+      <div class="mini"><span>Já pago</span><b class="peq t-ok">${BRL.format(t.pago)}</b></div>
+      <div class="mini"><span>Em aberto</span><b class="peq">${BRL.format(t.aberto)}</b></div>
+      <div class="mini"><span>Atrasado</span><b class="peq ${t.atrasado?'t-danger':''}">${BRL.format(t.atrasado)}</b></div>
+    </div>` : `<div class="minigrid">
+      <div class="mini"><span>Situação</span><b class="peq t-${p.finTom}">${p.fin}</b></div>
+      <div class="mini"><span>Parcelas pagas</span><b>${(p.financas||[]).reduce((a,x)=>a+(x.pagas||0),0)}</b></div>
+    </div>`}
+
+    ${(p.financas || []).map(x => `
+      <div class="fin">
+        <div class="fintop">
+          <span class="finprog">${x.turma || x.origem}${x.turma && x.origem ? ' · ' + x.origem : ''}</span>
+          <span class="badge b-${/atras/i.test(x.situacao)?'danger':/em dia/i.test(x.situacao)?'ok':/quitad/i.test(x.situacao)?'cool':/cancel/i.test(x.situacao)?'off':'warn'}">${x.situacao || '—'}</span>
+        </div>
+        <div class="finline">
+          <span><b>${x.pagas}</b> parcela${x.pagas===1?'':'s'} paga${x.pagas===1?'':'s'}</span>
+          ${ehAdmin() && x.valorParcela ? `<span>de <b>${BRL.format(x.valorParcela)}</b></span>` : ''}
+          ${ehAdmin() && x.recebido ? `<span>Recebido <b>${BRL.format(x.recebido)}</b></span>` : ''}
+          ${ehAdmin() && x.falta ? `<span>Falta <b>${BRL.format(x.falta)}</b></span>` : ''}
+          ${x.vencimento ? `<span>Vence dia <b>${x.vencimento}</b></span>` : ''}
+          ${x.plataforma ? `<span>${x.plataforma}</span>` : ''}
+        </div>
+        ${mesBonito(x.ultimoPago) ? `<div class="finline" style="margin-top:6px"><span>Último mês pago <b>${mesBonito(x.ultimoPago)}</b></span></div>` : ''}
+      </div>`).join('')}
+
+    ${p.matriculas.filter(m => m.cond && m.cond.original && m.cond.tipo !== 'vazio').map(m => `
+      <div class="cond ${m.cond.revisar?'crev':''}">
+        <span class="condlab">Condição · ${m.programa}</span>
         <span class="condtxt">${m.cond.original}</span>
         <span class="condint">${
           m.cond.tipo==='cortesia' ? 'cortesia — sem cobrança' :
@@ -1419,18 +1752,14 @@ function ficha(){
           m.cond.nParcelas + 'x ' + BRL.format(m.cond.valorParcela) +
           (ehAdmin() && m.cond.total ? ' = ' + BRL.format(m.cond.total) : '')
         }</span>
-      </div>` : ''}
-      <div class="finline">
-        ${m.nParcelas ? `<span><b>${m.pagas} de ${m.nParcelas}</b> parcelas pagas</span>` : ''}
-        ${ehAdmin()?`<span>${m.nParcelas===1?'À vista':`${m.nParcelas}x`} <b>${BRL.format(m.valorParcela)}</b></span>
-        <span>Em aberto <b>${BRL.format(m.aberto)}</b></span>`:''}
-        ${m.proxima?`<span>Próxima <b>${br(m.proxima.venc)}</b></span>`:''}
-      </div>
-      ${m.atrasadas.length?`<div class="late">${m.atrasadas.map(a=>`
-        <div class="lateitem"><span>Parcela ${a.n} — venceu ${br(a.venc)}</span>${ehAdmin()?`<span class="mono">${BRL.format(a.valor)}</span>`:''}</div>`).join('')}</div>`:''}
-    </div>`).join('');
+      </div>`).join('')}`;
+}
 
-  const entregasHtml = p.matriculas.filter(m=>!m.cancelado).map(m=>`
+/* ---------- aba entregas ---------- */
+function blocoEntregas(p){
+  const vivas = p.matriculas.filter(m => !m.cancelado && m.entregas && m.entregas.length);
+  if(!vivas.length) return `<div class="vaziob">Sem entregas cadastradas.<br><span>O catálogo vem da coluna Entregas das planilhas de turma.</span></div>`;
+  return vivas.map(m => `
     <div class="fin">
       <div class="fintop">
         <span class="finprog">${m.programa}</span>
@@ -1440,26 +1769,7 @@ function ficha(){
         <div class="ses">
           <div class="sestopo">
             <span class="sesnome">${e.nome}</span>
-            <span class="sesnums">
-              <span>Realizadas <b>${e.realizadas} de ${e.esperado}</b></span>
-              <span class="sepv">·</span>
-              <span>Presente em <b class="${e.presente===e.realizadas?'vok':e.ausente?'vbad':''}">${e.presente} de ${e.realizadas}</b></span>
-            </span>
-          </div>
-          <div class="sesitens">
-            ${e.sessoes.map(s=>`
-              <div class="sesitem p-${s.presenca.replace(' ','')}">
-                <span class="sesdata mono">${br(s.dataD)}</span>
-                <span class="sestit">${s.titulo}</span>
-                <span class="sesmarca">${s.presenca==='presente'
-                    ? 'presente' + (s.minutos!=null ? ` <i class="min${s.minutos < s.duracao*0.3 ? ' curta' : ''}">${s.minutos} min</i>` : '')
-                    : s.presenca==='ausente' ? 'faltou' : 'não conferida'}</span>
-              </div>`).join('') || '<div class="sesvazio">Nenhuma sessão realizada ainda neste ciclo.</div>'}
-            ${e.proxima ? `<div class="sesitem p-futura">
-                <span class="sesdata mono">${br(e.proxima.dataD)}</span>
-                <span class="sestit">${e.proxima.titulo}</span>
-                <span class="sesmarca">agendada</span>
-              </div>` : ''}
+            <span class="sesnums"><span>Realizadas <b>${e.realizadas} de ${e.esperado}</b></span></span>
           </div>
         </div>` : `
         <div class="ent">
@@ -1468,179 +1778,9 @@ function ficha(){
           <div class="entnum mono">${e.feito}/${e.esperado}</div>
           <div class="entdata mono">${e.ultima?br(e.ultima):'—'}</div>
         </div>`).join('')}
-    </div>`).join('') || '<div class="soon">Sem entregas cadastradas para os programas deste aluno.</div>';
-
-  const diagHtml = p.diagnosticos.length ? `
-    <div class="sec">
-      <div class="sech">Diagnósticos</div>
-      ${p.diagnosticos.map(dg=>`
-        <div class="fin">
-          <div class="fintop">
-            <span class="finprog">${dg.titulo}</span>
-            <span class="mono" style="font-size:12px;color:var(--muted)">${br(dg.dataD)}</span>
-          </div>
-          <div class="diaggrid">
-            ${(dg.resumo||[]).map(r=>`<div class="diagitem"><div class="k">${r[0]}</div><div class="v">${r[1]}</div></div>`).join('')}
-          </div>
-        </div>`).join('')}
-    </div>` : '';
-
-  const fotosHtml = p.fotos.length ? `
-    <div class="sec">
-      <div class="sech">Fotos em eventos</div>
-      <div class="galeria">
-        ${p.fotos.map(f=>`
-          <figure class="gitem">
-            <div class="gimg"><img src="${fotoDoDrive(f.link,240)}" alt="${f.titulo}" loading="lazy"
-              onerror="this.parentNode.classList.add('gvazia')"></div>
-            <figcaption>${f.titulo}<span class="mono">${br(f.dataD)}</span></figcaption>
-          </figure>`).join('')}
-      </div>
-    </div>` : '';
-
-  const TIPO = {
-    entrega:     ['Entrega',     'ok'],
-    diagnostico: ['Diagnóstico', 'cool'],
-    pedido:      ['Pedido',      'warn'],
-    evento:      ['Evento',      'brass'],
-    foto:        ['Foto',        'off']
-  };
-  const conta = {};
-  p.historico.forEach(e => conta[e.tipo] = (conta[e.tipo]||0) + 1);
-  const filtros = ['todos'].concat(Object.keys(TIPO).filter(t => conta[t]));
-  const chipsTl = `<div class="tlfiltros">` + filtros.map(t =>
-    `<button class="chip ${t==='todos'?'on':''}" onclick="filtrarTl(this,'${t}')">${t==='todos'?'Tudo':TIPO[t][0]}${t==='todos'?'':' ('+conta[t]+')'}</button>`).join('') + `</div>`;
-
-  const linhaHtml = p.historico.length ? chipsTl + `<div class="tl" id="tl" data-f="todos">` + p.historico.map(e=>{
-    const [rot,cor] = TIPO[e.tipo] || ['—','off'];
-    return `<div class="tlrow" data-t="${e.tipo}">
-      <div class="tldata mono">${e.dataD ? br(e.dataD) : '—'}</div>
-      <div class="tlmark"><span class="tldot t-${cor}"></span></div>
-      <div class="tlcorpo">
-        <div class="tltopo"><span class="tltit">${e.titulo}</span><span class="tltipo t-${cor}">${rot}</span></div>
-        ${e.programa ? `<div class="tlsub">${e.programa}</div>` : ''}
-        ${e.detalhe ? `<div class="tlsub">${e.detalhe}</div>` : ''}
-      </div>
-    </div>`;
-  }).join('') + `</div>` : '<div class="soon">Nada registrado para este aluno ainda.</div>';
-
-  const t=p.totais;
-  /* Sem valor nenhum, o bloco financeiro seria quatro zeros gigantes.
-     Melhor nao mostrar: a condicao aparece junto de cada programa. */
-  const temFin = (p.financas && p.financas.length) || t.contratado > 0 || t.pago > 0 ||
-                 t.atrasado > 0 || p.matriculas.some(m => m.nParcelas > 0);
-
-  const finReais = (p.financas || []).map(x => `
-    <div class="fin">
-      <div class="fintop">
-        <span class="finprog">${x.turma || x.origem}${x.turma && x.origem ? ' · ' + x.origem : ''}</span>
-        <span class="badge b-${/atras/i.test(x.situacao)?'danger':/em dia/i.test(x.situacao)?'ok':/quitad/i.test(x.situacao)?'cool':/cancel/i.test(x.situacao)?'off':'warn'}">${x.situacao || '—'}</span>
-      </div>
-      <div class="finline">
-        <span><b>${x.pagas}</b> parcela${x.pagas===1?'':'s'} paga${x.pagas===1?'':'s'}</span>
-        ${ehAdmin() && x.valorParcela ? `<span>de <b>${BRL.format(x.valorParcela)}</b></span>` : ''}
-        ${ehAdmin() && x.recebido ? `<span>Recebido <b>${BRL.format(x.recebido)}</b></span>` : ''}
-        ${ehAdmin() && x.falta ? `<span>Falta <b>${BRL.format(x.falta)}</b></span>` : ''}
-        ${x.vencimento ? `<span>Vence dia <b>${x.vencimento}</b></span>` : ''}
-        ${x.plataforma ? `<span>${x.plataforma}</span>` : ''}
-      </div>
-      ${x.ultimoPago ? `<div class="finline" style="margin-top:6px"><span>Último mês pago <b>${x.ultimoPago}</b></span></div>` : ''}
     </div>`).join('');
-  el.innerHTML = `
-    <button class="close" onclick="fechar()" aria-label="Fechar ficha" title="Fechar (Esc)">
-      <svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg>
-    </button>
-
-    <div class="fhead">
-      <div class="fotobloco">
-        <div class="fphoto">${p.foto ? '<img src="'+fotoDoDrive(p.foto,300)+'" alt="Foto de '+p.nome+'" onerror="this.replaceWith(document.createTextNode(\''+iniciais(p.nome)+'\'))">' : iniciais(p.nome)}</div>
-        <a class="addfoto" href="${linkFoto(p.matricula)}" target="_blank" rel="noopener">${p.foto ? 'trocar foto' : '+ adicionar foto'}</a>
-        ${!p.foto && p.insta ? `<a class="addfoto" href="https://www.google.com/search?tbm=isch&q=${encodeURIComponent('@'+instaUser(p.insta))}" target="_blank" rel="noopener">buscar no Google</a>` : ''}
-      </div>
-      <div class="fid">
-        <div class="fname">${p.nome}</div>
-        <div class="fmeta">
-          <span class="mono fmat">${p.matricula}</span>
-          ${p.nicho ? `<span class="nicho">${p.nicho}</span>` : ''}
-          ${idade(p.nasc) != null ? `<span>${idade(p.nasc)} anos</span>` : ''}
-          <span>${p.matriculas.length} ${p.matriculas.length===1?'programa':'programas'}</span>
-        </div>
-      </div>
-      ${wa ? `<a class="wa" href="${wa}" target="_blank" rel="noopener">
-        <svg viewBox="0 0 24 24"><path d="M12 2a10 10 0 0 0-8.6 15L2 22l5.2-1.4A10 10 0 1 0 12 2zm5.8 14.2c-.2.7-1.2 1.3-2 1.4-.5.1-1.2.1-1.9-.1-.4-.2-1-.4-1.8-.7-3.1-1.3-5.1-4.4-5.3-4.6-.1-.2-1.2-1.6-1.2-3s.7-2.1 1-2.4c.3-.3.6-.4.8-.4h.6c.2 0 .4 0 .7.5l.9 2.2c.1.2.1.4 0 .5l-.4.5-.3.4c-.1.1-.3.3-.1.6.1.3.7 1.2 1.5 1.9 1 .9 1.8 1.2 2.1 1.3.3.1.4.1.6-.1l.9-1c.2-.2.4-.2.6-.1l2 1c.3.1.5.2.5.3.1.2.1.7-.1 1.3z"/></svg>
-        Abrir WhatsApp
-      </a>` : `<span class="wa" style="opacity:.5;cursor:default">sem WhatsApp</span>`}
-      ${p.insta ? `<a class="ig" href="${linkInsta(p.insta)}" target="_blank" rel="noopener">
-        <svg viewBox="0 0 24 24"><rect x="2.5" y="2.5" width="19" height="19" rx="5.5"/><circle cx="12" cy="12" r="4.2"/><circle cx="17.6" cy="6.4" r="1.2" fill="currentColor" stroke="none"/></svg>
-        @${instaUser(p.insta)}
-      </a>` : ''}
-      <button class="rel" onclick="abrirRelatorio()">
-        <svg viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6"/><path d="M8 13h8M8 17h5"/></svg>
-        Resumo
-      </button>
-      <button class="rel" onclick="baixarFicha()" title="Gerar PDF da ficha">
-        <svg viewBox="0 0 24 24"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><path d="M7 10l5 5 5-5"/><path d="M12 15V3"/></svg>
-        Baixar ficha
-      </button>
-    </div>
-
-    <div class="sec">
-      <div class="sech">Programas e ciclo</div>
-      ${cursos}
-    </div>
-
-    ${temFin ? `<div class="sec">
-      <div class="sech">Resumo financeiro</div>
-      ${ehAdmin() ? `<div class="grid">
-        <div class="cell"><div class="k">Contratado</div><div class="v big">${BRL.format(t.contratado)}</div></div>
-        <div class="cell"><div class="k">Já pago</div><div class="v big green">${BRL.format(t.pago)}</div></div>
-        <div class="cell"><div class="k">Em aberto</div><div class="v big">${BRL.format(t.aberto)}</div></div>
-        <div class="cell"><div class="k">Atrasado</div><div class="v big ${t.atrasado>0?'red':''}">${BRL.format(t.atrasado)}</div></div>
-      </div>` : `<div class="grid">
-        <div class="cell"><div class="k">Situação</div><div class="v big ${p.finTom==='danger'?'red':p.finTom==='ok'?'green':''}">${p.fin}</div></div>
-        <div class="cell"><div class="k">Parcelas pagas</div><div class="v big">${p.matriculas.filter(m=>!m.cancelado).reduce((s,m)=>s+m.pagas,0)} de ${p.matriculas.filter(m=>!m.cancelado).reduce((s,m)=>s+m.nParcelas,0)}</div></div>
-        <div class="cell"><div class="k">Parcelas em atraso</div><div class="v big ${p.matriculas.some(m=>m.atrasadas.length)?'red':''}">${p.matriculas.reduce((s,m)=>s+m.atrasadas.length,0)}</div></div>
-      </div>
-`}
-      ${finReais || finCards}
-    </div>` : ''}
-
-
-    ${aniversario}
-
-    <div class="sec">
-      <div class="sech">Cadastro</div>
-      <div class="grid">
-        <div class="cell"><div class="k">Telefone</div><div class="v mono">${p.tel ? (wa ? `<a class="telink" href="${wa}" target="_blank" rel="noopener">${telBonito(p.tel)}</a>` : telBonito(p.tel)+' <i style="font-style:normal;color:var(--warn);font-size:11px">fora do padrão BR</i>') : '<span class="vazio">—</span>'}</div></div>
-        <div class="cell"><div class="k">CPF</div><div class="v mono">${p.cpfReal ? (ehAdmin()?p.cpfReal.replace(/(\d{3})(\d{3})(\d{3})(\d{2})/,'$1.$2.$3-$4'):cpfMascarado(p.cpfReal)) : (p.cpfMasc || '<span class="vazio">sem CPF</span>')}</div></div>
-        <div class="cell"><div class="k">Nascimento</div><div class="v mono">${dOk(d(p.nasc)) ? br(d(p.nasc)) : '<span class=\'vazio\'>—</span>'}</div></div>
-        <div class="cell"><div class="k">Nascimento (idade)</div><div class="v">${idade(p.nasc) != null ? idade(p.nasc)+' anos' : '<span class=\'vazio\'>—</span>'}</div></div>
-        <div class="cell"><div class="k">Endereço</div><div class="v empty">não cadastrado</div></div>
-        <div class="cell"><div class="k">E-mail</div><div class="v empty">não cadastrado</div></div>
-        <div class="cell"><div class="k">Instagram</div><div class="v ${p.insta?'':'empty'}">${p.insta ? `<a class="telink" style="color:var(--brass)" href="${linkInsta(p.insta)}" target="_blank" rel="noopener">@${instaUser(p.insta)}</a>` : 'não cadastrado'}</div></div>
-        <div class="cell"><div class="k">Foto</div><div class="v ${p.foto?'':'empty'}">${p.foto?'no Drive':'não enviada'}</div></div>
-      </div>
-    </div>
-
-    <div class="sec">
-      <div class="sech">Entregas do programa</div>
-      ${entregasHtml}
-    </div>
-
-    ${diagHtml}
-    ${fotosHtml}
-
-    <div class="sec">
-      <div class="sech">Linha do tempo</div>
-      ${linhaHtml}
-    </div>
-
-    <div class="soprint">
-      <div><b>${p.nome}</b> — ${p.matricula}${p.nicho ? ' — ' + p.nicho : ''}</div>
-      <div>Ficha gerada em ${br(HOJE)} · ${ehAdmin() ? 'versão com valores' : 'versão sem valores'} · Documento interno: contém dado pessoal, não distribuir.</div>
-    </div>
-  `;
 }
+
 
 function textoResumo(p){
   const L = [];
@@ -1791,7 +1931,7 @@ function baixarFicha(){
 document.addEventListener('keydown', e => {
   if(e.key !== 'Escape') return;
   if(!document.getElementById('modal').classList.contains('hidden')) fecharModal();
-  else if(sel) fechar();
+  else if(sel) fecharFicha();
 });
 document.getElementById('pass').focus();
 </script>
