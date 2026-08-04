@@ -41,6 +41,48 @@ button,input,select{font-family:inherit;font-size:inherit}
 
 .top{display:flex;align-items:center;gap:20px;padding:12px 20px;border-bottom:1px solid var(--line);background:var(--panel);position:sticky;top:0;z-index:20}
 .logo{font-family:'Archivo',sans-serif;font-weight:700;font-size:13px;letter-spacing:4px;color:var(--brass);flex-shrink:0;cursor:pointer;background:none;border:none;padding:0}
+.abas{display:flex;gap:2px;background:var(--panel-2);border:1px solid var(--line);border-radius:var(--r);padding:2px;flex-shrink:0}
+.aba{padding:5px 13px;border:none;border-radius:3px;background:none;color:var(--muted);font-size:12.5px;cursor:pointer}
+.aba:hover{color:var(--text-2)}
+.aba.on{background:var(--panel-3);color:var(--brass);font-weight:600}
+
+.turmasview{padding:26px 30px 60px;overflow-y:auto;height:calc(100vh - 53px)}
+.pvhead{display:flex;align-items:baseline;justify-content:space-between;gap:16px;flex-wrap:wrap;margin-bottom:20px}
+.pvhead h1{font-family:'Archivo',sans-serif;font-size:26px;font-weight:600;letter-spacing:-.5px}
+.pvhead span{font-size:11.5px;letter-spacing:1.6px;text-transform:uppercase;color:var(--muted-2)}
+
+.pgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:14px}
+.pcard{text-align:left;background:var(--panel);border:1px solid var(--line-soft);border-radius:8px;padding:0;color:inherit;cursor:pointer;overflow:hidden;display:flex;flex-direction:column}
+.pcard:hover{border-color:var(--brass-dim)}
+.pcardhead{padding:16px 18px 14px;border-bottom:1px solid var(--line-soft)}
+.pnome{font-family:'Archivo',sans-serif;font-size:19px;font-weight:600;letter-spacing:-.3px}
+.psub{font-size:11.5px;letter-spacing:1.4px;text-transform:uppercase;color:var(--muted-2);margin-top:5px}
+.pcardbody{padding:14px 18px 16px}
+.plinha{display:flex;justify-content:space-between;align-items:baseline;padding:5px 0;font-size:13.5px;color:var(--muted)}
+.plinha b{font-family:'Archivo',sans-serif;font-size:17px;font-weight:600;color:var(--text)}
+.ptags{display:flex;gap:7px;flex-wrap:wrap;margin-top:11px}
+.ptag{font-size:10.5px;letter-spacing:.8px;text-transform:uppercase;padding:4px 9px;border-radius:3px;border:1px solid currentColor;font-weight:600}
+
+.voltar{background:none;border:none;color:var(--muted);font-size:12px;letter-spacing:1.2px;text-transform:uppercase;cursor:pointer;padding:0 0 16px}
+.voltar:hover{color:var(--brass)}
+.subabas{display:flex;flex-wrap:wrap;gap:2px 4px;border-bottom:1px solid var(--line-soft);padding-bottom:2px}
+.subaba{background:none;border:none;border-bottom:2px solid transparent;padding:7px 11px;color:var(--muted);font-size:12.5px;cursor:pointer;white-space:nowrap}
+.subaba:hover{color:var(--text-2)}
+.subaba.on{color:var(--brass);border-bottom-color:var(--brass);font-weight:600}
+
+.resumoT{display:flex;flex-wrap:wrap;gap:14px;align-items:center;font-size:12.5px;padding-bottom:12px;margin-bottom:2px;border-bottom:1px solid var(--line-soft)}
+.resumoT .exib{margin-left:auto;color:var(--muted-2)}
+.tabelaT{display:flex;flex-direction:column}
+.trow{display:grid;grid-template-columns:minmax(0,2.4fr) 1.2fr .8fr .8fr .9fr .9fr;gap:12px;align-items:center;padding:9px 6px;border-bottom:1px solid var(--line-soft);background:none;border-left:none;border-right:none;border-top:none;color:inherit;text-align:left;font:inherit;cursor:pointer}
+.trow:hover{background:var(--panel-2)}
+.trow.thead{font-size:10.5px;letter-spacing:1.4px;text-transform:uppercase;color:var(--muted-2);cursor:default;padding-top:14px}
+.trow.thead:hover{background:none}
+.tnomecel{display:flex;align-items:center;gap:9px;min-width:0}
+.tnomecel span:last-child{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-size:13.5px}
+.av.peq{width:26px;height:26px;font-size:9.5px}
+.cinza{color:var(--muted-2);font-size:12px}
+.vaziot{padding:34px;text-align:center;color:var(--muted-2);font-size:13px}
+
 .searchbox{flex:1;max-width:420px;position:relative}
 .searchbox input{width:100%;padding:9px 14px 9px 36px;border-radius:var(--r);background:var(--panel-2);border:1px solid var(--line);color:var(--text)}
 .searchbox input:focus{outline:none;border-color:var(--brass-dim);background:var(--panel-3)}
@@ -325,7 +367,14 @@ button,input,select{font-family:inherit;font-size:inherit}
   .fname{font-size:23px}
   .fhead{padding-right:40px}
   .close{top:14px;right:14px}
-  .top{padding:10px 14px;gap:12px}
+  .abas{order:3}
+  .turmasview{padding:16px 14px 50px;height:auto}
+  .pgrid{grid-template-columns:1fr}
+  .turmasview{padding:16px 14px 50px}
+  .trow{grid-template-columns:1fr auto;gap:6px}
+  .trow > span:nth-child(2),.trow > span:nth-child(3),.trow > span:nth-child(4){display:none}
+  .trow.thead{display:none}
+  .top{padding:10px 14px;gap:10px;flex-wrap:wrap}
   .topmeta{display:none} .papel{display:none} .atu span{display:none} .atu{padding:6px 8px}
 }
 @media(prefers-reduced-motion:reduce){
@@ -353,6 +402,10 @@ button,input,select{font-family:inherit;font-size:inherit}
 <div id="app" class="hidden">
   <header class="top">
     <button class="logo" onclick="limpar()">GH MEMBERS</button>
+    <div class="abas">
+      <button class="aba on" id="abaAlunos" onclick="verAba('alunos')">Alunos</button>
+      <button class="aba" id="abaTurmas" onclick="verAba('turmas')">Turmas</button>
+    </div>
     <div class="searchbox">
       <svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.8-3.8"/></svg>
       <input id="q" type="search" placeholder="Buscar por nome, telefone ou matrícula" oninput="render()">
@@ -376,6 +429,7 @@ button,input,select{font-family:inherit;font-size:inherit}
       <div class="filters">
         <select id="fprog" onchange="render()"></select>
         <select id="fnicho" onchange="render()"></select>
+        <select id="fturma" onchange="render()" class="hidden"></select>
         <div class="fgroup">
           <div class="flab">Ciclo do contrato</div>
           <div class="chips" id="fciclo"></div>
@@ -390,6 +444,8 @@ button,input,select{font-family:inherit;font-size:inherit}
     </aside>
     <main class="detail" id="detail"></main>
   </div>
+
+  <div class="turmasview hidden" id="turmasview"></div>
 
   <div id="modal" class="modalbg hidden" onclick="if(event.target===this)fecharModal()">
     <div class="modal">
@@ -431,6 +487,7 @@ let MATRICULAS = [];
 let ENTREGAS = {};
 let EVENTOS = [];
 let CONFLITOS = [];
+let FINANCEIRO = [];
 const SESSOES = [];
 const PRESENCAS = [];
 
@@ -526,12 +583,28 @@ const HOJE = new Date(); HOJE.setHours(0,0,0,0);
 const DIA = 86400000;
 const BRL = new Intl.NumberFormat('pt-BR',{style:'currency',currency:'BRL',maximumFractionDigits:0});
 
-function d(s){ const [a,m,x]=s.split('-').map(Number); return new Date(a,m-1,x); }
-function br(dt){ return dt.toLocaleDateString('pt-BR'); }
+/* O Sheets devolve data como objeto, que vira "2025-09-10T03:00:00.000Z"
+   no JSON. Antes eu esperava so "2025-09-10" e dava Invalid Date. */
+function d(s){
+  if(s instanceof Date) return s;
+  const t = String(s || '').trim();
+  if(!t) return null;
+  let m = t.match(/^(\d{4})-(\d{2})-(\d{2})/);
+  if(m) return new Date(+m[1], +m[2]-1, +m[3]);
+  m = t.match(/^(\d{1,2})[\/.-](\d{1,2})[\/.-](\d{2,4})/);
+  if(m){
+    let a = +m[3]; if(a < 100) a += a > 40 ? 1900 : 2000;
+    return new Date(a, +m[2]-1, +m[1]);
+  }
+  const dt = new Date(t);
+  return isNaN(dt) ? null : dt;
+}
+function dOk(x){ return x instanceof Date && !isNaN(x); }
+function br(dt){ return dOk(dt) ? dt.toLocaleDateString('pt-BR') : '—'; }
 function addMeses(dt,n){ const r=new Date(dt); r.setMonth(r.getMonth()+n); return r; }
 
 function calcular(m){
-  const entrada = d(m.entrada);
+  const entrada = dOk(d(m.entrada)) ? d(m.entrada) : new Date(HOJE);
   const cfgProg = PROGRAMAS[m.programa] || { ciclo: 12 };
   const renov = addMeses(entrada, cfgProg.ciclo);
   const restam = Math.round((renov-HOJE)/DIA);
@@ -636,17 +709,33 @@ function montarDados(){
     aberto:     vivas.reduce((s,m)=>s+m.aberto,0),
     atrasado:   vivas.reduce((s,m)=>s+m.atrasado,0)
   };
-  const finTom = vivas.some(m=>m.fin==='Atrasado') ? 'danger'
+  let finTom = vivas.some(m=>m.fin==='Atrasado') ? 'danger'
                : vivas.some(m=>m.fin==='Em dia')   ? 'ok'
                : vivas.length ? 'cool' : 'off';
-  const fin = finTom==='danger' ? 'Atrasado' : finTom==='ok' ? 'Em dia' : finTom==='cool' ? 'Quitado' : '—';
+  let fin = finTom==='danger' ? 'Atrasado' : finTom==='ok' ? 'Em dia' : finTom==='cool' ? 'Quitado' : '—';
   const historico = EVENTOS.filter(e => e.cpf === p.cpf)
                            .map(e => ({...e, dataD: e.data ? d(e.data) : null}))
                            .sort((a,b) => (b.dataD ? b.dataD.getTime() : 0) - (a.dataD ? a.dataD.getTime() : 0));
   const diagnosticos = historico.filter(e => e.tipo === 'diagnostico');
   const fotos        = historico.filter(e => e.tipo === 'foto');
+  /* Quando existe registro financeiro de verdade, ele manda: a leitura
+     da condicao era so uma estimativa a partir de texto. */
+  const financas = FINANCEIRO.filter(x => x.mat === (p.matriculaFixa || ''));
+  if(financas.length){
+    totais.contratado = financas.reduce((a,x)=>a+((x.recebido||0)+(x.falta||0)),0);
+    totais.pago       = financas.reduce((a,x)=>a+(x.recebido||0),0);
+    totais.aberto     = financas.reduce((a,x)=>a+(x.falta||0),0);
+    totais.atrasado   = financas.filter(x=>/atras/i.test(x.situacao))
+                                .reduce((a,x)=>a+(x.falta||0),0);
+    const sit = financas.map(x=>x.situacao.toLowerCase());
+    if(sit.some(x=>/atras/.test(x)))      { fin='Atrasado'; finTom='danger'; }
+    else if(sit.some(x=>/em dia/.test(x))){ fin='Em dia';   finTom='ok';     }
+    else if(sit.some(x=>/quitad/.test(x))){ fin='Quitado';  finTom='cool';   }
+    else if(sit.some(x=>/ganhou/.test(x))){ fin='Cortesia'; finTom='cool';   }
+  }
+
   return {...p, matricula: p.matriculaFixa || matriculaDeCPF(p.cpfReal), matriculas:ms, tom: ms[0]?ms[0].tom:'off',
-          totais, fin, finTom, historico, diagnosticos, fotos};
+          totais, fin, finTom, historico, diagnosticos, fotos, financas};
   });
 
 /* Duas pessoas com o mesmo miolo de CPF geram a mesma matrícula.
@@ -686,12 +775,12 @@ function ligarCadeiras(){
 }
 
 function diasAteAniversario(nasc){
-  const n=d(nasc); let prox=new Date(HOJE.getFullYear(),n.getMonth(),n.getDate());
+  const n=d(nasc); if(!dOk(n)) return 999; let prox=new Date(HOJE.getFullYear(),n.getMonth(),n.getDate());
   if(prox<HOJE) prox.setFullYear(prox.getFullYear()+1);
   return Math.round((prox-HOJE)/DIA);
 }
 function idade(nasc){
-  const n=d(nasc); let i=HOJE.getFullYear()-n.getFullYear();
+  const n=d(nasc); if(!dOk(n)) return null; let i=HOJE.getFullYear()-n.getFullYear();
   const m=HOJE.getMonth()-n.getMonth();
   if(m<0||(m===0&&HOJE.getDate()<n.getDate())) i--;
   return i;
@@ -855,6 +944,24 @@ function carregar(j){
     ENTREGAS[p].push({ nome: txt(c.ENTREGA), esperado: num(c.QTD_NO_TEXTO) || 1 });
   });
 
+  /* Financeiro vem das planilhas de evento, casado por e-mail no script.
+     Uma linha por contrato: quanto foi pago, quanto falta, situacao. */
+  FINANCEIRO = (j.financeiro || []).filter(x => txt(x.MATRICULA)).map(x => ({
+    mat: txt(x.MATRICULA),
+    turma: txt(x.TURMA),
+    origem: txt(x.ORIGEM),
+    entrada: num(x.ENTRADA),
+    valorParcela: num(x.VALOR_PARCELA),
+    pagas: num(x.PAGAS_PELA_GRADE) || 0,
+    recebido: num(x.VALOR_RECEBIDO),
+    falta: num(x.FALTA_RECEBER),
+    situacao: txt(x.SITUACAO),
+    plataforma: txt(x.PLATAFORMA),
+    vencimento: txt(x.DIA_VENCIMENTO),
+    ultimoPago: txt(x.ULTIMO_MES_PAGO),
+    meses: txt(x.MESES_PAGOS) ? txt(x.MESES_PAGOS).split(' ') : []
+  }));
+
   /* Cada check da planilha vira uma linha do historico. Sem data:
      as colunas de origem sao TRUE/FALSE, nao registram quando. */
   EVENTOS = (j.checkins || []).map(c => ({
@@ -918,6 +1025,14 @@ function iniciar(){
   render();
 }
 
+function limparFiltros(){
+  document.getElementById('fprog').value = '';
+  document.getElementById('fnicho').value = '';
+  document.getElementById('fturma').value = '';
+  fCiclo = 'Todos'; fFin = 'Todos';
+  iniciar();
+}
+
 function setCiclo(s){
   fCiclo=s;
   document.querySelectorAll('#fciclo .chip').forEach(c=>c.classList.toggle('on', c.textContent===s));
@@ -932,15 +1047,17 @@ function setFin(s){
   });
   render();
 }
-function limpar(){ document.getElementById('q').value=''; sel=null; render(); }
+function limpar(){ document.getElementById('q').value=''; sel=null; verAba('alunos'); render(); }
 function fechar(){ sel=null; render(); }
 
 function filtrados(){
   const q=document.getElementById('q').value.trim().toLowerCase();
   const prog=document.getElementById('fprog').value;
+  const turma=document.getElementById('fturma').value;
   return DADOS.filter(p=>{
-    if(q && !(p.nome.toLowerCase().includes(q) || p.tel.includes(q.replace(/\D/g,'')) || p.matricula.toLowerCase().includes(q))) return false;
+    if(q && !(p.nome.toLowerCase().includes(q) || (p.tel||'').includes(q.replace(/\D/g,'')) || (p.matricula||'').toLowerCase().includes(q))) return false;
     if(prog && !p.matriculas.some(m=>m.programa===prog)) return false;
+    if(turma && !p.matriculas.some(m=>m.programa===prog && m.turma===turma)) return false;
     const nicho=document.getElementById('fnicho').value;
     if(nicho && p.nicho!==nicho) return false;
     if(fCiclo!=='Todos' && !p.matriculas.some(m=>m.ciclo===fCiclo)) return false;
@@ -950,14 +1067,21 @@ function filtrados(){
 }
 
 function render(){
+  atualizarTurmas();
   const lista=filtrados();
   document.getElementById('lcount').textContent = lista.length + (lista.length===1?' aluno':' alunos');
   document.getElementById('rows').innerHTML = lista.length ? lista.map(p=>`
     <button class="row ${sel===p.cpf?'on':''}" onclick="abrir('${p.cpf}')">
-      <span class="av">${p.foto ? '<img src="'+fotoDoDrive(p.foto,80)+'" alt="" onerror="this.replaceWith(document.createTextNode(\''+iniciais(p.nome)+'\'))">' : iniciais(p.nome)}</span>
+      <span class="av">${p.foto ? `<img src="${fotoDoDrive(p.foto,80)}" alt="" onerror="this.replaceWith(document.createTextNode('${iniciais(p.nome)}'))">` : iniciais(p.nome)}</span>
       <span class="rowmain">
         <span class="rowname">${p.nome}</span>
-        <span class="rowsub">${p.nicho ? p.nicho + ' · ' : ''}${p.matriculas.map(m=>m.programa).join(' · ')}</span>
+        <span class="rowsub">${(() => {
+          const prog = document.getElementById('fprog').value;
+          const turma = document.getElementById('fturma').value;
+          if(prog && turma) return prog + ' · ' + turma;
+          if(prog) return p.matriculas.filter(m=>m.programa===prog).map(m=>prog + ' · ' + m.turma).join(' | ');
+          return (p.nicho ? p.nicho + ' · ' : '') + [...new Set(p.matriculas.map(m=>m.programa))].join(' · ');
+        })()}</span>
       </span>
       <span class="rowtag">
         <span class="dot" style="background:${COR[p.tom]}"></span>
@@ -970,6 +1094,206 @@ function render(){
 }
 
 function abrir(cpf){ sel=cpf; render(); }
+
+let ABA = 'alunos';
+function verAba(qual){
+  ABA = qual;
+  document.getElementById('abaAlunos').classList.toggle('on', qual==='alunos');
+  document.getElementById('abaTurmas').classList.toggle('on', qual==='turmas');
+  document.querySelector('.layout').classList.toggle('hidden', qual!=='alunos');
+  document.getElementById('turmasview').classList.toggle('hidden', qual!=='turmas');
+  if(qual==='turmas') montarTurmas();
+}
+
+/* ============================================================
+   NAVEGACAO EM DOIS NIVEIS
+   Nivel 1: cards de programa.  Nivel 2: subabas de turma.
+   ============================================================ */
+
+let progAberto = null;
+let turmaAberta = 'Geral';
+let filtroTurma = 'Todos';
+
+/* Agrupa as matriculas por programa e por turma, uma vez. */
+function agruparProgramas(){
+  const progs = {};
+  DADOS.forEach(p => p.matriculas.forEach(m => {
+    if(!m.programa) return;
+    const P = progs[m.programa] = progs[m.programa] ||
+      { nome:m.programa, turmas:{}, alunos:[] };
+    P.alunos.push({ p, m });
+    const t = m.turma || 'sem turma';
+    (P.turmas[t] = P.turmas[t] || []).push({ p, m });
+  }));
+  return progs;
+}
+
+function contar(lista){
+  const c = { Ativo:0, 'Vence em breve':0, Vencido:0, Congelado:0, Cancelado:0, semData:0, atraso:0 };
+  lista.forEach(({p,m}) => {
+    c[m.ciclo] = (c[m.ciclo]||0) + 1;
+    if(m.semData) c.semData++;
+    if(p.fin === 'Atrasado') c.atraso++;
+  });
+  return c;
+}
+
+/* A turma so faz sentido dentro de um programa: "T01" existe em varios.
+   Entao o seletor de turma so aparece com um programa escolhido. */
+function atualizarTurmas(){
+  const prog = document.getElementById('fprog').value;
+  const sel = document.getElementById('fturma');
+  if(!prog){
+    sel.classList.add('hidden');
+    sel.innerHTML = '<option value="">Todas as turmas</option>';
+    return;
+  }
+  const turmas = [...new Set(
+    MATRICULAS.filter(m => m.programa === prog).map(m => m.turma).filter(Boolean)
+  )].sort(ordenarTurma);
+  const antes = sel.value;
+  sel.innerHTML = '<option value="">Todas as turmas</option>' +
+    turmas.map(t => `<option${t === antes ? ' selected' : ''}>${t}</option>`).join('');
+  sel.classList.remove('hidden');
+}
+
+/* "MEMBROS T9" antes de "MEMBROS T10": ordena pelo numero, nao pelo texto. */
+function ordenarTurma(a, b){
+  const n = x => { const m = String(x).match(/(\d+)/); return m ? +m[1] : 9999; };
+  const d = n(a) - n(b);
+  return d !== 0 ? d : String(a).localeCompare(String(b), 'pt-BR');
+}
+
+function montarTurmas(){
+  progAberto ? telaPrograma() : telaProgramas();
+}
+
+/* ---------- nivel 1: os programas ---------- */
+function telaProgramas(){
+  const progs = agruparProgramas();
+  const nomes = Object.keys(progs).sort((a,b) => progs[b].alunos.length - progs[a].alunos.length);
+  const totalAlunos = new Set(DADOS.filter(p => p.matriculas.some(m=>m.programa)).map(p=>p.matricula)).size;
+
+  document.getElementById('turmasview').innerHTML = `
+    <div class="pvhead">
+      <h1>Programas</h1>
+      <span>${nomes.length} programas · ${totalAlunos} alunos</span>
+    </div>
+    <div class="pgrid">
+      ${nomes.map(n => {
+        const P = progs[n], c = contar(P.alunos);
+        const nT = Object.keys(P.turmas).length;
+        return `
+        <button class="pcard" onclick="abrirPrograma('${n.replace(/'/g,"\\'")}')">
+          <div class="pcardhead">
+            <div class="pnome">${n}</div>
+            <div class="psub">${nT} turma${nT===1?'':'s'} · ${P.alunos.length} matrícula${P.alunos.length===1?'':'s'}</div>
+          </div>
+          <div class="pcardbody">
+            <div class="plinha"><span>Ativos no ciclo</span><b class="t-ok">${c.Ativo}</b></div>
+            <div class="plinha"><span>Cancelados</span><b>${c.Cancelado}</b></div>
+            <div class="ptags">
+              ${c.Vencido ? `<span class="ptag t-danger">${c.Vencido} vencidos</span>` : ''}
+              ${c['Vence em breve'] ? `<span class="ptag t-warn">${c['Vence em breve']} p/ vencer</span>` : ''}
+              ${c.atraso ? `<span class="ptag t-danger">${c.atraso} em atraso</span>` : ''}
+              ${(!c.Vencido && !c['Vence em breve'] && !c.atraso) ? `<span class="ptag t-ok">sem pendência agora</span>` : ''}
+            </div>
+          </div>
+        </button>`;
+      }).join('')}
+    </div>`;
+}
+
+/* ---------- nivel 2: um programa, com subabas de turma ---------- */
+function telaPrograma(){
+  const progs = agruparProgramas();
+  const P = progs[progAberto];
+  if(!P){ progAberto = null; return telaProgramas(); }
+
+  const nomesTurma = Object.keys(P.turmas).sort(ordenarTurma);
+  if(turmaAberta !== 'Geral' && nomesTurma.indexOf(turmaAberta) === -1) turmaAberta = 'Geral';
+
+  const base = turmaAberta === 'Geral' ? P.alunos : P.turmas[turmaAberta];
+  const c = contar(base);
+  const ESTADOS = ['Todos','Ativos','Vencidos','Vence em breve','Congelados','Cancelados','Sem data'];
+  const filtrada = base.filter(({p,m}) => {
+    switch(filtroTurma){
+      case 'Ativos': return m.ciclo === 'Ativo';
+      case 'Vencidos': return m.ciclo === 'Vencido';
+      case 'Vence em breve': return m.ciclo === 'Vence em breve';
+      case 'Congelados': return m.ciclo === 'Congelado';
+      case 'Cancelados': return m.ciclo === 'Cancelado';
+      case 'Sem data': return m.semData;
+      default: return true;
+    }
+  });
+
+  document.getElementById('turmasview').innerHTML = `
+    <button class="voltar" onclick="voltarProgramas()">← Voltar</button>
+
+    <div class="pvhead">
+      <h1>${P.nome}</h1>
+      <span>${P.alunos.length} matrículas · ${nomesTurma.length} turma${nomesTurma.length===1?'':'s'}</span>
+    </div>
+
+    <div class="subabas">
+      <button class="subaba ${turmaAberta==='Geral'?'on':''}" onclick="verTurma('Geral')">Geral</button>
+      ${nomesTurma.map(t => `<button class="subaba ${turmaAberta===t?'on':''}" onclick="verTurma('${t.replace(/'/g,"\\'")}')">${t}</button>`).join('')}
+    </div>
+
+    <div class="chips" style="margin:16px 0 12px">
+      ${ESTADOS.map(e => `<button class="chip ${filtroTurma===e?'on':''}" onclick="setFiltroTurma('${e}')">${e}</button>`).join('')}
+    </div>
+
+    <div class="resumoT">
+      <span class="t-ok">${c.Ativo} ativos</span>
+      ${c['Vence em breve'] ? `<span class="t-warn">${c['Vence em breve']} vencendo</span>` : ''}
+      ${c.Vencido ? `<span class="t-danger">${c.Vencido} vencidos</span>` : ''}
+      ${c.Congelado ? `<span class="t-cool">${c.Congelado} congelados</span>` : ''}
+      ${c.Cancelado ? `<span class="t-off">${c.Cancelado} cancelados</span>` : ''}
+      ${c.atraso ? `<span class="t-danger">${c.atraso} em atraso financeiro</span>` : ''}
+      <span class="exib">${filtrada.length} exibido${filtrada.length===1?'':'s'}</span>
+    </div>
+
+    <div class="tabelaT">
+      <div class="trow thead">
+        <span>Aluno</span><span>Turma</span><span>Entrada</span><span>Renova</span><span>Ciclo</span><span>Financeiro</span>
+      </div>
+      ${filtrada.length ? filtrada
+        .sort((a,b) => a.p.nome.localeCompare(b.p.nome,'pt-BR'))
+        .map(({p,m}) => `
+        <button class="trow" onclick="irParaAluno('${p.cpf}')">
+          <span class="tnomecel">
+            <span class="av peq">${iniciais(p.nome)}</span>
+            <span>${p.nome}</span>
+          </span>
+          <span class="mono cinza">${m.turma || '—'}</span>
+          <span class="mono cinza">${m.semData ? '—' : br(m.entradaD)}</span>
+          <span class="mono cinza">${m.semData ? '—' : br(m.renovD)}</span>
+          <span><span class="badge b-${m.tom}">${m.ciclo}</span></span>
+          <span>${p.fin && p.fin !== '—' ? `<span class="badge b-${p.finTom}">${p.fin}</span>` : '<span class="cinza">—</span>'}</span>
+        </button>`).join('')
+        : '<div class="vaziot">Nenhum aluno com esse filtro.</div>'}
+    </div>`;
+}
+
+function abrirPrograma(n){ progAberto = n; turmaAberta = 'Geral'; filtroTurma = 'Todos'; montarTurmas(); }
+function voltarProgramas(){ progAberto = null; montarTurmas(); }
+function verTurma(t){ turmaAberta = t; filtroTurma = 'Todos'; montarTurmas(); }
+function setFiltroTurma(e){ filtroTurma = e; montarTurmas(); }
+
+/* Da tabela para a ficha do aluno, com o filtro ja posicionado. */
+function irParaAluno(cpf){
+  const p = DADOS.find(x => x.cpf === cpf);
+  if(!p) return;
+  document.getElementById('fprog').value = progAberto || '';
+  atualizarTurmas();
+  if(turmaAberta !== 'Geral') document.getElementById('fturma').value = turmaAberta;
+  document.getElementById('q').value = '';
+  sel = cpf;
+  verAba('alunos');
+  render();
+}
 
 function ficha(){
   const el=document.getElementById('detail');
@@ -1022,7 +1346,7 @@ function ficha(){
         <span class="badge b-${m.ftom}">${m.fin}</span>
       </div>
       <div class="finbar"><div style="width:${Math.round(m.pagas/m.nParcelas*100)}%"></div></div>
-      ${m.cond && m.cond.original ? `<div class="cond ${m.cond.revisar?'crev':''}">
+      ${m.cond && m.cond.original && m.cond.tipo !== 'vazio' ? `<div class="cond ${m.cond.revisar?'crev':''}">
         <span class="condlab">Condição</span>
         <span class="condtxt">${m.cond.original}</span>
         <span class="condint">${
@@ -1139,6 +1463,27 @@ function ficha(){
   }).join('') + `</div>` : '<div class="soon">Nada registrado para este aluno ainda.</div>';
 
   const t=p.totais;
+  /* Sem valor nenhum, o bloco financeiro seria quatro zeros gigantes.
+     Melhor nao mostrar: a condicao aparece junto de cada programa. */
+  const temFin = (p.financas && p.financas.length) || t.contratado > 0 || t.pago > 0 ||
+                 t.atrasado > 0 || p.matriculas.some(m => m.nParcelas > 0);
+
+  const finReais = (p.financas || []).map(x => `
+    <div class="fin">
+      <div class="fintop">
+        <span class="finprog">${x.turma || x.origem}${x.turma && x.origem ? ' · ' + x.origem : ''}</span>
+        <span class="badge b-${/atras/i.test(x.situacao)?'danger':/em dia/i.test(x.situacao)?'ok':/quitad/i.test(x.situacao)?'cool':/cancel/i.test(x.situacao)?'off':'warn'}">${x.situacao || '—'}</span>
+      </div>
+      <div class="finline">
+        <span><b>${x.pagas}</b> parcela${x.pagas===1?'':'s'} paga${x.pagas===1?'':'s'}</span>
+        ${ehAdmin() && x.valorParcela ? `<span>de <b>${BRL.format(x.valorParcela)}</b></span>` : ''}
+        ${ehAdmin() && x.recebido ? `<span>Recebido <b>${BRL.format(x.recebido)}</b></span>` : ''}
+        ${ehAdmin() && x.falta ? `<span>Falta <b>${BRL.format(x.falta)}</b></span>` : ''}
+        ${x.vencimento ? `<span>Vence dia <b>${x.vencimento}</b></span>` : ''}
+        ${x.plataforma ? `<span>${x.plataforma}</span>` : ''}
+      </div>
+      ${x.ultimoPago ? `<div class="finline" style="margin-top:6px"><span>Último mês pago <b>${x.ultimoPago}</b></span></div>` : ''}
+    </div>`).join('');
   el.innerHTML = `
     <button class="close" onclick="fechar()" aria-label="Fechar ficha" title="Fechar (Esc)">
       <svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg>
@@ -1155,7 +1500,7 @@ function ficha(){
         <div class="fmeta">
           <span class="mono fmat">${p.matricula}</span>
           ${p.nicho ? `<span class="nicho">${p.nicho}</span>` : ''}
-          ${p.nasc ? `<span>${idade(p.nasc)} anos</span>` : ''}
+          ${idade(p.nasc) != null ? `<span>${idade(p.nasc)} anos</span>` : ''}
           <span>${p.matriculas.length} ${p.matriculas.length===1?'programa':'programas'}</span>
         </div>
       </div>
@@ -1178,6 +1523,11 @@ function ficha(){
     </div>
 
     <div class="sec">
+      <div class="sech">Programas e ciclo</div>
+      ${cursos}
+    </div>
+
+    ${temFin ? `<div class="sec">
       <div class="sech">Resumo financeiro</div>
       ${ehAdmin() ? `<div class="grid">
         <div class="cell"><div class="k">Contratado</div><div class="v big">${BRL.format(t.contratado)}</div></div>
@@ -1190,13 +1540,9 @@ function ficha(){
         <div class="cell"><div class="k">Parcelas em atraso</div><div class="v big ${p.matriculas.some(m=>m.atrasadas.length)?'red':''}">${p.matriculas.reduce((s,m)=>s+m.atrasadas.length,0)}</div></div>
       </div>
 `}
-      ${finCards}
-    </div>
+      ${finReais || finCards}
+    </div>` : ''}
 
-    <div class="sec">
-      <div class="sech">Programas e ciclo</div>
-      ${cursos}
-    </div>
 
     ${aniversario}
 
@@ -1205,8 +1551,8 @@ function ficha(){
       <div class="grid">
         <div class="cell"><div class="k">Telefone</div><div class="v mono">${p.tel ? (wa ? `<a class="telink" href="${wa}" target="_blank" rel="noopener">${telBonito(p.tel)}</a>` : telBonito(p.tel)+' <i style="font-style:normal;color:var(--warn);font-size:11px">fora do padrão BR</i>') : '<span class="vazio">—</span>'}</div></div>
         <div class="cell"><div class="k">CPF</div><div class="v mono">${p.cpfReal ? (ehAdmin()?p.cpfReal.replace(/(\d{3})(\d{3})(\d{3})(\d{2})/,'$1.$2.$3-$4'):cpfMascarado(p.cpfReal)) : (p.cpfMasc || '<span class="vazio">sem CPF</span>')}</div></div>
-        <div class="cell"><div class="k">Nascimento</div><div class="v mono">${br(d(p.nasc))}</div></div>
-        <div class="cell"><div class="k">Nascimento (idade)</div><div class="v">${p.nasc ? idade(p.nasc)+' anos' : '<span class=\'vazio\'>—</span>'}</div></div>
+        <div class="cell"><div class="k">Nascimento</div><div class="v mono">${dOk(d(p.nasc)) ? br(d(p.nasc)) : '<span class=\'vazio\'>—</span>'}</div></div>
+        <div class="cell"><div class="k">Nascimento (idade)</div><div class="v">${idade(p.nasc) != null ? idade(p.nasc)+' anos' : '<span class=\'vazio\'>—</span>'}</div></div>
         <div class="cell"><div class="k">Endereço</div><div class="v empty">não cadastrado</div></div>
         <div class="cell"><div class="k">E-mail</div><div class="v empty">não cadastrado</div></div>
         <div class="cell"><div class="k">Instagram</div><div class="v ${p.insta?'':'empty'}">${p.insta ? `<a class="telink" style="color:var(--brass)" href="${linkInsta(p.insta)}" target="_blank" rel="noopener">@${instaUser(p.insta)}</a>` : 'não cadastrado'}</div></div>
@@ -1267,6 +1613,11 @@ function textoResumo(p){
   } else {
     L.push('Situacao: ' + p.fin);
   }
+  (p.financas || []).forEach(x => {
+    L.push('- ' + (x.turma || x.origem) + ': ' + (x.situacao || '?') +
+           ', ' + x.pagas + ' parcela(s) paga(s)' +
+           (ehAdmin() && x.falta ? ', falta ' + BRL.format(x.falta) : ''));
+  });
   const nAtr = p.matriculas.reduce((s,m)=>s+m.atrasadas.length,0);
   if(nAtr > 0){
     L.push(ehAdmin() ? 'EM ATRASO: ' + BRL.format(t.atrasado)
