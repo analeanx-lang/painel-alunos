@@ -927,7 +927,11 @@ function calcular(m){
   const atrasado = atrasadas.reduce((s,p)=>s+p.valor,0);
 
   let fin, ftom;
-  if(pagas >= m.nParcelas)  { fin='Quitado';  ftom='cool';   }
+  /* Sem parcela nenhuma cadastrada, "pagas >= nParcelas" era 0 >= 0 e
+     dava Quitado — quem nao tem registro aparecia como se tivesse
+     pagado tudo. Ausencia de dado nao e quitacao. */
+  if(!m.nParcelas)          { fin='Sem registro'; ftom='off'; }
+  else if(pagas >= m.nParcelas) { fin='Quitado';  ftom='cool';   }
   else if(atrasadas.length) { fin='Atrasado'; ftom='danger'; }
   else                      { fin='Em dia';   ftom='ok';     }
 
@@ -994,10 +998,14 @@ function montarDados(){
     aberto:     vivas.reduce((s,m)=>s+m.aberto,0),
     atrasado:   vivas.reduce((s,m)=>s+m.atrasado,0)
   };
-  let finTom = vivas.some(m=>m.fin==='Atrasado') ? 'danger'
-               : vivas.some(m=>m.fin==='Em dia')   ? 'ok'
-               : vivas.length ? 'cool' : 'off';
-  let fin = finTom==='danger' ? 'Atrasado' : finTom==='ok' ? 'Em dia' : finTom==='cool' ? 'Quitado' : '—';
+  /* Sem nenhuma matricula com parcela conhecida, o estado e ausencia
+     de registro — nao quitacao. Quem tem o financeiro de verdade e
+     sobrescrito logo abaixo pelos dados das planilhas de evento. */
+  let finTom, fin;
+  if(vivas.some(m=>m.fin==='Atrasado'))      { fin='Atrasado';     finTom='danger'; }
+  else if(vivas.some(m=>m.fin==='Em dia'))   { fin='Em dia';       finTom='ok';     }
+  else if(vivas.some(m=>m.fin==='Quitado'))  { fin='Quitado';      finTom='cool';   }
+  else                                       { fin='Sem registro'; finTom='off';    }
   /* Em quais programas o aluno ja entrou no grupo. */
   const nosGrupos = [...new Set(
     EVENTOS.filter(e => e.cpf === p.cpf && RX_GRUPO.test(e.entrega || ''))
@@ -1166,7 +1174,7 @@ const COR = { ok:'var(--ok)', warn:'var(--warn)', danger:'var(--danger)', cool:'
    ============================================================ */
 let sel=null, fCiclo='Todos', fFin='Todos';
 const CICLOS = ['Todos','Ativo','Vence em breve','Vencido','Congelado','Cancelado'];
-const FINS   = ['Todos','Em dia','Atrasado','Quitado'];
+const FINS   = ['Todos','Em dia','Atrasado','Quitado','Cortesia','Sem registro'];
 
 /* Quem confere a senha e decide o papel e o Apps Script. Nenhuma senha
    existe neste arquivo: a equipe recebe um JSON sem coluna de valor e
@@ -1408,7 +1416,11 @@ function filtrados(){
     const nicho=document.getElementById('fnicho').value;
     if(nicho && p.nicho!==nicho) return false;
     if(fCiclo!=='Todos' && !p.matriculas.some(m=>m.ciclo===fCiclo)) return false;
-    if(fFin!=='Todos'   && !p.matriculas.some(m=>m.fin===fFin && !m.cancelado)) return false;
+    /* Antes o filtro olhava m.fin (calculado por matricula a partir de
+       parcelas que nao existem nas planilhas de turma) enquanto a coluna
+       mostrava p.fin (o financeiro real, das planilhas de evento).
+       Marcar "Atrasado" trazia gente Em dia. Agora e o mesmo campo. */
+    if(fFin !== 'Todos' && p.fin !== fFin) return false;
     return true;
   });
 }
