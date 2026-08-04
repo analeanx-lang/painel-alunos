@@ -74,6 +74,23 @@ button,input,select{font-family:inherit;font-size:inherit}
 .secao h2{font-family:'Archivo',sans-serif;font-size:21px;font-weight:600;letter-spacing:-.4px}
 .secao span{font-size:11px;letter-spacing:1.6px;text-transform:uppercase;color:var(--muted-2)}
 
+/* Resumo comparativo: os mesmos programas dos cards, em linha,
+   para ler um contra o outro sem varrer a grade. */
+.tabprog{border:1px solid var(--line-soft);border-radius:8px;overflow:hidden;margin-bottom:20px;background:var(--panel)}
+.tprow{display:grid;grid-template-columns:minmax(0,2fr) .7fr .9fr .8fr .9fr .8fr minmax(120px,1.6fr);
+  gap:14px;align-items:center;padding:11px 16px;border-bottom:1px solid var(--line-soft);
+  background:none;border-left:none;border-right:none;border-top:none;color:inherit;text-align:left;font:inherit;cursor:pointer}
+.tprow:last-child{border-bottom:none}
+.tprow:hover{background:var(--panel-2)}
+.tprow.tphead{font-size:10px;letter-spacing:1.4px;text-transform:uppercase;color:var(--muted-2);cursor:default;background:var(--panel-2)}
+.tprow.tphead:hover{background:var(--panel-2)}
+.tpnome{font-size:13.5px;font-weight:500;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.tpbar{display:flex;align-items:center;gap:1px;height:6px}
+.tpbar i{display:block;height:6px;min-width:2px}
+.tpbar i:first-of-type{border-radius:3px 0 0 3px}
+.tpbar i:last-of-type{border-radius:0 3px 3px 0}
+.tppct{margin-left:10px;font-family:'Archivo',sans-serif;font-size:12px;font-weight:600;line-height:1;flex-shrink:0}
+
 .pvhead{display:flex;align-items:baseline;justify-content:space-between;gap:16px;flex-wrap:wrap;margin-bottom:20px}
 .pvhead h1{font-family:'Archivo',sans-serif;font-size:26px;font-weight:600;letter-spacing:-.5px}
 .pvhead span{font-size:11.5px;letter-spacing:1.6px;text-transform:uppercase;color:var(--muted-2)}
@@ -240,6 +257,7 @@ button,input,select{font-family:inherit;font-size:inherit}
 .vlink:hover{color:var(--text)}
 .vaviso{color:var(--danger);font-size:11.5px}
 .seg2{font-size:9.5px;letter-spacing:.4px;text-transform:uppercase;color:var(--cool);font-weight:600}
+.semgrupo{font-size:9.5px;letter-spacing:.4px;text-transform:uppercase;color:var(--warn);font-weight:600}
 .enrfoot{display:flex;gap:18px;flex-wrap:wrap;align-items:center;margin-top:14px;padding-top:12px;border-top:1px solid var(--line-soft);font-size:12.5px;color:var(--muted)}
 .enrfoot b{color:var(--text-2);font-weight:500}
 
@@ -477,6 +495,7 @@ button,input,select{font-family:inherit;font-size:inherit}
   .abas{order:3}
   .turmasview{padding:16px 14px 50px;height:auto}
   .pgrid{grid-template-columns:1fr}
+  .tabprog{display:none}
   .turmasview{padding:16px 14px 50px}
   .trow{grid-template-columns:1fr auto;gap:6px}
   .trow > span:nth-child(2),.trow > span:nth-child(3),.trow > span:nth-child(4){display:none}
@@ -687,6 +706,11 @@ function interpretarCondicao(txt){
   return r;
 }
 
+/* As colunas "Grupo MM", "Grupo Time" e "Grupos WPP" das planilhas de
+   turma marcam quem foi adicionado ao grupo de WhatsApp. Elas ja chegam
+   como check-in; aqui viram um marcador proprio do aluno. */
+const RX_GRUPO = /GRUPO|WPP|WHATS/i;
+
 const HOJE = new Date(); HOJE.setHours(0,0,0,0);
 const DIA = 86400000;
 const BRL = new Intl.NumberFormat('pt-BR',{style:'currency',currency:'BRL',maximumFractionDigits:0});
@@ -821,6 +845,18 @@ function montarDados(){
                : vivas.some(m=>m.fin==='Em dia')   ? 'ok'
                : vivas.length ? 'cool' : 'off';
   let fin = finTom==='danger' ? 'Atrasado' : finTom==='ok' ? 'Em dia' : finTom==='cool' ? 'Quitado' : '—';
+  /* Em quais programas o aluno ja entrou no grupo. */
+  const nosGrupos = [...new Set(
+    EVENTOS.filter(e => e.cpf === p.cpf && RX_GRUPO.test(e.entrega || ''))
+           .map(e => e.programa)
+  )];
+  /* Programas vivos em que ele deveria estar e ainda nao esta. */
+  const foraDoGrupo = [...new Set(
+    ms.filter(m => !m.cancelado && m.ciclo !== 'Vencido' &&
+                   nosGrupos.indexOf(m.programa) === -1)
+      .map(m => m.programa)
+  )];
+
   const historico = EVENTOS.filter(e => e.cpf === p.cpf)
                            .map(e => ({...e, dataD: e.data ? d(e.data) : null}))
                            .sort((a,b) => (b.dataD ? b.dataD.getTime() : 0) - (a.dataD ? a.dataD.getTime() : 0));
@@ -836,14 +872,19 @@ function montarDados(){
     totais.atrasado   = financas.filter(x=>/atras/i.test(x.situacao))
                                 .reduce((a,x)=>a+(x.falta||0),0);
     const sit = financas.map(x=>x.situacao.toLowerCase());
+    /* A ordem importa: atraso manda sobre tudo. Depois "em dia",
+       que significa pagando em dia mas ainda com parcela a vencer.
+       "Quitado" e o contrato pago ate o fim — coisa diferente. */
     if(sit.some(x=>/atras/.test(x)))      { fin='Atrasado'; finTom='danger'; }
     else if(sit.some(x=>/em dia/.test(x))){ fin='Em dia';   finTom='ok';     }
+    else if(sit.every(x=>/quitad/.test(x)) && sit.length){ fin='Quitado'; finTom='cool'; }
     else if(sit.some(x=>/quitad/.test(x))){ fin='Quitado';  finTom='cool';   }
-    else if(sit.some(x=>/ganhou/.test(x))){ fin='Cortesia'; finTom='cool';   }
+    else if(sit.some(x=>/ganhou|cortes/.test(x))){ fin='Cortesia'; finTom='cool'; }
   }
 
   return {...p, matricula: p.matriculaFixa || matriculaDeCPF(p.cpfReal), matriculas:ms, tom: ms[0]?ms[0].tom:'off',
-          totais, fin, finTom, historico, diagnosticos, fotos, financas};
+          totais, fin, finTom, historico, diagnosticos, fotos, financas,
+          nosGrupos, foraDoGrupo};
   });
 
 /* Duas pessoas com o mesmo miolo de CPF geram a mesma matrícula.
@@ -1239,6 +1280,7 @@ function render(){
         <span class="dot" style="background:${COR[p.tom]}"></span>
         ${p.fin==='Atrasado' ? '<span class="atr">atraso</span>' : ''}
         ${p.matriculas.some(m=>m.cadeira===2) ? '<span class="seg2">2ª cad.</span>' : ''}
+        ${p.foraDoGrupo && p.foraDoGrupo.length ? '<span class="semgrupo" title="Fora do grupo de WhatsApp">sem grupo</span>' : ''}
       </span>
     </button>`).join('')
     : `<div style="padding:36px 20px;text-align:center;color:var(--muted-2);font-size:13px">Nenhum aluno com esses filtros.<br>Tente limpar a busca.</div>`;
@@ -1370,6 +1412,33 @@ function telaProgramas(){
     <div class="secao">
       <h2>Programas</h2>
       <span>${nomes.length} programas</span>
+    </div>
+
+    <div class="tabprog">
+      <div class="tprow tphead">
+        <span>Programa</span><span>Turmas</span><span>Matrículas</span>
+        <span>Ativos</span><span>Vencidos</span><span>Atraso</span><span>Composição</span>
+      </div>
+      ${nomes.map(n => {
+        const P = progs[n], c = contar(P.alunos);
+        const vivos = P.alunos.length - c.Cancelado;
+        const saude = vivos ? Math.round(c.Ativo / vivos * 100) : 0;
+        const partes = [['Ativo',c.Ativo,'ok'],['Vence em breve',c['Vence em breve'],'warn'],
+          ['Vencido',c.Vencido,'danger'],['Congelado',c.Congelado,'cool'],['Cancelado',c.Cancelado,'off']].filter(x=>x[1]);
+        return `
+        <button class="tprow" onclick="abrirPrograma('${n.replace(/'/g,"\\'")}')">
+          <span class="tpnome">${n}</span>
+          <span class="mono cinza">${Object.keys(P.turmas).length}</span>
+          <span class="mono">${P.alunos.length}</span>
+          <span class="mono t-ok">${c.Ativo}</span>
+          <span class="mono ${c.Vencido?'t-danger':'cinza'}">${c.Vencido || '—'}</span>
+          <span class="mono ${c.atraso?'t-danger':'cinza'}">${c.atraso || '—'}</span>
+          <span class="tpbar">
+            ${partes.map(([k,v,cc]) => `<i style="flex:${v};background:${COR[cc]}" title="${k}: ${v}"></i>`).join('')}
+            <b class="tppct" style="color:${saude>=70?COR.ok:saude>=40?COR.warn:COR.danger}">${saude}%</b>
+          </span>
+        </button>`;
+      }).join('')}
     </div>
 
     <div class="pgrid">
@@ -1559,16 +1628,27 @@ function situacaoDoAluno(p){
              frase:'Contrato vencido e parcela em atraso. Precisa de contato.' };
   if(temAtraso)
     return { rot:'Em atraso', tom:'danger',
-             frase:'Contrato em dia, mas há parcela vencida sem pagamento.' };
+             frase:'Contrato dentro do ciclo, mas há parcela vencida sem pagamento.' };
   if(vencidas.length)
     return { rot:'Vencido', tom:'danger',
              frase:`${vencidas.length} contrato${vencidas.length===1?'':'s'} fora do ciclo. Renovação pendente.` };
   if(breve.length)
     return { rot:'Renovação próxima', tom:'warn',
              frase:`Vence em ${Math.min(...breve.map(m=>m.restam))} dias. Hora de falar com o aluno.` };
-  if(ativas.length)
+  if(ativas.length){
+    /* Quitado e diferente de em dia: um ja pagou tudo, o outro
+       esta pagando na data e ainda tem parcela pela frente. */
+    if(p.fin === 'Quitado')
+      return { rot:'Quitado', tom:'cool',
+               frase:`Contrato pago integralmente e ${ativas.length===1?'ativo':'ativos'} no ciclo.` };
+    if(p.fin === 'Cortesia')
+      return { rot:'Cortesia', tom:'cool',
+               frase:'Acesso concedido sem cobrança.' };
+    const falta = (p.financas || []).reduce((a,x) => a + (x.falta || 0), 0);
     return { rot:'Em dia', tom:'ok',
-             frase:`${ativas.length} contrato${ativas.length===1?'':'s'} ativo${ativas.length===1?'':'s'}, sem pendência financeira.` };
+             frase:`${ativas.length} contrato${ativas.length===1?'':'s'} ativo${ativas.length===1?'':'s'}, pagamento em dia` +
+                   (falta && ehAdmin() ? `, ${BRL.format(falta)} a vencer.` : '.') };
+  }
   return { rot:'—', tom:'off', frase:'Sem informação suficiente.' };
 }
 
@@ -1605,8 +1685,11 @@ function desenharFicha(p){
             </div>
             <div class="statuslinha">
               <span class="badge b-${st.tom}">${st.rot}</span>
-              <span class="statusfrase">${st.frase}</span>
+              ${p.foraDoGrupo.length
+                ? `<span class="badge b-warn" title="Falta em: ${p.foraDoGrupo.join(', ')}">fora do grupo</span>`
+                : (p.nosGrupos.length ? `<span class="badge b-ok">no grupo</span>` : '')}
             </div>
+            <div class="statusfrase">${st.frase}${p.foraDoGrupo.length ? ` Não está no grupo de ${p.foraDoGrupo.join(', ')}.` : ''}</div>
           </div>
           <button class="fecharx" onclick="fecharFicha()" aria-label="Fechar">
             <svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg>
@@ -1704,6 +1787,11 @@ function blocoDados(p, wa){
       ${linha('E-mail', p.email ? `<a class="telink" href="mailto:${p.email}">${p.email}</a>` : '')}
       ${linha('Instagram', p.insta ? `<a class="telink" style="color:var(--brass)" href="${linkInsta(p.insta)}" target="_blank" rel="noopener">@${instaUser(p.insta)}</a>` : '')}
       ${linha('Especialidade', p.nicho)}
+      ${linha('Grupo de WhatsApp',
+        p.nosGrupos.length ? `<span class="t-ok">no grupo de ${p.nosGrupos.join(', ')}</span>` +
+          (p.foraDoGrupo.length ? ` · <span class="t-warn">falta em ${p.foraDoGrupo.join(', ')}</span>` : '')
+        : (p.foraDoGrupo.length ? `<span class="t-warn">fora do grupo de ${p.foraDoGrupo.join(', ')}</span>` : ''),
+        'sem registro')}
       ${linha('Foto', p.foto ? 'no Drive' : `<a class="telink" href="${linkFoto(p.matricula)}" target="_blank" rel="noopener">enviar foto</a>${p.insta?` · <a class="telink" href="https://www.google.com/search?tbm=isch&q=${encodeURIComponent('@'+instaUser(p.insta))}" target="_blank" rel="noopener">buscar no Google</a>`:''}`)}
     </div>`;
 }
