@@ -466,6 +466,20 @@ button,input,select{font-family:inherit;font-size:inherit}
 .parc.futuro{background:var(--warn-bg);border-color:#3A2E14;color:var(--warn);opacity:.75}
 .t-cool{color:var(--cool)}
 
+.acessos{display:flex;flex-direction:column;gap:8px;margin-bottom:16px}
+.acesso{border:1px solid var(--line-soft);border-left:2px solid var(--muted-2);
+  border-radius:0 var(--r) var(--r) 0;padding:11px 14px;background:var(--panel-2)}
+.acesso.ok{border-left-color:var(--ok)}
+.acesso.atencao{border-left-color:var(--warn);background:var(--warn-bg)}
+.acesso.ruim{border-left-color:var(--danger);background:var(--danger-bg)}
+.acessotopo{display:flex;justify-content:space-between;align-items:baseline;gap:12px;flex-wrap:wrap}
+.acessoprog{font-size:13.5px;font-weight:500;color:var(--text)}
+.acessoaviso{font-size:10.5px;letter-spacing:.7px;text-transform:uppercase;font-weight:600;color:var(--muted)}
+.acesso.atencao .acessoaviso{color:var(--warn)}
+.acesso.ruim .acessoaviso{color:var(--danger)}
+.acessolinha{display:flex;gap:14px;flex-wrap:wrap;margin-top:7px;font-size:12px}
+.acessoacao{margin-top:8px;padding-top:7px;border-top:1px solid var(--line-soft);
+  font-size:12.5px;color:var(--danger);font-weight:500}
 .diagbox{border:1px solid var(--line-soft);border-left:2px solid var(--brass-dim);
   border-radius:0 var(--r) var(--r) 0;padding:11px 14px;margin-bottom:16px;background:var(--panel-2)}
 .diaglinha{display:flex;gap:14px;flex-wrap:wrap;font-size:12.5px}
@@ -766,6 +780,7 @@ button,select,input,a.wa,a.ig{transition:background var(--rapido),border-color v
       <select id="fnicho" onchange="render()"></select>
       <div class="fgrupo"><span>Ciclo</span><div class="chips" id="fciclo"></div></div>
       <div class="fgrupo"><span>Financeiro</span><div class="chips" id="ffin"></div></div>
+      <div class="fgrupo"><span>Acesso</span><div class="chips" id="facesso"></div></div>
       <button class="limpafiltro" onclick="limparFiltros()">Limpar</button>
       <span class="contagem" id="lcount"></span>
     </div>
@@ -775,7 +790,6 @@ button,select,input,a.wa,a.ig{transition:background var(--rapido),border-color v
 
   <div class="turmasview hidden" id="turmasview"></div>
   <div id="fichamodal" class="hidden"></div>
-  <div id="folha" aria-hidden="true"></div>
 
   <div id="modal" class="modalbg hidden" onclick="if(event.target===this)fecharModal()">
     <div class="modal">
@@ -797,6 +811,10 @@ button,select,input,a.wa,a.ig{transition:background var(--rapido),border-color v
     </div>
   </div>
 </div>
+
+<!-- Fora do #app de proposito: na impressao o #app inteiro e escondido,
+     entao a folha precisa ser filha direta do body para aparecer. -->
+<div id="folha" aria-hidden="true"></div>
 
 <script>
 /* ============================================================
@@ -820,6 +838,7 @@ let CONFLITOS = [];
 let FINANCEIRO = [];
 let DIAGNOSTICOS = [];
 let CONTRATOS = [];
+let ACESSOS = [];
 const SESSOES = [];
 const PRESENCAS = [];
 
@@ -1076,6 +1095,7 @@ function montarDados(){
                            .sort((a,b) => (b.dataD ? b.dataD.getTime() : 0) - (a.dataD ? a.dataD.getTime() : 0));
   const diag = DIAGNOSTICOS.find(x => x.mat === (p.matriculaFixa || ''));
   const contratos = CONTRATOS.filter(x => x.mat === (p.matriculaFixa || ''));
+  const acessos = ACESSOS.filter(x => x.mat === (p.matriculaFixa || ''));
   const diagnosticos = historico.filter(e => e.tipo === 'diagnostico');
   const fotos        = historico.filter(e => e.tipo === 'foto');
   /* Quando existe registro financeiro de verdade, ele manda: a leitura
@@ -1100,7 +1120,7 @@ function montarDados(){
 
   return {...p, matricula: p.matriculaFixa || matriculaDeCPF(p.cpfReal), matriculas:ms, tom: ms[0]?ms[0].tom:'off',
           totais, fin, finTom, historico, diagnosticos, fotos, financas,
-          nosGrupos, foraDoGrupo, diag, contratos};
+          nosGrupos, foraDoGrupo, diag, contratos, acessos};
   });
 
 /* Duas pessoas com o mesmo miolo de CPF geram a mesma matrícula.
@@ -1230,6 +1250,8 @@ const COR = { ok:'var(--ok)', warn:'var(--warn)', danger:'var(--danger)', cool:'
 let sel=null, fCiclo='Todos', fFin='Todos';
 const CICLOS = ['Todos','Ativo','Vence em breve','Vencido','Congelado','Cancelado'];
 const FINS   = ['Todos','Em dia','Atrasado','Quitado','Cortesia','Sem registro'];
+const ACESSOS_F = ['Todos','Sem acesso','Usando sem contrato','Renovação próxima'];
+let fAcesso = 'Todos';
 
 /* Quem confere a senha e decide o papel e o Apps Script. Nenhuma senha
    existe neste arquivo: a equipe recebe um JSON sem coluna de valor e
@@ -1354,6 +1376,25 @@ function carregar(j){
     ENTREGAS[p].push({ nome: txt(c.ENTREGA), esperado: num(c.QTD_NO_TEXTO) || 1 });
   });
 
+  /* Acesso: cruzamento de contrato, area de membros e grupo.
+     Diz se a pessoa ainda consegue entrar, coisa que o contrato
+     sozinho nao responde. */
+  ACESSOS = (j.acessos || []).filter(x => txt(x.MATRICULA)).map(x => ({
+    mat: txt(x.MATRICULA),
+    programa: txt(x.PROGRAMA),
+    turma: txt(x.TURMA),
+    vencimento: txt(x.VENCIMENTO),
+    restam: num(x.DIAS_RESTANTES),
+    aviso: txt(x.AVISO),
+    nivel: txt(x.NIVEL),
+    naArea: /true/i.test(txt(x.NA_AREA_MEMBROS)),
+    noGrupo: /true/i.test(txt(x.NO_GRUPO)),
+    temAcesso: /true/i.test(txt(x.TEM_ACESSO)),
+    ultimoAcesso: txt(x.ULTIMO_ACESSO),
+    estado: txt(x.ESTADO),
+    acao: txt(x.ACAO)
+  }));
+
   /* Contratos casados por nome na pasta do Drive. Um aluno pode ter
      mais de um: contrato por programa. O marcado como principal e o
      mais recente. */
@@ -1446,6 +1487,8 @@ function iniciar(){
     '<option value="">Todas as especialidades</option>' + nichos.map(n=>`<option>${n}</option>`).join('');
   document.getElementById('fciclo').innerHTML = CICLOS.map(s=>
     `<button class="chip ${s===fCiclo?'on':''}" onclick="setCiclo('${s}')">${s}</button>`).join('');
+  document.getElementById('facesso').innerHTML = ACESSOS_F.map(s=>
+    `<button class="chip ${s===fAcesso?'on fin':''}" onclick="setAcesso('${s}')">${s}</button>`).join('');
   document.getElementById('ffin').innerHTML = FINS.map(s=>
     `<button class="chip ${s===fFin?'on fin':''}" onclick="setFin('${s}')">${s}</button>`).join('');
   const totalM = DADOS.reduce((s,p)=>s+p.matriculas.length,0);
@@ -1467,7 +1510,7 @@ function limparFiltros(){
   document.getElementById('fprog').value = '';
   document.getElementById('fnicho').value = '';
   document.getElementById('fturma').value = '';
-  fCiclo = 'Todos'; fFin = 'Todos';
+  fCiclo = 'Todos'; fFin = 'Todos'; fAcesso = 'Todos';
   iniciar();
 }
 
@@ -1485,6 +1528,16 @@ function setFin(s){
   });
   render();
 }
+function setAcesso(s){
+  fAcesso = s;
+  document.querySelectorAll('#facesso .chip').forEach(c=>{
+    const on = c.textContent === s;
+    c.classList.toggle('on', on);
+    c.classList.toggle('fin', on && s !== 'Todos');
+  });
+  render();
+}
+
 function limpar(){ document.getElementById('q').value=''; sel=null; verAba('turmas'); render(); }
 function fechar(){ sel=null; render(); }
 
@@ -1504,6 +1557,12 @@ function filtrados(){
        mostrava p.fin (o financeiro real, das planilhas de evento).
        Marcar "Atrasado" trazia gente Em dia. Agora e o mesmo campo. */
     if(fFin !== 'Todos' && p.fin !== fFin) return false;
+    if(fAcesso !== 'Todos'){
+      const ac = p.acessos || [];
+      if(fAcesso === 'Sem acesso' && !ac.some(x => x.estado === 'VIGENTE SEM ACESSO')) return false;
+      if(fAcesso === 'Usando sem contrato' && !ac.some(x => x.estado === 'VENCIDO COM ACESSO')) return false;
+      if(fAcesso === 'Renovação próxima' && !ac.some(x => x.nivel === 'alerta' || x.nivel === 'aviso')) return false;
+    }
     return true;
   });
 }
@@ -1525,7 +1584,7 @@ function render(){
   document.getElementById('rows').innerHTML = `
     <div class="arow ahead">
       <span>Aluno</span><span>Programa · turma</span><span>Ciclo</span>
-      <span>Renova</span><span>Financeiro</span><span>Grupo</span><span>Contato</span>
+      <span>Renova</span><span>Financeiro</span><span>Acesso</span><span>Contato</span>
     </div>
     ${lista.map((p, i) => {
       /* Quando ha um programa filtrado, mostra a matricula dele;
@@ -1548,9 +1607,16 @@ function render(){
         <span class="acel">${m ? `<span class="badge b-${m.tom}">${m.ciclo}</span>` : ''}</span>
         <span class="acel mono cinza">${m && !m.semData ? br(m.renovD) : '—'}</span>
         <span class="acel">${p.fin && p.fin !== '—' ? `<span class="badge b-${p.finTom}">${p.fin}</span>` : '<span class="cinza">—</span>'}</span>
-        <span class="acel">${p.foraDoGrupo && p.foraDoGrupo.length
-          ? `<span class="pino t-warn" title="Falta em: ${p.foraDoGrupo.join(', ')}">fora</span>`
-          : (p.nosGrupos && p.nosGrupos.length ? `<span class="pino t-ok">ok</span>` : '<span class="cinza">—</span>')}</span>
+        <span class="acel">${(() => {
+          const ac = p.acessos || [];
+          if(ac.some(x => x.estado === 'VIGENTE SEM ACESSO')) return '<span class="pino t-danger" title="Contrato em dia, sem acesso">sem acesso</span>';
+          if(ac.some(x => x.estado === 'VENCIDO COM ACESSO')) return '<span class="pino t-danger" title="Vencido e ainda com acesso">sem contrato</span>';
+          if(ac.some(x => x.temAcesso)) return '<span class="pino t-ok">ok</span>';
+          if(ac.length) return '<span class="pino t-muted">encerrado</span>';
+          return p.foraDoGrupo && p.foraDoGrupo.length
+            ? '<span class="pino t-warn">fora do grupo</span>'
+            : (p.nosGrupos && p.nosGrupos.length ? '<span class="pino t-ok">no grupo</span>' : '<span class="cinza">—</span>');
+        })()}</span>
         <span class="acel acontato" onclick="event.stopPropagation()">
           ${wa ? `<a href="${wa}" target="_blank" rel="noopener" title="WhatsApp" aria-label="WhatsApp">
             <svg viewBox="0 0 24 24"><path d="M12 2a10 10 0 0 0-8.6 15L2 22l5.2-1.4A10 10 0 1 0 12 2zm5.8 14.2c-.2.7-1.2 1.3-2 1.4-.5.1-1.2.1-1.9-.1-.4-.2-1-.4-1.8-.7-3.1-1.3-5.1-4.4-5.3-4.6-.1-.2-1.2-1.6-1.2-3s.7-2.1 1-2.4c.3-.3.6-.4.8-.4h.6c.2 0 .4 0 .7.5l.9 2.2c.1.2.1.4 0 .5l-.4.5-.3.4c-.1.1-.3.3-.1.6.1.3.7 1.2 1.5 1.9 1 .9 1.8 1.2 2.1 1.3.3.1.4.1.6-.1l.9-1c.2-.2.4-.2.6-.1l2 1c.3.1.5.2.5.3.1.2.1.7-.1 1.3z"/></svg></a>` : ''}
@@ -1894,6 +1960,17 @@ function fecharFicha(){
    ciclo e financeiro na cabeca. */
 function situacaoDoAluno(p){
   const vivas = p.matriculas.filter(m => !m.cancelado);
+
+  /* Acesso vem antes de tudo: pagar sem conseguir entrar, ou entrar
+     sem contrato vigente, sao problemas maiores que a data do ciclo. */
+  const semAcesso = (p.acessos || []).filter(x => x.estado === 'VIGENTE SEM ACESSO');
+  const usando = (p.acessos || []).filter(x => x.estado === 'VENCIDO COM ACESSO');
+  if(semAcesso.length)
+    return { rot:'Sem acesso', tom:'danger',
+             frase:`Contrato em dia mas fora da área de membros e do grupo${semAcesso.length>1?` (${semAcesso.length} programas)`:''}. Liberar o acesso.` };
+  if(usando.length)
+    return { rot:'Usando sem contrato', tom:'danger',
+             frase:`Ciclo encerrado e ainda com acesso${usando.length>1?` em ${usando.length} programas`:''}. Renovar ou encerrar.` };
   const temAtraso = p.fin === 'Atrasado';
   const vencidas = vivas.filter(m => m.ciclo === 'Vencido');
   const breve = vivas.filter(m => m.ciclo === 'Vence em breve');
@@ -2027,6 +2104,30 @@ function blocoResumo(p, st, dias){
       ${ehAdmin() && t.contratado ? `<div class="mini"><span>Contratado</span><b class="peq">${BRL.format(t.contratado)}</b></div>` : ''}
       ${ehAdmin() && t.aberto ? `<div class="mini"><span>Em aberto</span><b class="peq ${t.atrasado?'t-danger':''}">${BRL.format(t.aberto)}</b></div>` : ''}
     </div>
+
+    ${(p.acessos && p.acessos.length) ? `<div class="acessos">
+      ${p.acessos.map(x => {
+        const cls = x.estado === 'VIGENTE SEM ACESSO' ? 'ruim'
+                  : x.estado === 'VENCIDO COM ACESSO' ? 'ruim'
+                  : x.nivel === 'critico' ? 'ruim'
+                  : x.nivel === 'alerta' ? 'atencao'
+                  : x.nivel === 'aviso' ? 'atencao' : 'ok';
+        return `
+        <div class="acesso ${cls}">
+          <div class="acessotopo">
+            <span class="acessoprog">${x.programa}${x.turma ? ' · ' + x.turma : ''}</span>
+            ${x.aviso ? `<span class="acessoaviso">${x.aviso}</span>` : ''}
+          </div>
+          <div class="acessolinha">
+            <span class="${x.naArea ? 't-ok' : 't-muted'}">${x.naArea ? '✓' : '✗'} área de membros</span>
+            <span class="${x.noGrupo ? 't-ok' : 't-muted'}">${x.noGrupo ? '✓' : '✗'} grupo</span>
+            ${x.restam != null ? `<span class="t-muted">${x.restam < 0 ? `venceu há ${Math.abs(x.restam)} dias` : `${x.restam} dias para vencer`}</span>` : ''}
+            ${x.ultimoAcesso ? `<span class="t-muted">último acesso ${mesBonito(x.ultimoAcesso) || x.ultimoAcesso}</span>` : ''}
+          </div>
+          ${x.acao ? `<div class="acessoacao">${x.acao}</div>` : ''}
+        </div>`;
+      }).join('')}
+    </div>` : ''}
 
     ${p.diag ? `<div class="diagbox ${p.diag.feito?'':'pend'}">
       <div class="diaglinha">
