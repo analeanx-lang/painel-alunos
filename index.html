@@ -423,7 +423,40 @@ button,input,select{font-family:inherit;font-size:inherit}
 .fecharx:hover{border-color:var(--danger);color:var(--danger)}
 .fecharx svg{width:13px;height:13px;stroke:currentColor;fill:none;stroke-width:2}
 
-.fichaacoes{display:flex;gap:8px;flex-wrap:wrap;padding:0 22px 16px}
+/* ---------- BOTOES DA FICHA ----------
+   Um formato so para todos, com a marca de cor apenas onde ela
+   significa alguma coisa: verde no WhatsApp, dourado no Instagram.
+   Antes cada botao tinha um estilo, e a barra virava um mosaico. */
+.fichaacoes{display:flex;gap:7px;flex-wrap:wrap;align-items:center;padding:0 22px 16px}
+.bt{display:inline-flex;align-items:center;gap:7px;height:32px;padding:0 13px;
+  border-radius:16px;background:var(--panel-2);border:1px solid var(--line);
+  color:var(--text-2);font:inherit;font-size:12.5px;font-weight:500;
+  text-decoration:none;cursor:pointer;white-space:nowrap;
+  transition:background .15s var(--mola),border-color .15s var(--mola),
+             color .15s var(--mola),transform .15s var(--mola)}
+.bt svg{width:15px;height:15px;flex-shrink:0}
+.bt:hover{background:var(--panel-3);border-color:var(--muted-2);color:var(--text);transform:translateY(-1px)}
+.bt:active{transform:translateY(0)}
+.bt-wa{color:var(--ok);border-color:#2C3D24}
+.bt-wa svg{fill:currentColor}
+.bt-wa:hover{background:var(--ok-bg);border-color:var(--ok);color:var(--ok)}
+.bt-ig{color:var(--brass);border-color:var(--brass-dim)}
+.bt-ig:hover{background:rgba(212,175,106,.09);border-color:var(--brass);color:var(--brass)}
+.bt-ig span{max-width:170px;overflow:hidden;text-overflow:ellipsis}
+.btsep{width:1px;height:20px;background:var(--line);margin:0 3px}
+
+/* ---------- PRESENCA EM EVENTOS ---------- */
+.sech i{font-style:normal;margin-left:7px;padding:1px 7px;border-radius:9px;
+  background:var(--panel-3);color:var(--muted);font-size:10.5px;letter-spacing:0}
+.evts{position:relative;padding-left:15px;margin-bottom:18px}
+.evts::before{content:'';position:absolute;left:3px;top:6px;bottom:6px;width:1px;background:var(--line)}
+.evt{position:relative;padding:8px 0}
+.evtponto{position:absolute;left:-15px;top:14px;width:7px;height:7px;border-radius:50%;
+  background:var(--brass-dim);box-shadow:0 0 0 3px var(--panel)}
+.evt:first-child .evtponto{background:var(--brass)}
+.evtnome{font-size:13.5px;font-weight:500;color:var(--text)}
+.evtmeta{display:flex;gap:11px;flex-wrap:wrap;margin-top:3px;font-size:11.5px;color:var(--muted-2)}
+.evttipo{color:var(--cool)}
 .fichaabas{display:flex;gap:2px;padding:0 22px;border-bottom:1px solid var(--line-soft)}
 .fabtn{background:none;border:none;border-bottom:2px solid transparent;padding:9px 13px;
   color:var(--muted);font-size:13px;cursor:pointer;margin-bottom:-1px}
@@ -451,19 +484,46 @@ button,input,select{font-family:inherit;font-size:inherit}
    Verde pago, vermelho vencido sem pagamento, neutro a vencer. */
 .contrato{margin-top:18px;padding-top:16px;border-top:1px solid var(--line-soft)}
 .contrato:first-of-type{margin-top:4px;padding-top:0;border-top:none}
-.infolista{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:1px;
-  background:var(--line-soft);border:1px solid var(--line-soft);border-radius:var(--r);overflow:hidden}
-.info{background:var(--panel-2);padding:11px 13px}
-.info span{display:block;font-size:9.5px;letter-spacing:1.3px;text-transform:uppercase;color:var(--muted-2)}
-.info b{display:block;font-size:13.5px;font-weight:500;color:var(--text);margin-top:5px}
+/* Quatro cartoes grandes: o numero e o que importa aqui, entao ele
+   ganha tamanho. */
+.fingrid{display:grid;grid-template-columns:1fr 1fr;gap:9px;margin-bottom:18px}
+.fincard{background:var(--panel-2);border:1px solid var(--line-soft);border-radius:9px;padding:14px 16px}
+.fincard.ruim{background:var(--danger-bg);border-color:rgba(214,106,92,.4)}
+.fincard span{display:block;font-size:10px;letter-spacing:1.5px;text-transform:uppercase;color:var(--muted-2)}
+.fincard b{display:block;font-family:'Archivo',sans-serif;font-size:21px;font-weight:600;
+  letter-spacing:-.5px;margin-top:7px;line-height:1}
+
+.infolista{display:flex;flex-direction:column;gap:8px}
+.info{background:var(--panel-2);border:1px solid var(--line-soft);border-radius:9px;padding:12px 16px}
+.info span{display:block;font-size:10px;letter-spacing:1.5px;text-transform:uppercase;color:var(--muted-2)}
+.info b{display:block;font-size:15px;font-weight:500;color:var(--text);margin-top:6px}
 .fitanums{display:flex;gap:14px;flex-wrap:wrap;font-size:12px;margin-bottom:10px}
 .fita{display:grid;grid-template-columns:repeat(auto-fill,minmax(78px,1fr));gap:7px}
-.parc{border-radius:6px;padding:8px 6px;text-align:center;border:1px solid transparent}
+.parc{border-radius:6px;padding:8px 6px;text-align:center;border:1px solid transparent;
+  transition:transform .14s var(--mola)}
+.parc:hover{transform:translateY(-2px)}
 .parc .pmes{display:block;font-size:9.5px;letter-spacing:.8px;text-transform:uppercase;font-weight:600}
-.parc .pico{display:block;font-size:14px;margin-top:3px;line-height:1}
-.parc.pago{background:var(--ok-bg);border-color:#2C3D24;color:var(--ok)}
-.parc.atraso{background:var(--danger-bg);border-color:#3E1F1B;color:var(--danger)}
-.parc.futuro{background:var(--warn-bg);border-color:#3A2E14;color:var(--warn);opacity:.75}
+.parc .pico{display:block;font-size:15px;margin-top:3px;line-height:1;font-weight:700}
+
+/* Verde pago, vermelho vencido sem pagamento, cinza ainda por vencer.
+   O cinza e proposital: o que ainda nao venceu nao e problema, e
+   pintar de amarelo dava alarme onde nao havia. */
+.parc.pago{background:rgba(127,168,107,.16);border-color:rgba(127,168,107,.45);color:var(--ok)}
+.parc.atraso{background:rgba(214,106,92,.2);border-color:var(--danger);color:var(--danger);
+  box-shadow:0 0 0 1px rgba(214,106,92,.25)}
+.parc.futuro{background:var(--panel-3);border-color:var(--line);color:var(--muted-2)}
+
+.alertaparc{display:flex;align-items:center;gap:10px;margin-bottom:11px;padding:10px 13px;
+  border-radius:var(--r);background:var(--danger-bg);border:1px solid var(--danger);
+  font-size:13px;color:var(--text-2)}
+.alertaparc svg{width:16px;height:16px;stroke:var(--danger);fill:none;stroke-width:1.9;
+  stroke-linecap:round;stroke-linejoin:round;flex-shrink:0}
+.alertaparc b{color:var(--danger)}
+.leg{display:inline-flex;align-items:center;gap:6px}
+.pt{width:9px;height:9px;border-radius:2px;display:inline-block;border:1px solid}
+.pt.pago{background:rgba(127,168,107,.3);border-color:var(--ok)}
+.pt.atraso{background:rgba(214,106,92,.3);border-color:var(--danger)}
+.pt.futuro{background:var(--panel-3);border-color:var(--line)}
 .t-cool{color:var(--cool)}
 
 .acessos{display:flex;flex-direction:column;gap:8px;margin-bottom:16px}
@@ -557,13 +617,26 @@ button,input,select{font-family:inherit;font-size:inherit}
   .enr,.fin,.grid,.cell,.ses,.dtabela,.minigrid,.diagbox{
     background:#FFF !important;break-inside:avoid;page-break-inside:avoid}
   .enr,.fin,.contrato{border:1px solid #E4E4DF;margin-bottom:8px;padding:10px 12px}
+  .evts::before{background:#ddd}
+  .evtponto{background:#7a6220 !important;box-shadow:0 0 0 3px #fff}
+  .evtnome{color:#111} .evtmeta{color:#666}
+  .sech i{background:#f0f0ec;color:#555}
   .infolista{border:1px solid #E4E4DF}
   .info{background:#FAFAF8 !important;padding:7px 9px}
+  .fingrid{grid-template-columns:repeat(4,1fr);gap:6px}
+  .fincard{padding:8px 10px;background:#FAFAF8 !important;border-color:#E4E4DF !important}
+  .fincard.ruim{background:#FBEBEA !important}
+  .fincard b{font-size:15px}
+  .infolista{display:grid;grid-template-columns:repeat(3,1fr);gap:6px}
+  .info{background:#FAFAF8 !important;border-color:#E4E4DF !important;padding:7px 10px}
+  .info b{font-size:12px}
   .fita{grid-template-columns:repeat(6,1fr);gap:4px}
   .parc{border:1px solid #ddd;padding:5px 3px}
-  .parc.pago{background:#F2F7F0 !important;color:#2C6B22}
-  .parc.atraso{background:#FCF0EF !important;color:#A32017}
-  .parc.futuro{background:#FBF6EA !important;color:#8A5E06;opacity:1}
+  .parc.pago{background:#EFF6EC !important;border-color:#8FB77C !important;color:#2C6B22}
+  .parc.atraso{background:#FBEBEA !important;border-color:#A32017 !important;color:#A32017;box-shadow:none}
+  .parc.futuro{background:#F4F4F2 !important;border-color:#ddd !important;color:#777;opacity:1}
+  .alertaparc{background:#FBEBEA !important;border-color:#A32017 !important;color:#333}
+  .alertaparc b{color:#A32017}
   .minigrid{border:1px solid #E4E4DF}
   .mini{background:#FAFAF8 !important;padding:8px 10px}
   .mini b{font-size:15px}
@@ -839,6 +912,7 @@ let FINANCEIRO = [];
 let DIAGNOSTICOS = [];
 let CONTRATOS = [];
 let ACESSOS = [];
+let PRESENCAS_EVT = [];
 const SESSOES = [];
 const PRESENCAS = [];
 
@@ -1096,11 +1170,21 @@ function montarDados(){
   const diag = DIAGNOSTICOS.find(x => x.mat === (p.matriculaFixa || ''));
   const contratos = CONTRATOS.filter(x => x.mat === (p.matriculaFixa || ''));
   const acessos = ACESSOS.filter(x => x.mat === (p.matriculaFixa || ''));
+  const eventos = PRESENCAS_EVT.filter(x => x.mat === (p.matriculaFixa || ''))
+                               .sort((a,b) => String(b.data).localeCompare(String(a.data)));
   const diagnosticos = historico.filter(e => e.tipo === 'diagnostico');
   const fotos        = historico.filter(e => e.tipo === 'foto');
   /* Quando existe registro financeiro de verdade, ele manda: a leitura
      da condicao era so uma estimativa a partir de texto. */
-  const financas = FINANCEIRO.filter(x => x.mat === (p.matriculaFixa || ''));
+  /* O campo "Mentoria" tem que dizer o programa, nao o nome da planilha
+     de onde o dado veio. Aqui cada registro financeiro procura a
+     matricula correspondente, pela turma, para saber de qual programa e. */
+  const financas = FINANCEIRO.filter(x => x.mat === (p.matriculaFixa || '')).map(x => {
+    const porTurma = ms.find(m => x.turma && sa2(m.turma) === sa2(x.turma));
+    const unica = ms.length === 1 ? ms[0] : null;
+    const m = porTurma || unica || null;
+    return {...x, programa: m ? m.programa : '', turmaReal: m ? m.turma : x.turma};
+  });
   if(financas.length){
     totais.contratado = financas.reduce((a,x)=>a+((x.recebido||0)+(x.falta||0)),0);
     totais.pago       = financas.reduce((a,x)=>a+(x.recebido||0),0);
@@ -1120,7 +1204,7 @@ function montarDados(){
 
   return {...p, matricula: p.matriculaFixa || matriculaDeCPF(p.cpfReal), matriculas:ms, tom: ms[0]?ms[0].tom:'off',
           totais, fin, finTom, historico, diagnosticos, fotos, financas,
-          nosGrupos, foraDoGrupo, diag, contratos, acessos};
+          nosGrupos, foraDoGrupo, diag, contratos, acessos, eventos};
   });
 
 /* Duas pessoas com o mesmo miolo de CPF geram a mesma matrícula.
@@ -1199,6 +1283,13 @@ const linkInsta = v => { const u = instaUser(v); return u ? 'https://instagram.c
 /* A coluna de mes vem como "05/2025", mas o Sheets converte para data
    e o JSON entrega "2026-01-01T03:00:00.000Z". Aqui vira "jan/2026". */
 const MESES = ['jan','fev','mar','abr','mai','jun','jul','ago','set','out','nov','dez'];
+
+/* Compara turma sem acento, caixa nem espaco a mais: a planilha
+   financeira escreve "Legion T1" e a de turma "T01 MEMBROS LEGION". */
+function sa2(x){
+  return String(x == null ? '' : x).normalize('NFD').replace(/[\u0300-\u036f]/g,'')
+    .replace(/[^A-Za-z0-9]/g,'').toUpperCase();
+}
 function mesBonito(v){
   const t = String(v == null ? '' : v).trim();
   if(!t) return '';
@@ -1375,6 +1466,17 @@ function carregar(j){
     if(!ENTREGAS[p]) ENTREGAS[p] = [];
     ENTREGAS[p].push({ nome: txt(c.ENTREGA), esperado: num(c.QTD_NO_TEXTO) || 1 });
   });
+
+  /* Presenca em evento presencial: Monsterday, MedMasterPlan,
+     Scale or Die e afins. Vira a linha do tempo do aluno. */
+  PRESENCAS_EVT = (j.eventos || []).filter(x => txt(x.MATRICULA)).map(x => ({
+    mat: txt(x.MATRICULA),
+    evento: txt(x.EVENTO),
+    data: txt(x.DATA),
+    local: txt(x.LOCAL),
+    tipo: txt(x.TIPO),
+    origem: txt(x.ORIGEM)
+  }));
 
   /* Acesso: cruzamento de contrato, area de membros e grupo.
      Diz se a pessoa ainda consegue entrar, coisa que o contrato
@@ -2053,24 +2155,25 @@ function desenharFicha(p){
         </div>
 
         <div class="fichaacoes">
-          ${wa ? `<a class="wa" href="${wa}" target="_blank" rel="noopener">
+          ${wa ? `<a class="bt bt-wa" href="${wa}" target="_blank" rel="noopener" title="Abrir conversa no WhatsApp">
             <svg viewBox="0 0 24 24"><path d="M12 2a10 10 0 0 0-8.6 15L2 22l5.2-1.4A10 10 0 1 0 12 2zm5.8 14.2c-.2.7-1.2 1.3-2 1.4-.5.1-1.2.1-1.9-.1-.4-.2-1-.4-1.8-.7-3.1-1.3-5.1-4.4-5.3-4.6-.1-.2-1.2-1.6-1.2-3s.7-2.1 1-2.4c.3-.3.6-.4.8-.4h.6c.2 0 .4 0 .7.5l.9 2.2c.1.2.1.4 0 .5l-.4.5-.3.4c-.1.1-.3.3-.1.6.1.3.7 1.2 1.5 1.9 1 .9 1.8 1.2 2.1 1.3.3.1.4.1.6-.1l.9-1c.2-.2.4-.2.6-.1l2 1c.3.1.5.2.5.3.1.2.1.7-.1 1.3z"/></svg>
-            WhatsApp</a>` : ''}
-          ${p.insta ? `<a class="ig" href="${linkInsta(p.insta)}" target="_blank" rel="noopener">
-            <svg viewBox="0 0 24 24"><rect x="2.5" y="2.5" width="19" height="19" rx="5.5"/><circle cx="12" cy="12" r="4.2"/><circle cx="17.6" cy="6.4" r="1.2" fill="currentColor" stroke="none"/></svg>
-            @${instaUser(p.insta)}</a>` : ''}
-          <button class="rel" onclick="abrirRelatorio()">
-            <svg viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6"/><path d="M8 13h8M8 17h5"/></svg>
-            Resumo</button>
-          <button class="rel" onclick="baixarFicha()">
-            <svg viewBox="0 0 24 24"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><path d="M7 10l5 5 5-5"/><path d="M12 15V3"/></svg>
-            Ficha em PDF</button>
-          ${p.contratos && p.contratos.length ? `<a class="rel contbtn" href="${(p.contratos.find(c=>c.principal)||p.contratos[0]).link}" target="_blank" rel="noopener">
-            <svg viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6"/><path d="M16 13H8M16 17H8M10 9H8"/></svg>
-            Contrato${p.contratos.length>1 ? ` (${p.contratos.length})` : ''}</a>` : ''}
-          ${p.diag && p.diag.link ? `<a class="rel diagbtn" href="${p.diag.link}" target="_blank" rel="noopener">
-            <svg viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6"/><path d="M9 15l2 2 4-4"/></svg>
-            Diagnóstico</a>` : ''}
+            <span>WhatsApp</span></a>` : ''}
+          ${p.insta ? `<a class="bt bt-ig" href="${linkInsta(p.insta)}" target="_blank" rel="noopener" title="Abrir o perfil">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><rect x="2.6" y="2.6" width="18.8" height="18.8" rx="5.4"/><circle cx="12" cy="12" r="4.1"/><circle cx="17.5" cy="6.5" r="1.1" fill="currentColor" stroke="none"/></svg>
+            <span>@${instaUser(p.insta)}</span></a>` : ''}
+          <span class="btsep"></span>
+          ${p.contratos && p.contratos.length ? `<a class="bt" href="${(p.contratos.find(c=>c.principal)||p.contratos[0]).link}" target="_blank" rel="noopener" title="Abrir o contrato no Drive">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6"/><path d="M16 13H8M16 17H8"/></svg>
+            <span>Contrato${p.contratos.length>1 ? ` · ${p.contratos.length}` : ''}</span></a>` : ''}
+          ${p.diag && p.diag.link ? `<a class="bt" href="${p.diag.link}" target="_blank" rel="noopener" title="Abrir o diagnóstico">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6"/><path d="M9 15l2 2 4-4"/></svg>
+            <span>Diagnóstico</span></a>` : ''}
+          <button class="bt" onclick="abrirRelatorio()" title="Texto pronto para colar no WhatsApp">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M4 5h16M4 10h16M4 15h10"/></svg>
+            <span>Resumo</span></button>
+          <button class="bt" onclick="baixarFicha()" title="Gerar a ficha completa em PDF">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><path d="M7 10l5 5 5-5"/><path d="M12 15V3"/></svg>
+            <span>PDF</span></button>
         </div>
 
         <div class="fichaabas">
@@ -2137,6 +2240,24 @@ function blocoResumo(p, st, dias){
       </div>
       ${p.diag.link ? `<a class="telink" href="${p.diag.link}" target="_blank" rel="noopener">abrir o documento</a>`
         : (p.diag.arquivo ? `<span class="diagarq">${p.diag.arquivo}</span>` : '')}
+    </div>` : ''}
+
+    ${(p.eventos && p.eventos.length) ? `
+    <div class="sech">Presença em eventos <i>${p.eventos.length}</i></div>
+    <div class="evts">
+      ${p.eventos.map(e => `
+        <div class="evt">
+          <span class="evtponto"></span>
+          <div class="evtcorpo">
+            <div class="evtnome">${e.evento}</div>
+            <div class="evtmeta">
+              ${e.data ? `<span class="mono">${(() => { const d2 = d(e.data); return dOk(d2) ? br(d2) : e.data; })()}</span>` : ''}
+              ${e.local ? `<span>${e.local}</span>` : ''}
+              ${e.tipo ? `<span class="evttipo">${e.tipo}</span>` : ''}
+              ${e.origem ? `<span class="t-muted">${e.origem}</span>` : ''}
+            </div>
+          </div>
+        </div>`).join('')}
     </div>` : ''}
 
     <div class="sech">Contratos</div>
@@ -2216,6 +2337,7 @@ const MES_HOJE = HOJE.getFullYear() * 12 + HOJE.getMonth();
 
 /* Monta a fita de parcelas: pago, em atraso e a vencer, em ordem. */
 function fitaParcelas(x){
+  /* x fica no escopo para o alerta poder somar o valor devido. */
   const itens = [];
   (x.meses || []).forEach(m => itens.push({ mes:m, estado:'pago' }));
   (x.naoPagos || []).forEach(m => {
@@ -2229,16 +2351,34 @@ function fitaParcelas(x){
     atraso: itens.filter(i=>i.estado==='atraso').length,
     futuro: itens.filter(i=>i.estado==='futuro').length
   };
+  /* Quanto tempo o atraso mais antigo tem: e o numero que diz se e
+     um esquecimento ou um problema. */
+  const atrasados = itens.filter(i => i.estado === 'atraso');
+  let diasAtraso = 0;
+  if(atrasados.length){
+    const k = chaveMes(atrasados[0].mes);
+    if(k != null) diasAtraso = Math.round((MES_HOJE - k) * 30.44);
+  }
+
   return `
     <div class="sech">Histórico de parcelas</div>
+
+    ${conta.atraso ? `<div class="alertaparc">
+      <svg viewBox="0 0 24 24"><path d="M12 9v4M12 17h.01M10.3 3.9 1.8 18a2 2 0 0 0 1.7 3h17a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0z"/></svg>
+      <span><b>${conta.atraso} parcela${conta.atraso===1?'':'s'} em atraso</b>${
+        diasAtraso > 30 ? ` — a mais antiga há ${diasAtraso} dias` : ''}${
+        ehAdmin() && x.valorParcela ? ` · ${BRL.format(conta.atraso * x.valorParcela)}` : ''}</span>
+    </div>` : ''}
+
     <div class="fitanums">
-      <span class="t-ok">${conta.pago} paga${conta.pago===1?'':'s'}</span>
-      ${conta.atraso ? `<span class="t-danger">${conta.atraso} em atraso</span>` : ''}
-      ${conta.futuro ? `<span class="t-muted">${conta.futuro} a vencer</span>` : ''}
+      <span class="leg"><i class="pt pago"></i>${conta.pago} paga${conta.pago===1?'':'s'}</span>
+      ${conta.atraso ? `<span class="leg t-danger"><i class="pt atraso"></i>${conta.atraso} em atraso</span>` : ''}
+      ${conta.futuro ? `<span class="leg t-muted"><i class="pt futuro"></i>${conta.futuro} a vencer</span>` : ''}
     </div>
     <div class="fita">
       ${itens.map(i => `
-        <div class="parc ${i.estado}">
+        <div class="parc ${i.estado}" title="${mesBonito(i.mes)} — ${
+          i.estado==='pago' ? 'paga' : i.estado==='atraso' ? 'vencida sem pagamento' : 'ainda não venceu'}">
           <span class="pmes">${mesBonito(i.mes)}</span>
           <span class="pico">${i.estado==='pago' ? '✓' : i.estado==='atraso' ? '✗' : '○'}</span>
         </div>`).join('')}
@@ -2252,11 +2392,11 @@ function blocoFinanceiro(p, temFin){
     a + (x.naoPagos || []).filter(m => { const k = chaveMes(m); return k != null && k < MES_HOJE; }).length, 0);
 
   return `
-    ${ehAdmin() ? `<div class="minigrid">
-      <div class="mini"><span>Total pago</span><b class="peq t-ok">${BRL.format(t.pago)}</b></div>
-      <div class="mini"><span>Entrada</span><b class="peq">${(p.financas||[]).some(x=>x.entrada) ? BRL.format((p.financas||[]).reduce((a,x)=>a+(x.entrada||0),0)) : '—'}</b></div>
-      <div class="mini"><span>Em atraso</span><b class="peq ${t.atrasado?'t-danger':''}">${BRL.format(t.atrasado)}</b></div>
-      <div class="mini"><span>A receber</span><b class="peq ${t.aberto?'t-warn':''}">${BRL.format(t.aberto)}</b></div>
+    ${ehAdmin() ? `<div class="fingrid">
+      <div class="fincard"><span>Total pago</span><b class="t-ok">${BRL.format(t.pago)}</b></div>
+      <div class="fincard"><span>Entrada</span><b>${(p.financas||[]).some(x=>x.entrada) ? BRL.format((p.financas||[]).reduce((a,x)=>a+(x.entrada||0),0)) : '—'}</b></div>
+      <div class="fincard ${t.atrasado?'ruim':''}"><span>Em atraso</span><b class="${t.atrasado?'t-danger':''}">${BRL.format(t.atrasado)}</b></div>
+      <div class="fincard"><span>A receber</span><b class="${t.aberto?'t-warn':''}">${BRL.format(t.aberto)}</b></div>
     </div>` : `<div class="minigrid">
       <div class="mini"><span>Situação</span><b class="peq t-${p.finTom}">${p.fin}</b></div>
       <div class="mini"><span>Parcelas pagas</span><b>${(p.financas||[]).reduce((a,x)=>a+(x.pagas||0),0)}</b></div>
@@ -2265,9 +2405,11 @@ function blocoFinanceiro(p, temFin){
 
     ${(p.financas || []).map(x => `
       <div class="contrato">
-        <div class="sech">Informações${(p.financas||[]).length>1 ? ' · ' + (x.turma || x.origem) : ''}</div>
+        <div class="sech">Informações</div>
         <div class="infolista">
-          <div class="info"><span>Mentoria</span><b>${x.origem || '—'}${x.turma ? ' · ' + x.turma : ''}</b></div>
+          <div class="info"><span>Mentoria</span><b>${
+            x.programa ? x.programa + (x.turmaReal ? ' · ' + x.turmaReal : '')
+                       : (x.turma || x.origem || '—')}</b></div>
           ${x.plataforma ? `<div class="info"><span>Plataforma</span><b>${x.plataforma}</b></div>` : ''}
           ${ehAdmin() && x.valorParcela ? `<div class="info"><span>Valor da parcela</span><b>${BRL.format(x.valorParcela)}</b></div>` : ''}
           ${x.vencimento ? `<div class="info"><span>Dia de vencimento</span><b>Todo dia ${x.vencimento}</b></div>` : ''}
