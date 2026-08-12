@@ -76,20 +76,40 @@ button,input,select{font-family:inherit;font-size:inherit}
 
 /* Resumo comparativo: os mesmos programas dos cards, em linha,
    para ler um contra o outro sem varrer a grade. */
-.tabprog{border:1px solid var(--line-soft);border-radius:8px;overflow:hidden;margin-bottom:20px;background:var(--panel)}
-.tprow{display:grid;grid-template-columns:minmax(0,2fr) .7fr .9fr .8fr .9fr .8fr minmax(120px,1.6fr);
-  gap:14px;align-items:center;padding:11px 16px;border-bottom:1px solid var(--line-soft);
-  background:none;border-left:none;border-right:none;border-top:none;color:inherit;text-align:left;font:inherit;cursor:pointer}
+/* ---------- TABELA DE PROGRAMAS ----------
+   Uma unica definicao de colunas, herdada pelo cabecalho e pelas
+   linhas. Antes eram duas listas parecidas mas nao iguais, e por
+   isso os numeros caiam na coluna errada. */
+.tabprog{border:1px solid var(--line-soft);border-radius:10px;overflow:hidden;
+  margin-bottom:22px;background:var(--panel);
+  box-shadow:0 1px 3px rgba(0,0,0,.3),0 8px 24px -16px rgba(0,0,0,.6)}
+.tprow{display:grid;
+  grid-template-columns:minmax(150px,2.2fr) 76px 96px 82px 92px 78px minmax(150px,1.8fr);
+  gap:16px;align-items:center;padding:12px 18px;
+  border-bottom:1px solid var(--line-soft);
+  background:none;border-left:none;border-right:none;border-top:none;
+  color:inherit;text-align:left;font:inherit;cursor:pointer;position:relative;
+  transition:background .16s var(--mola)}
 .tprow:last-child{border-bottom:none}
-.tprow:hover{background:var(--panel-2)}
-.tprow.tphead{font-size:10px;letter-spacing:1.4px;text-transform:uppercase;color:var(--muted-2);cursor:default;background:var(--panel-2)}
-.tprow.tphead:hover{background:var(--panel-2)}
-.tpnome{font-size:13.5px;font-weight:500;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.tpbar{display:flex;align-items:center;gap:1px;height:6px}
-.tpbar i{display:block;height:6px;min-width:2px}
-.tpbar i:first-of-type{border-radius:3px 0 0 3px}
-.tpbar i:last-of-type{border-radius:0 3px 3px 0}
-.tppct{margin-left:10px;font-family:'Archivo',sans-serif;font-size:12px;font-weight:600;line-height:1;flex-shrink:0}
+.tprow:not(.tphead)::before{content:'';position:absolute;left:0;top:0;bottom:0;width:2px;
+  background:var(--brass);transform:scaleY(0);transition:transform .2s var(--mola)}
+.tprow:not(.tphead):hover::before{transform:scaleY(1)}
+.tprow:not(.tphead):hover{background:linear-gradient(90deg,rgba(212,175,106,.06),transparent 60%)}
+.tprow.tphead{font-size:9.5px;letter-spacing:1.5px;text-transform:uppercase;
+  color:var(--muted-2);cursor:default;
+  background:linear-gradient(180deg,var(--panel-3),var(--panel-2));
+  padding-top:11px;padding-bottom:11px}
+.tprow .dir{text-align:right}
+.tpnome{font-size:13.5px;font-weight:500;white-space:nowrap;overflow:hidden;
+  text-overflow:ellipsis;transition:color .16s var(--mola)}
+.tprow:hover .tpnome{color:var(--brass)}
+.tpcomp{display:flex;align-items:center;gap:11px;min-width:0}
+.tpbar{display:flex;flex:1;height:7px;border-radius:4px;overflow:hidden;
+  background:var(--panel-3);min-width:60px}
+.tpbar i{display:block;height:100%;transition:filter .16s var(--mola)}
+.tprow:hover .tpbar i{filter:brightness(1.15)}
+.tppct{font-family:'Archivo',sans-serif;font-size:12.5px;font-weight:700;
+  line-height:1;flex-shrink:0;width:38px;text-align:right}
 
 .pvhead{display:flex;align-items:baseline;justify-content:space-between;gap:16px;flex-wrap:wrap;margin-bottom:20px}
 .pvhead h1{font-family:'Archivo',sans-serif;font-size:26px;font-weight:600;letter-spacing:-.5px}
@@ -191,6 +211,59 @@ button,input,select{font-family:inherit;font-size:inherit}
 
 /* Filtros em barra horizontal: a coluna lateral roubava metade da
    largura util e a ficha nao mora mais ao lado. */
+/* ---------- BARRA DE AÇÃO ----------
+   O que precisa de gente, com o numero na frente. Antes era preciso
+   clicar em cada filtro para descobrir se havia alguem la dentro. */
+.acoesbar{display:flex;gap:9px;flex-wrap:wrap;align-items:stretch;
+  padding:13px 20px;border-bottom:1px solid var(--line-soft);background:var(--panel)}
+.acard{display:flex;flex-direction:column;align-items:flex-start;gap:1px;
+  padding:10px 15px;border-radius:9px;background:var(--panel-2);
+  border:1px solid var(--line);cursor:pointer;text-align:left;font:inherit;
+  transition:border-color .15s var(--mola),transform .15s var(--mola),background .15s var(--mola)}
+.acard:hover{transform:translateY(-2px);background:var(--panel-3)}
+.acard b{font-family:'Archivo',sans-serif;font-size:23px;font-weight:700;
+  letter-spacing:-.6px;line-height:1}
+.acard span{font-size:12px;color:var(--text-2);margin-top:3px}
+.acard i{font-style:normal;font-size:10px;letter-spacing:.5px;color:var(--muted-2)}
+.acard.warn b{color:var(--warn)}
+.acard.danger b{color:var(--danger)}
+.acard.warn.on{border-color:var(--warn);background:var(--warn-bg)}
+.acard.danger.on{border-color:var(--danger);background:var(--danger-bg)}
+.acard.on{transform:translateY(-1px)}
+.alimpa{align-self:center;background:none;border:none;color:var(--muted-2);
+  font-size:12px;letter-spacing:.8px;text-transform:uppercase;cursor:pointer;padding:6px 10px}
+.alimpa:hover{color:var(--brass)}
+.semacao{font-size:13px;color:var(--muted);padding:4px 0}
+
+/* selos de completude na linha */
+/* O prazo, sempre em dias. A cor sobe conforme aperta. */
+.prazo{display:inline-flex;align-items:baseline;gap:5px;padding:3px 9px;border-radius:12px;
+  border:1px solid;font-size:11.5px;white-space:nowrap}
+.prazo b{font-weight:600}
+.prazo.p-danger{color:var(--danger);border-color:var(--danger);background:var(--danger-bg)}
+.prazo.p-warn{color:var(--warn);border-color:rgba(217,164,65,.5);background:var(--warn-bg)}
+.prazo.p-cool{color:var(--cool);border-color:rgba(123,152,190,.4)}
+
+.prazogrande{display:inline-flex;align-items:baseline;gap:6px}
+.prazogrande b{font-family:'Archivo',sans-serif;font-size:15px;font-weight:600}
+.prazogrande i{font-style:normal;font-size:11px;color:var(--muted-2)}
+.prazogrande.p-danger b{color:var(--danger)}
+.prazogrande.p-warn b{color:var(--warn)}
+.prazogrande.p-cool b{color:var(--cool)}
+
+.acard.cool b{color:var(--cool)}
+.acard.cool.on{border-color:var(--cool);background:var(--cool-bg)}
+
+/* Os selos numa linha so: quebrar em tres deixava a lista alta e
+   dificil de varrer. */
+.selos{display:flex;gap:4px;flex-wrap:nowrap;overflow:hidden}
+.selo{font-style:normal;font-size:9px;letter-spacing:.3px;text-transform:uppercase;
+  font-weight:600;padding:2px 5px;border-radius:3px;border:1px solid;white-space:nowrap;
+  flex-shrink:0}
+.selo.s-ok{color:var(--ok);border-color:rgba(127,168,107,.4);background:rgba(127,168,107,.08)}
+.selo.s-off{color:var(--muted-2);border-color:var(--line);opacity:.65}
+.selo.s-ruim{color:var(--danger);border-color:var(--danger);background:var(--danger-bg)}
+
 .filtrobar{display:flex;align-items:center;gap:10px;flex-wrap:wrap;
   padding:11px 20px;border-bottom:1px solid var(--line-soft);background:var(--panel)}
 .filtrobar select{padding:6px 10px;border-radius:var(--r);background:var(--panel-2);
@@ -204,7 +277,8 @@ button,input,select{font-family:inherit;font-size:inherit}
 .contagem{margin-left:auto;font-size:11px;letter-spacing:1.5px;text-transform:uppercase;color:var(--muted-2)}
 
 .tabelawrap{flex:1;min-height:0;overflow-y:auto}
-.arow{display:grid;grid-template-columns:minmax(0,2.3fr) minmax(0,1.7fr) 1fr .8fr 1fr .6fr .8fr;
+.arow{display:grid;
+  grid-template-columns:minmax(0,2.2fr) minmax(0,1.4fr) 92px 130px 108px 150px 74px;
   gap:14px;align-items:center;padding:9px 20px;border-bottom:1px solid var(--line-soft);cursor:pointer}
 .arow:hover{background:var(--panel-2)}
 .arow.ahead{position:sticky;top:0;z-index:2;background:var(--panel);cursor:default;
@@ -681,6 +755,9 @@ button,input,select{font-family:inherit;font-size:inherit}
   .info b{font-size:12px}
   .fita{grid-template-columns:repeat(6,1fr);gap:4px}
   .parc{border:1px solid #ddd;padding:5px 3px}
+  .prazogrande b{color:#111}
+  .prazogrande.p-danger b{color:#A32017}
+  .prazo{border-color:#ccc}
   .parc.pago{background:#EFF6EC !important;border-color:#8FB77C !important;color:#2C6B22}
   .parc.atraso{background:#FBEBEA !important;border-color:#A32017 !important;color:#A32017;box-shadow:none}
   .parc.futuro{background:#F4F4F2 !important;border-color:#ddd !important;color:#777;opacity:1}
@@ -701,17 +778,64 @@ button,input,select{font-family:inherit;font-size:inherit}
 
 @media(max-width:860px){
   .layout{height:auto}
-  .filtrobar{padding:10px 14px;gap:8px}
-  .filtrobar select{max-width:none;flex:1}
-  .fgrupo{width:100%}
-  .contagem{margin-left:0}
-  .arow{grid-template-columns:1fr auto auto;gap:8px;padding:10px 14px}
-  .arow > span:nth-child(2),.arow > span:nth-child(4),.arow > span:nth-child(6){display:none}
+
+  /* Filtros recolhidos: viram um botao. */
+  .abrefiltro{display:flex;align-items:center;gap:8px;width:100%;
+    padding:11px 14px;border:none;border-bottom:1px solid var(--line-soft);
+    background:var(--panel);color:var(--text-2);font:inherit;font-size:13px;cursor:pointer}
+  .abrefiltro svg{width:15px;height:15px;stroke:currentColor;fill:none;stroke-width:1.8;stroke-linecap:round}
+  .abrefiltro i{font-style:normal;margin-left:auto;font-size:11px;color:var(--muted-2)}
+  .abrefiltro i.tem{background:var(--brass);color:#17181A;font-weight:700;
+    padding:1px 7px;border-radius:9px}
+  .filtrobar{display:none;padding:12px 14px 14px;gap:9px}
+  .filtrobar.aberto{display:flex}
+  .filtrobar select{max-width:none;flex:1 1 100%}
+  .fgrupo{width:100%;align-items:flex-start;flex-direction:column;gap:5px}
+  .contagem{margin-left:0;width:100%}
+
+  /* Barra de acao: rola de lado, cabe tudo. */
+  .acoesbar{padding:11px 14px;gap:8px;overflow-x:auto;flex-wrap:nowrap;
+    scrollbar-width:none;-webkit-overflow-scrolling:touch}
+  .acoesbar::-webkit-scrollbar{display:none}
+  .acard{flex-shrink:0;padding:9px 13px;min-width:112px}
+  .acard b{font-size:20px}
+
+  /* Lista no celular: flex simples em vez de grade.
+     Tentei grid-template-areas e as areas vazias colapsavam,
+     sumindo com o prazo e o programa. Flex nao tem esse problema. */
+  .arow{display:flex;flex-wrap:wrap;align-items:flex-start;
+    gap:0 10px;padding:11px 14px}
   .arow.ahead{display:none}
-  .detail{padding:20px 16px 50px}
-  .fname{font-size:23px}
-  .fhead{padding-right:40px}
-  .close{top:14px;right:14px}
+  .arow > span{min-width:0}
+
+  /* primeira linha: foto, nome e prazo */
+  .arow > span:nth-child(1){flex:1 1 auto;order:1;max-width:calc(100% - 92px)}
+  .arow > span:nth-child(4){order:2;flex:0 0 auto;margin-left:auto;padding-top:2px}
+
+  /* segunda linha: programa, financeiro e selos, alinhados com o nome */
+  .arow > span:nth-child(2){order:3;flex:1 1 100%;padding-left:46px;margin-top:5px}
+  .arow > span:nth-child(3){display:none}
+  .arow > span:nth-child(5){order:4;flex:0 0 auto;padding-left:46px;margin-top:6px}
+  .arow > span:nth-child(6){order:5;flex:1 1 auto;margin-top:6px;
+    display:flex;gap:5px;flex-wrap:wrap;align-items:center}
+  .arow > span:nth-child(7){order:6;flex:0 0 auto;margin-left:auto;margin-top:4px;gap:14px}
+
+  .anometxt b{white-space:normal;line-height:1.3;font-size:14px}
+  .anometxt i{display:none}
+  .aprog{flex-direction:row;gap:6px;align-items:baseline;font-size:11.5px;
+    white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .aprog i{margin-top:0;flex-shrink:0}
+  .selo{font-size:9px;padding:2px 5px}
+  .prazo{padding:3px 8px;font-size:11px}
+  .acontato a{width:30px;height:30px}
+  .acontato a svg{width:17px;height:17px}
+
+  .top{padding:10px 14px;gap:10px;flex-wrap:wrap}
+  .abas{order:3}
+  .searchbox{order:4;max-width:none;flex:1 1 100%}
+  .turmasview{padding:16px 14px 50px;height:auto}
+  .pgrid{grid-template-columns:1fr}
+  .tabprog{display:none}
   .herotitulo{font-size:32px;letter-spacing:-1px}
   .heroeyebrow{font-size:10px;letter-spacing:2.4px}
   .herosub{font-size:13px}
@@ -719,16 +843,144 @@ button,input,select{font-family:inherit;font-size:inherit}
   .kpicel{padding:15px 16px;border-bottom:1px solid var(--line-soft)}
   .kpicel:nth-child(2n){border-right:none}
   .kpicel b{font-size:26px}
-  .abas{order:3}
-  .turmasview{padding:16px 14px 50px;height:auto}
-  .pgrid{grid-template-columns:1fr}
-  .tabprog{display:none}
-  .turmasview{padding:16px 14px 50px}
+  .topo{gap:14px}
+  .subabas{overflow-x:auto;flex-wrap:nowrap;scrollbar-width:none}
+  .subabas::-webkit-scrollbar{display:none}
+  .subaba{flex-shrink:0}
   .trow{grid-template-columns:1fr auto;gap:6px}
   .trow > span:nth-child(2),.trow > span:nth-child(3),.trow > span:nth-child(4){display:none}
   .trow.thead{display:none}
-  .top{padding:10px 14px;gap:10px;flex-wrap:wrap}
-  .topmeta{display:none} .papel{display:none} .atu span{display:none} .atu{padding:6px 8px}
+  .fingrid{grid-template-columns:1fr 1fr}
+  .fita{grid-template-columns:repeat(3,1fr)}
+  .infolista .info{padding:10px 13px}
+}
+
+/* No computador o botao de filtro nao existe: nao ha o que recolher. */
+@media(min-width:861px){
+  .abrefiltro{display:none}
+  .filtrobar{display:flex !important}
+}
+
+@media(max-width:700px){
+  .fichabg{padding:0}
+  .fichacx{max-width:none;border-radius:0;min-height:100vh}
+  .fichacorpo{max-height:none}
+  .drow{grid-template-columns:1fr;gap:3px}
+  .fichaabas{overflow-x:auto}
+}
+
+.modalbg{position:fixed;inset:0;z-index:60;background:rgba(6,6,8,.78);display:flex;align-items:center;justify-content:center;padding:20px}
+.modal{background:var(--panel);border:1px solid var(--line);border-radius:8px;width:100%;max-width:560px;padding:20px}
+.modalhead{display:flex;justify-content:space-between;align-items:flex-start;gap:16px;margin-bottom:14px}
+.modaltitle{font-family:'Archivo',sans-serif;font-size:19px;font-weight:600}
+.modalsub{font-size:12.5px;color:var(--muted);margin-top:2px}
+#modaltxt{width:100%;height:300px;background:var(--bg);border:1px solid var(--line);border-radius:var(--r);color:var(--text-2);font-family:'IBM Plex Mono',monospace;font-size:12px;line-height:1.65;padding:12px;resize:vertical}
+#modaltxt:focus{outline:none;border-color:var(--brass-dim)}
+.modalacts{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin-top:14px}
+.okmsg{font-size:12.5px;color:var(--ok)}
+@media(max-width:600px){ .ent{grid-template-columns:1fr 46px 58px} .entbar{display:none} }
+.bday{display:flex;align-items:center;gap:10px;padding:12px 15px;border-radius:var(--r);background:var(--warn-bg);border:1px solid #3A2E14;color:var(--warn);font-size:13px}
+.soon{margin-top:26px;padding:13px 15px;border:1px dashed var(--line);border-radius:var(--r);color:var(--muted-2);font-size:12.5px;line-height:1.6}
+
+.soprint{display:none}
+
+/* ---------- IMPRESSAO ----------
+   A tela e escura e dividida em abas. No papel isso gastaria tinta e
+   sairia pela metade. Entao imprime-se uma folha propria, montada com
+   as quatro secoes juntas, em fundo claro. */
+#folha{display:none}
+
+@media print{
+  @page{ size:A4; margin:15mm 14mm; }
+  :root{
+    --bg:#FFF; --panel:#FFF; --panel-2:#FAFAF8; --panel-3:#F0F0EC;
+    --line:#C9C9C4; --line-soft:#E4E4DF;
+    --text:#111; --text-2:#333; --muted:#555; --muted-2:#777;
+    --brass:#6F5615; --brass-dim:#6F5615;
+    --ok:#2C6B22; --ok-bg:#F2F7F0; --warn:#8A5E06; --warn-bg:#FBF6EA;
+    --danger:#A32017; --danger-bg:#FCF0EF; --cool:#1F4E79; --cool-bg:#EFF4F9;
+    --off:#666; --off-bg:#F4F4F2;
+  }
+  html,body{background:#FFF !important;color:#111 !important}
+  body > *{display:none !important}
+  body.imprimindo #folha{display:block !important}
+
+  #folha{font-size:11px;line-height:1.55}
+  .fcabec{display:flex;justify-content:space-between;align-items:flex-start;gap:18px;
+    padding-bottom:12px;border-bottom:1.5px solid #6F5615;margin-bottom:18px}
+  .feyebrow{font-size:8.5px;letter-spacing:2.6px;text-transform:uppercase;color:#6F5615}
+  #folha h1{font-family:'Archivo',sans-serif;font-size:24px;font-weight:700;
+    letter-spacing:-.6px;margin-top:6px;line-height:1.1}
+  .fsubcabec{display:flex;gap:12px;align-items:center;flex-wrap:wrap;margin-top:8px;font-size:10.5px;color:#555}
+  .ffrase{font-size:11px;color:#333;margin-top:8px;max-width:62ch}
+  .ffoto{width:74px;height:74px;object-fit:cover;border-radius:4px;border:1px solid #C9C9C4}
+
+  #folha h2{font-family:'Archivo',sans-serif;font-size:12px;font-weight:700;
+    letter-spacing:1.6px;text-transform:uppercase;color:#6F5615;
+    margin:20px 0 10px;padding-bottom:5px;border-bottom:1px solid #E4E4DF;
+    break-after:avoid;page-break-after:avoid}
+  #folha h2:first-of-type{margin-top:0}
+
+  .sech{display:none}
+  .enr,.fin,.grid,.cell,.ses,.dtabela,.minigrid,.diagbox{
+    background:#FFF !important;break-inside:avoid;page-break-inside:avoid}
+  .enr,.fin,.contrato{border:1px solid #E4E4DF;margin-bottom:8px;padding:10px 12px}
+  .menc{background:#fff !important;border-color:#e8e8e4 !important}
+  .menc.critico{background:#FBEBEA !important;border-left-color:#A32017 !important}
+  .menc.atencao{background:#FBF6EA !important;border-left-color:#8A5E06 !important}
+  .menctrecho{color:#333} .mencdata,.mencfonte{color:#777}
+  .ent3{border-bottom-color:#e8e8e4}
+  .ent3bg{background:#eee}
+  .ent3feito{background:#c5dbb8}
+  .ent3foi{background:#1F4E79}
+  .ent3nums{color:#666} .ent3nums b{color:#111}
+  .evts::before{background:#ddd}
+  .evtponto{background:#7a6220 !important;box-shadow:0 0 0 3px #fff}
+  .evtnome{color:#111} .evtmeta{color:#666}
+  .sech i{background:#f0f0ec;color:#555}
+  .infolista{border:1px solid #E4E4DF}
+  .info{background:#FAFAF8 !important;padding:7px 9px}
+  .fingrid{grid-template-columns:repeat(4,1fr);gap:6px}
+  .fincard{padding:8px 10px;background:#FAFAF8 !important;border-color:#E4E4DF !important}
+  .fincard.ruim{background:#FBEBEA !important}
+  .fincard b{font-size:15px}
+  .infolista{display:grid;grid-template-columns:repeat(3,1fr);gap:6px}
+  .info{background:#FAFAF8 !important;border-color:#E4E4DF !important;padding:7px 10px}
+  .info b{font-size:12px}
+  .fita{grid-template-columns:repeat(6,1fr);gap:4px}
+  .parc{border:1px solid #ddd;padding:5px 3px}
+  .prazogrande b{color:#111}
+  .prazogrande.p-danger b{color:#A32017}
+  .prazo{border-color:#ccc}
+  .parc.pago{background:#EFF6EC !important;border-color:#8FB77C !important;color:#2C6B22}
+  .parc.atraso{background:#FBEBEA !important;border-color:#A32017 !important;color:#A32017;box-shadow:none}
+  .parc.futuro{background:#F4F4F2 !important;border-color:#ddd !important;color:#777;opacity:1}
+  .alertaparc{background:#FBEBEA !important;border-color:#A32017 !important;color:#333}
+  .alertaparc b{color:#A32017}
+  .minigrid{border:1px solid #E4E4DF}
+  .mini{background:#FAFAF8 !important;padding:8px 10px}
+  .mini b{font-size:15px}
+  .drow{padding:6px 2px;grid-template-columns:120px 1fr}
+  .badge{border:1px solid currentColor;padding:2px 7px}
+  .rfill,.finbar div,.entbar div,.pbar span{animation:none !important;transform:none !important}
+  .vaziob{padding:12px 0;text-align:left;color:#777}
+  a,.telink{color:#111 !important;text-decoration:none !important;border:none !important}
+
+  .frodape{margin-top:22px;padding-top:9px;border-top:1px solid #C9C9C4;
+    font-size:8.5px;color:#666;line-height:1.6;break-inside:avoid}
+}
+
+@media(max-width:860px){
+  /* Restos do layout antigo que ainda valem. O bloco principal de
+     celular esta mais acima; este ficou so com o que nao se repete. */
+  .detail{padding:20px 16px 50px}
+  .fname{font-size:23px}
+  .fhead{padding-right:40px}
+  .close{top:14px;right:14px}
+  .topmeta{display:none}
+  .papel{display:none}
+  .atu span{display:none}
+  .atu{padding:6px 8px}
 }
 @media(prefers-reduced-motion:reduce){
   *{transition:none !important}
@@ -854,6 +1106,125 @@ button,select,input,a.wa,a.ig{transition:background var(--rapido),border-color v
     transition-duration:.01ms !important}
   .arow,.pcard,.pcirc,.tprow,.kpicel,.hero,.fichacorpo > *{opacity:1 !important}
 }
+
+/* ============================================================
+   ACABAMENTO
+   Gradiente onde ele constroi profundidade, nao onde chama
+   atencao. Em ferramenta de trabalho o brilho cansa na decima
+   vez; o que sustenta e a hierarquia.
+   ============================================================ */
+
+/* ---------- fundo com profundidade ---------- */
+body::after{content:'';position:fixed;inset:0;pointer-events:none;z-index:0;
+  background:
+    radial-gradient(900px 500px at 85% -10%, rgba(123,152,190,.05), transparent 60%),
+    radial-gradient(700px 400px at -5% 110%, rgba(212,175,106,.04), transparent 60%)}
+#app{position:relative;z-index:1}
+
+/* ---------- barra do topo ---------- */
+.top{background:linear-gradient(180deg,rgba(29,31,35,.96),rgba(23,24,27,.92));
+  border-bottom:1px solid var(--line-soft);
+  box-shadow:0 1px 0 rgba(255,255,255,.02),0 6px 20px -12px rgba(0,0,0,.7)}
+.logo{background:linear-gradient(100deg,var(--brass),#EBD3A0 45%,var(--brass));
+  -webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent}
+
+/* ---------- cards de ação ---------- */
+.acard{background:linear-gradient(160deg,var(--panel-2),var(--panel));
+  box-shadow:0 1px 2px rgba(0,0,0,.3)}
+.acard::after{content:'';position:absolute;inset:0;border-radius:9px;pointer-events:none;
+  background:linear-gradient(160deg,rgba(255,255,255,.05),transparent 45%);opacity:0;
+  transition:opacity .2s var(--mola)}
+.acard{position:relative;overflow:hidden}
+.acard:hover{box-shadow:0 6px 20px -8px rgba(0,0,0,.6)}
+.acard:hover::after{opacity:1}
+.acard.danger{border-color:rgba(214,106,92,.28)}
+.acard.warn{border-color:rgba(217,164,65,.24)}
+.acard.danger:hover{border-color:var(--danger);
+  box-shadow:0 6px 22px -10px rgba(214,106,92,.45)}
+.acard.warn:hover{border-color:var(--warn);
+  box-shadow:0 6px 22px -10px rgba(217,164,65,.4)}
+.acard.cool:hover{border-color:var(--cool);
+  box-shadow:0 6px 22px -10px rgba(123,152,190,.4)}
+
+/* ---------- cards de programa ---------- */
+.pcard{background:linear-gradient(165deg,var(--panel-2) 0%,var(--panel) 55%);
+  position:relative;overflow:hidden}
+.pcard::before{content:'';position:absolute;left:0;right:0;top:0;height:1px;
+  background:linear-gradient(90deg,transparent,rgba(212,175,106,.35),transparent);
+  opacity:0;transition:opacity .25s var(--mola)}
+.pcard:hover::before{opacity:1}
+.pcard:hover{box-shadow:0 10px 32px -14px rgba(0,0,0,.75)}
+
+/* ---------- números com peso ---------- */
+.kpicel b,.acard b,.fincard b,.tqtd{
+  background:linear-gradient(180deg,currentColor,currentColor);
+  -webkit-background-clip:text;background-clip:text}
+.kpibar{background:linear-gradient(180deg,var(--panel-2),var(--panel));
+  box-shadow:0 1px 3px rgba(0,0,0,.25)}
+.kpicel{position:relative;transition:background .2s var(--mola)}
+.kpicel:hover{background:rgba(255,255,255,.015)}
+
+/* ---------- linhas da tabela de alunos ---------- */
+.arow:not(.ahead):hover{background:linear-gradient(90deg,rgba(212,175,106,.05),transparent 55%)}
+.arow.ahead{background:linear-gradient(180deg,var(--panel-3),var(--panel));
+  box-shadow:0 1px 0 var(--line-soft)}
+
+/* ---------- ficha ---------- */
+.fichacx{background:linear-gradient(180deg,var(--panel-2) 0%,var(--panel) 180px)}
+.fichatopo{position:relative}
+.fichatopo::after{content:'';position:absolute;left:22px;right:22px;bottom:0;height:1px;
+  background:linear-gradient(90deg,var(--brass-dim),transparent 70%);opacity:.5}
+.ret,.fphoto{box-shadow:0 4px 14px -6px rgba(0,0,0,.7)}
+
+/* ---------- botões ---------- */
+.bt{background:linear-gradient(180deg,var(--panel-2),var(--panel-3))}
+.bt:hover{background:linear-gradient(180deg,var(--panel-3),var(--panel-2))}
+.bt-wa:hover{background:linear-gradient(180deg,rgba(127,168,107,.14),rgba(127,168,107,.06))}
+.bt-ig:hover{background:linear-gradient(180deg,rgba(212,175,106,.14),rgba(212,175,106,.05))}
+.lbtn{background:linear-gradient(180deg,#E0BE7C,var(--brass))}
+.lbtn:hover{background:linear-gradient(180deg,#EBD3A0,#D8B46E)}
+
+/* ---------- chips ---------- */
+.chip{transition:all .15s var(--mola)}
+.chip:hover:not(.on){background:var(--panel-3);border-color:var(--muted-2)}
+.chip.on{background:linear-gradient(180deg,#E0BE7C,var(--brass));color:#17181A;
+  border-color:transparent;font-weight:600}
+.chip.on.fin{background:linear-gradient(180deg,#E28578,var(--danger));color:#17181A}
+
+/* ---------- fita de parcelas ---------- */
+.parc.pago{background:linear-gradient(160deg,rgba(127,168,107,.22),rgba(127,168,107,.1))}
+.parc.atraso{background:linear-gradient(160deg,rgba(214,106,92,.26),rgba(214,106,92,.12))}
+.parc:hover{filter:brightness(1.12)}
+
+/* ---------- barras que crescem ---------- */
+.pbar span,.ent3feito,.ent3foi,.rfill{
+  background-image:linear-gradient(180deg,rgba(255,255,255,.12),transparent)}
+
+/* ---------- selos ---------- */
+.selo{transition:all .14s var(--mola)}
+.arow:hover .selo.s-ok{background:rgba(127,168,107,.16)}
+
+/* ---------- aba ativa ---------- */
+.aba.on{background:linear-gradient(180deg,var(--panel-3),var(--panel-2));
+  box-shadow:0 1px 2px rgba(0,0,0,.2)}
+
+/* ---------- estados de acesso ---------- */
+.acesso.ruim{background:linear-gradient(120deg,var(--danger-bg),rgba(214,106,92,.04))}
+.acesso.atencao{background:linear-gradient(120deg,var(--warn-bg),rgba(217,164,65,.03))}
+.menc.critico{background:linear-gradient(120deg,var(--danger-bg),transparent 70%)}
+.menc.atencao{background:linear-gradient(120deg,var(--warn-bg),transparent 70%)}
+
+/* ---------- movimento desligado quando pedido ---------- */
+@media(prefers-reduced-motion:reduce){
+  .tprow:not(.tphead)::before,.pcard::before,.acard::after{transition:none}
+}
+
+@media print{
+  body::after{display:none}
+  .tabprog,.acard,.pcard,.fichacx,.bt,.chip,.parc,.kpibar{
+    background:#fff !important;box-shadow:none !important}
+  .logo{-webkit-text-fill-color:#7a6220}
+}
 </style>
 </head>
 <body>
@@ -896,13 +1267,24 @@ button,select,input,a.wa,a.ig{transition:background var(--rapido),border-color v
 
   <div id="alerta" class="alerta hidden"></div>
   <div class="layout">
-    <div class="filtrobar">
+    <div class="acoesbar" id="acoesbar"></div>
+    <button class="abrefiltro" onclick="alternarFiltros()">
+      <svg viewBox="0 0 24 24"><path d="M3 5h18M6 12h12M10 19h4"/></svg>
+      <span id="rotfiltro">Filtros</span>
+      <i id="contafiltro"></i>
+    </button>
+    <div class="filtrobar" id="filtrobar">
       <select id="fprog" onchange="render()"></select>
       <select id="fturma" onchange="render()" class="hidden"></select>
       <select id="fnicho" onchange="render()"></select>
       <div class="fgrupo"><span>Ciclo</span><div class="chips" id="fciclo"></div></div>
       <div class="fgrupo"><span>Financeiro</span><div class="chips" id="ffin"></div></div>
       <div class="fgrupo"><span>Acesso</span><div class="chips" id="facesso"></div></div>
+      <div class="fgrupo"><span>Falta</span><div class="chips" id="ffalta"></div></div>
+      <div class="fgrupo"><span>Ordem</span><div class="chips" id="fordem">
+        <button class="chip on" data-o="urgencia" onclick="setOrdem('urgencia')">Urgência</button>
+        <button class="chip" data-o="nome" onclick="setOrdem('nome')">Nome</button>
+      </div></div>
       <button class="limpafiltro" onclick="limparFiltros()">Limpar</button>
       <span class="contagem" id="lcount"></span>
     </div>
@@ -1412,6 +1794,13 @@ const FINS   = ['Todos','Em dia','Atrasado','Quitado','Cortesia','Sem registro']
 const ACESSOS_F = ['Todos','Sem acesso','Usando sem contrato','Renovação próxima'];
 let fAcesso = 'Todos';
 
+/* Filtros de completude: o que falta na ficha de cada um. */
+const FALTAS = ['Todos','Sem foto','Sem contrato','Sem diagnóstico','Sem Instagram','Sem CPF'];
+let fFalta = 'Todos';
+
+/* Atalho de trabalho: cada um responde "o que eu faço agora". */
+let fAcao = '';
+
 /* Quem confere a senha e decide o papel e o Apps Script. Nenhuma senha
    existe neste arquivo: a equipe recebe um JSON sem coluna de valor e
    com o CPF ja mascarado — nao ha o que inspecionar no navegador. */
@@ -1685,6 +2074,8 @@ function iniciar(){
     '<option value="">Todas as especialidades</option>' + nichos.map(n=>`<option>${n}</option>`).join('');
   document.getElementById('fciclo').innerHTML = CICLOS.map(s=>
     `<button class="chip ${s===fCiclo?'on':''}" onclick="setCiclo('${s}')">${s}</button>`).join('');
+  document.getElementById('ffalta').innerHTML = FALTAS.map(s=>
+    `<button class="chip ${s===fFalta?'on fin':''}" onclick="setFalta('${s}')">${s}</button>`).join('');
   document.getElementById('facesso').innerHTML = ACESSOS_F.map(s=>
     `<button class="chip ${s===fAcesso?'on fin':''}" onclick="setAcesso('${s}')">${s}</button>`).join('');
   document.getElementById('ffin').innerHTML = FINS.map(s=>
@@ -1708,7 +2099,7 @@ function limparFiltros(){
   document.getElementById('fprog').value = '';
   document.getElementById('fnicho').value = '';
   document.getElementById('fturma').value = '';
-  fCiclo = 'Todos'; fFin = 'Todos'; fAcesso = 'Todos';
+  fCiclo = 'Todos'; fFin = 'Todos'; fAcesso = 'Todos'; fFalta = 'Todos'; fAcao = '';
   iniciar();
 }
 
@@ -1726,6 +2117,77 @@ function setFin(s){
   });
   render();
 }
+/* No celular os filtros ficam recolhidos: eles ocupavam metade da
+   tela antes do primeiro aluno aparecer. No computador continuam
+   sempre visiveis, onde ha espaco de sobra. */
+let filtrosAbertos = false;
+function alternarFiltros(){
+  filtrosAbertos = !filtrosAbertos;
+  document.getElementById('filtrobar').classList.toggle('aberto', filtrosAbertos);
+  document.getElementById('rotfiltro').textContent = filtrosAbertos ? 'Fechar filtros' : 'Filtros';
+}
+
+/* Quantos filtros estao ligados: sem isso, filtro esquecido some da
+   vista quando a barra esta recolhida. */
+function contarFiltrosLigados(){
+  let n = 0;
+  if(document.getElementById('fprog').value) n++;
+  if(document.getElementById('fturma').value) n++;
+  if(document.getElementById('fnicho').value) n++;
+  if(fCiclo !== 'Todos') n++;
+  if(fFin !== 'Todos') n++;
+  if(fAcesso !== 'Todos') n++;
+  if(fFalta !== 'Todos') n++;
+  if(fAcao) n++;
+  return n;
+}
+
+function setFalta(s){
+  fFalta = s;
+  document.querySelectorAll('#ffalta .chip').forEach(c=>{
+    const on = c.textContent === s;
+    c.classList.toggle('on', on);
+    c.classList.toggle('fin', on && s !== 'Todos');
+  });
+  render();
+}
+
+/* Os atalhos da barra de acao sao exclusivos entre si: clicar em
+   "renovar" limpa os outros. Combinar dois quase nunca e o que
+   alguem quer, e a combinacao fica disponivel nos filtros de baixo. */
+function setAcao(a){
+  fAcao = (fAcao === a) ? '' : a;
+  if(fAcao){ fCiclo = 'Todos'; fFin = 'Todos'; fAcesso = 'Todos'; fFalta = 'Todos'; }
+  iniciar();
+}
+
+function montarBarraAcoes(){
+  const c = contarSituacoes();
+  const cards = [
+    { k:'vencido', n:c.vencido, rot:'vencidos',   sub:'fora do ciclo',     cor:'danger' },
+    { k:'d30',     n:c.d30,     rot:'em 30 dias', sub:'ligar esta semana', cor:'danger' },
+    { k:'d60',     n:c.d60,     rot:'em 60 dias', sub:'agendar conversa',  cor:'warn' },
+    { k:'d90',     n:c.d90,     rot:'em 90 dias', sub:'começar a preparar',cor:'warn' },
+    { k:'d120',    n:c.d120,    rot:'em 120 dias',sub:'no radar',          cor:'cool' },
+    { k:'atraso',            n:c.atraso,            rot:'em atraso',    sub:'parcela vencida',   cor:'danger' },
+    { k:'semAcesso',         n:c.semAcesso,         rot:'sem acesso',   sub:'pagou e não entra', cor:'danger' },
+    { k:'usandoSemContrato', n:c.usandoSemContrato, rot:'sem contrato', sub:'usando de graça',   cor:'danger' }
+  ].filter(x => x.n > 0);
+
+  const el = document.getElementById('acoesbar');
+  if(!cards.length){
+    el.innerHTML = `<div class="semacao">Nenhuma pendência: ${c.ativos} alunos ativos, todos em dia.</div>`;
+    return;
+  }
+  el.innerHTML = cards.map(x => `
+    <button class="acard ${x.cor} ${fAcao===x.k?'on':''}" onclick="setAcao('${x.k}')">
+      <b>${x.n}</b>
+      <span>${x.rot}</span>
+      <i>${x.sub}</i>
+    </button>`).join('') +
+    (fAcao ? `<button class="alimpa" onclick="setAcao('')">ver todos</button>` : '');
+}
+
 function setAcesso(s){
   fAcesso = s;
   document.querySelectorAll('#facesso .chip').forEach(c=>{
@@ -1738,6 +2200,70 @@ function setAcesso(s){
 
 function limpar(){ document.getElementById('q').value=''; sel=null; verAba('turmas'); render(); }
 function fechar(){ sel=null; render(); }
+
+/* Conta quantos alunos caem em cada situacao. E o numero que a barra
+   mostra: sem ele, o filtro obriga a clicar para descobrir se ha
+   alguem la dentro. */
+let ordenar = 'urgencia';
+
+/* Menor prazo entre os contratos vivos: e por ele que a pessoa
+   aparece antes ou depois na lista. */
+function menorPrazo(p){
+  const vivas = p.matriculas.filter(m => !m.cancelado && !m.semData);
+  if(!vivas.length) return 99999;
+  return Math.min(...vivas.map(m => m.restam));
+}
+
+function urgenciaDe(p){
+  let u = 0;
+  if(p.fin === 'Atrasado') u = Math.max(u, 3);
+  if((p.acessos||[]).some(x => x.estado === 'VIGENTE SEM ACESSO')) u = Math.max(u, 4);
+  const r = menorPrazo(p);
+  const fx = faixaDeRenovacao(r === 99999 ? null : r);
+  if(fx) u = Math.max(u, fx.urgencia);
+  return u;
+}
+
+function setOrdem(o){
+  ordenar = o;
+  document.querySelectorAll('#fordem .chip').forEach(c =>
+    c.classList.toggle('on', c.dataset.o === o));
+  render();
+}
+
+function contarSituacoes(){
+  const c = { renovar:0, vencido:0, atraso:0, semAcesso:0, usandoSemContrato:0,
+              semFoto:0, semContrato:0, semDiag:0, semInsta:0, semCPF:0,
+              ativos:0, quitado:0, emDia:0, total:0,
+              d30:0, d60:0, d90:0, d120:0 };
+  DADOS.forEach(p => {
+    const vivas = p.matriculas.filter(m => !m.cancelado);
+    if(!vivas.length) return;
+    c.total++;
+    if(vivas.some(m => m.ciclo === 'Vence em breve')) c.renovar++;
+    /* Cada aluno conta uma vez, na faixa mais apertada dele. */
+    const r = menorPrazo(p);
+    if(r !== 99999 && r >= 0){
+      if(r <= 30) c.d30++;
+      else if(r <= 60) c.d60++;
+      else if(r <= 90) c.d90++;
+      else if(r <= 120) c.d120++;
+    }
+    if(vivas.some(m => m.ciclo === 'Vencido')) c.vencido++;
+    if(vivas.some(m => m.ciclo === 'Ativo')) c.ativos++;
+    if(p.fin === 'Atrasado') c.atraso++;
+    if(p.fin === 'Quitado') c.quitado++;
+    if(p.fin === 'Em dia') c.emDia++;
+    if((p.acessos||[]).some(x => x.estado === 'VIGENTE SEM ACESSO')) c.semAcesso++;
+    if((p.acessos||[]).some(x => x.estado === 'VENCIDO COM ACESSO')) c.usandoSemContrato++;
+    if(!p.foto) c.semFoto++;
+    if(!p.contratos || !p.contratos.length) c.semContrato++;
+    if(!p.diag || !p.diag.feito) c.semDiag++;
+    if(!p.insta) c.semInsta++;
+    if(!p.cpfReal) c.semCPF++;
+  });
+  return c;
+}
 
 function filtrados(){
   const q=document.getElementById('q').value.trim().toLowerCase();
@@ -1755,6 +2281,28 @@ function filtrados(){
        mostrava p.fin (o financeiro real, das planilhas de evento).
        Marcar "Atrasado" trazia gente Em dia. Agora e o mesmo campo. */
     if(fFin !== 'Todos' && p.fin !== fFin) return false;
+    if(fFalta !== 'Todos'){
+      if(fFalta === 'Sem foto' && p.foto) return false;
+      if(fFalta === 'Sem contrato' && p.contratos && p.contratos.length) return false;
+      if(fFalta === 'Sem diagnóstico' && p.diag && p.diag.feito) return false;
+      if(fFalta === 'Sem Instagram' && p.insta) return false;
+      if(fFalta === 'Sem CPF' && p.cpfReal) return false;
+    }
+    if(fAcao){
+      const vivas2 = p.matriculas.filter(m => !m.cancelado);
+      if(!vivas2.length) return false;
+      if(fAcao === 'renovar' && !vivas2.some(m => m.ciclo === 'Vence em breve')) return false;
+      if(fAcao.charAt(0) === 'd'){
+        const lim = parseInt(fAcao.substring(1), 10);
+        const menor = lim === 30 ? 0 : (lim === 60 ? 31 : (lim === 90 ? 61 : 91));
+        const r2 = menorPrazo(p);
+        if(r2 === 99999 || r2 < menor || r2 > lim) return false;
+      }
+      if(fAcao === 'vencido' && !vivas2.some(m => m.ciclo === 'Vencido')) return false;
+      if(fAcao === 'atraso' && p.fin !== 'Atrasado') return false;
+      if(fAcao === 'semAcesso' && !(p.acessos||[]).some(x => x.estado === 'VIGENTE SEM ACESSO')) return false;
+      if(fAcao === 'usandoSemContrato' && !(p.acessos||[]).some(x => x.estado === 'VENCIDO COM ACESSO')) return false;
+    }
     if(fAcesso !== 'Todos'){
       const ac = p.acessos || [];
       if(fAcesso === 'Sem acesso' && !ac.some(x => x.estado === 'VIGENTE SEM ACESSO')) return false;
@@ -1766,8 +2314,25 @@ function filtrados(){
 }
 
 function render(){
+  montarBarraAcoes();
   atualizarTurmas();
-  const lista = filtrados();
+  const nf = contarFiltrosLigados();
+  const cf = document.getElementById('contafiltro');
+  if(cf){ cf.textContent = nf ? nf : ''; cf.classList.toggle('tem', nf > 0); }
+  let lista = filtrados();
+
+  /* Quem vence antes aparece antes. Ordem alfabetica so ajuda quem
+     ja sabe o nome de quem procura — e nao e o caso de quem abre a
+     lista para saber com quem falar hoje. */
+  if(ordenar === 'urgencia'){
+    lista = lista.slice().sort((a,b) => {
+      const ua = urgenciaDe(a), ub = urgenciaDe(b);
+      if(ua !== ub) return ub - ua;
+      const ra = menorPrazo(a), rb = menorPrazo(b);
+      if(ra !== rb) return ra - rb;
+      return a.nome.localeCompare(b.nome,'pt-BR');
+    });
+  }
   const prog = document.getElementById('fprog').value;
   document.getElementById('lcount').textContent =
     lista.length + (lista.length === 1 ? ' aluno' : ' alunos');
@@ -1782,7 +2347,7 @@ function render(){
   document.getElementById('rows').innerHTML = `
     <div class="arow ahead">
       <span>Aluno</span><span>Programa · turma</span><span>Ciclo</span>
-      <span>Renova</span><span>Financeiro</span><span>Acesso</span><span>Contato</span>
+      <span>Renova</span><span>Financeiro</span><span>Ficha</span><span>Contato</span>
     </div>
     ${lista.map((p, i) => {
       /* Quando ha um programa filtrado, mostra a matricula dele;
@@ -1803,17 +2368,25 @@ function render(){
           ${m ? `${m.programa}<i>${m.turma || 'sem turma'}${outros > 0 ? ` · +${outros}` : ''}</i>` : '<i>—</i>'}
         </span>
         <span class="acel">${m ? `<span class="badge b-${m.tom}">${m.ciclo}</span>` : ''}</span>
-        <span class="acel mono cinza">${m && !m.semData ? br(m.renovD) : '—'}</span>
-        <span class="acel">${p.fin && p.fin !== '—' ? `<span class="badge b-${p.finTom}">${p.fin}</span>` : '<span class="cinza">—</span>'}</span>
         <span class="acel">${(() => {
+          if(!m || m.semData) return '<span class="cinza">—</span>';
+          if(m.cancelado) return '<span class="cinza">—</span>';
+          const fx = faixaDeRenovacao(m.restam);
+          if(!fx) return `<span class="cinza mono">${br(m.renovD)}</span>`;
+          return `<span class="prazo p-${fx.cor}" title="Renova em ${br(m.renovD)}">
+            <b>${textoPrazo(m.restam)}</b>
+          </span>`;
+        })()}</span>
+        <span class="acel">${p.fin && p.fin !== '—' ? `<span class="badge b-${p.finTom}">${p.fin}</span>` : '<span class="cinza">—</span>'}</span>
+        <span class="acel selos">${(() => {
           const ac = p.acessos || [];
-          if(ac.some(x => x.estado === 'VIGENTE SEM ACESSO')) return '<span class="pino t-danger" title="Contrato em dia, sem acesso">sem acesso</span>';
-          if(ac.some(x => x.estado === 'VENCIDO COM ACESSO')) return '<span class="pino t-danger" title="Vencido e ainda com acesso">sem contrato</span>';
-          if(ac.some(x => x.temAcesso)) return '<span class="pino t-ok">ok</span>';
-          if(ac.length) return '<span class="pino t-muted">encerrado</span>';
-          return p.foraDoGrupo && p.foraDoGrupo.length
-            ? '<span class="pino t-warn">fora do grupo</span>'
-            : (p.nosGrupos && p.nosGrupos.length ? '<span class="pino t-ok">no grupo</span>' : '<span class="cinza">—</span>');
+          const out = [];
+          if(ac.some(x => x.estado === 'VIGENTE SEM ACESSO')) out.push('<i class="selo s-ruim" title="Contrato em dia mas sem acesso">sem acesso</i>');
+          else if(ac.some(x => x.estado === 'VENCIDO COM ACESSO')) out.push('<i class="selo s-ruim" title="Vencido e ainda com acesso">usando</i>');
+          out.push(p.foto ? '<i class="selo s-ok" title="Tem foto">foto</i>' : '<i class="selo s-off" title="Sem foto">foto</i>');
+          out.push((p.contratos && p.contratos.length) ? '<i class="selo s-ok" title="Contrato no Drive">contrato</i>' : '<i class="selo s-off" title="Contrato não localizado">contrato</i>');
+          out.push((p.diag && p.diag.feito) ? '<i class="selo s-ok" title="Diagnóstico preenchido">diag</i>' : '<i class="selo s-off" title="Diagnóstico pendente">diag</i>');
+          return out.join('');
         })()}</span>
         <span class="acel acontato" onclick="event.stopPropagation()">
           ${wa ? `<a href="${wa}" target="_blank" rel="noopener" title="WhatsApp" aria-label="WhatsApp">
@@ -1962,26 +2535,38 @@ function telaProgramas(){
 
     <div class="tabprog">
       <div class="tprow tphead">
-        <span>Programa</span><span>Turmas</span><span>Matrículas</span>
-        <span>Ativos</span><span>Vencidos</span><span>Atraso</span><span>Composição</span>
+        <span>Programa</span>
+        <span class="dir">Turmas</span>
+        <span class="dir">Matrículas</span>
+        <span class="dir">Ativos</span>
+        <span class="dir">Vencidos</span>
+        <span class="dir">Atraso</span>
+        <span>Composição</span>
       </div>
-      ${nomes.map(n => {
+      ${nomes.map((n, i) => {
         const P = progs[n], c = contar(P.alunos);
         const vivos = P.alunos.length - c.Cancelado;
+        /* Saude = ativos entre os contratos VIVOS. Contar cancelado no
+           divisor faria programa antigo parecer pior do que e; ignorar
+           o cancelado no numerador e o que mantem a conta honesta. */
         const saude = vivos ? Math.round(c.Ativo / vivos * 100) : 0;
         const partes = [['Ativo',c.Ativo,'ok'],['Vence em breve',c['Vence em breve'],'warn'],
-          ['Vencido',c.Vencido,'danger'],['Congelado',c.Congelado,'cool'],['Cancelado',c.Cancelado,'off']].filter(x=>x[1]);
+          ['Vencido',c.Vencido,'danger'],['Congelado',c.Congelado,'cool'],
+          ['Cancelado',c.Cancelado,'off']].filter(x=>x[1]);
+        const total = partes.reduce((a,x)=>a+x[1],0) || 1;
         return `
-        <button class="tprow" onclick="abrirPrograma('${n.replace(/'/g,"\\'")}')">
+        <button class="tprow" style="animation-delay:${i*40}ms" onclick="abrirPrograma('${n.replace(/'/g,"\\'")}')">
           <span class="tpnome">${n}</span>
-          <span class="mono cinza">${Object.keys(P.turmas).length}</span>
-          <span class="mono">${P.alunos.length}</span>
-          <span class="mono t-ok">${c.Ativo}</span>
-          <span class="mono ${c.Vencido?'t-danger':'cinza'}">${c.Vencido || '—'}</span>
-          <span class="mono ${c.atraso?'t-danger':'cinza'}">${c.atraso || '—'}</span>
-          <span class="tpbar">
-            ${partes.map(([k,v,cc]) => `<i style="flex:${v};background:${COR[cc]}" title="${k}: ${v}"></i>`).join('')}
-            <b class="tppct" style="color:${saude>=70?COR.ok:saude>=40?COR.warn:COR.danger}">${saude}%</b>
+          <span class="dir mono cinza">${Object.keys(P.turmas).length}</span>
+          <span class="dir mono">${P.alunos.length}</span>
+          <span class="dir mono t-ok">${c.Ativo}</span>
+          <span class="dir mono ${c.Vencido?'t-danger':'cinza'}">${c.Vencido || '—'}</span>
+          <span class="dir mono ${c.atraso?'t-danger':'cinza'}">${c.atraso || '—'}</span>
+          <span class="tpcomp">
+            <span class="tpbar">
+              ${partes.map(([k,v,cc]) => `<i style="width:${(v/total*100).toFixed(2)}%;background:${COR[cc]}" title="${k}: ${v}"></i>`).join('')}
+            </span>
+            <b class="tppct ${saude>=70?'t-ok':saude>=40?'t-warn':'t-danger'}">${saude}%</b>
           </span>
         </button>`;
       }).join('')}
@@ -2393,7 +2978,14 @@ function blocoResumo(p, st, dias){
         </div>
         <div class="enrfoot">
           <span>Na casa há <b>${m.meses} ${m.meses===1?'mês':'meses'}</b></span>
-          <span>${m.restam<0?`Venceu há <b>${Math.abs(m.restam)} dias</b>`:`Renova em <b>${m.restam} dias</b>`}</span>
+          ${(() => {
+            const fx = faixaDeRenovacao(m.restam);
+            if(!fx) return `<span>Renova em <b>${m.restam} dias</b></span>`;
+            return `<span class="prazogrande p-${fx.cor}">
+              ${m.restam < 0 ? 'Venceu há' : 'Renova em'} <b>${Math.abs(m.restam)} dias</b>
+              <i>${br(m.renovD)}</i>
+            </span>`;
+          })()}
         </div>`}
         ${m.titularNome?`<div class="vinc ${m.riscoTitular?'risco':''}">
           <span>2ª cadeira de <button class="vlink" onclick="abrir('${m.titularCpf}')">${m.titularNome}</button>${m.titularCiclo?` — titular: ${m.titularCiclo}`:''}</span>
@@ -2448,6 +3040,38 @@ function chaveMes(v){
   return isNaN(d2) ? null : d2.getFullYear() * 12 + d2.getMonth();
 }
 const MES_HOJE = HOJE.getFullYear() * 12 + HOJE.getMonth();
+
+/* ============================================================
+   RÉGUA DE RENOVAÇÃO
+   "Vence em breve" nao diz nada: 120 dias e conversa de cafe,
+   15 dias e ligacao hoje. Aqui o prazo aparece sempre em dias.
+   ============================================================ */
+const REGUA = [
+  { ate:   0, rot:'VENCIDO',      cor:'danger', urgencia:4 },
+  { ate:  30, rot:'30 DIAS',      cor:'danger', urgencia:3 },
+  { ate:  60, rot:'60 DIAS',      cor:'warn',   urgencia:2 },
+  { ate:  90, rot:'90 DIAS',      cor:'warn',   urgencia:1 },
+  { ate: 120, rot:'120 DIAS',     cor:'cool',   urgencia:0 }
+];
+
+function faixaDeRenovacao(restam){
+  if(restam == null) return null;
+  for(let i=0;i<REGUA.length;i++){
+    if(restam <= REGUA[i].ate) return {...REGUA[i], restam};
+  }
+  return null;
+}
+
+/* O texto que aparece na tela. Dias, nao rotulo vago. */
+function textoPrazo(restam){
+  if(restam == null) return '';
+  if(restam < 0) return `venceu há ${Math.abs(restam)} ${Math.abs(restam)===1?'dia':'dias'}`;
+  if(restam === 0) return 'vence hoje';
+  if(restam === 1) return 'vence amanhã';
+  if(restam <= 60) return `${restam} dias`;
+  const m = Math.round(restam/30);
+  return `${m} ${m===1?'mês':'meses'}`;
+}
 
 /* Monta a fita de parcelas: pago, em atraso e a vencer, em ordem. */
 function fitaParcelas(x){
