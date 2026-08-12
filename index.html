@@ -80,36 +80,8 @@ button,input,select{font-family:inherit;font-size:inherit}
    Uma unica definicao de colunas, herdada pelo cabecalho e pelas
    linhas. Antes eram duas listas parecidas mas nao iguais, e por
    isso os numeros caiam na coluna errada. */
-.tabprog{border:1px solid var(--line-soft);border-radius:10px;overflow:hidden;
-  margin-bottom:22px;background:var(--panel);
-  box-shadow:0 1px 3px rgba(0,0,0,.3),0 8px 24px -16px rgba(0,0,0,.6)}
-.tprow{display:grid;
-  grid-template-columns:minmax(150px,2.2fr) 76px 96px 82px 92px 78px minmax(150px,1.8fr);
-  gap:16px;align-items:center;padding:12px 18px;
-  border-bottom:1px solid var(--line-soft);
-  background:none;border-left:none;border-right:none;border-top:none;
-  color:inherit;text-align:left;font:inherit;cursor:pointer;position:relative;
-  transition:background .16s var(--mola)}
-.tprow:last-child{border-bottom:none}
-.tprow:not(.tphead)::before{content:'';position:absolute;left:0;top:0;bottom:0;width:2px;
-  background:var(--brass);transform:scaleY(0);transition:transform .2s var(--mola)}
-.tprow:not(.tphead):hover::before{transform:scaleY(1)}
-.tprow:not(.tphead):hover{background:linear-gradient(90deg,rgba(212,175,106,.06),transparent 60%)}
-.tprow.tphead{font-size:9.5px;letter-spacing:1.5px;text-transform:uppercase;
-  color:var(--muted-2);cursor:default;
-  background:linear-gradient(180deg,var(--panel-3),var(--panel-2));
-  padding-top:11px;padding-bottom:11px}
-.tprow .dir{text-align:right}
-.tpnome{font-size:13.5px;font-weight:500;white-space:nowrap;overflow:hidden;
-  text-overflow:ellipsis;transition:color .16s var(--mola)}
-.tprow:hover .tpnome{color:var(--brass)}
-.tpcomp{display:flex;align-items:center;gap:11px;min-width:0}
-.tpbar{display:flex;flex:1;height:7px;border-radius:4px;overflow:hidden;
-  background:var(--panel-3);min-width:60px}
-.tpbar i{display:block;height:100%;transition:filter .16s var(--mola)}
-.tprow:hover .tpbar i{filter:brightness(1.15)}
-.tppct{font-family:'Archivo',sans-serif;font-size:12.5px;font-weight:700;
-  line-height:1;flex-shrink:0;width:38px;text-align:right}
+/* (CSS da tabela de programas removido junto com ela) */
+
 
 .pvhead{display:flex;align-items:baseline;justify-content:space-between;gap:16px;flex-wrap:wrap;margin-bottom:20px}
 .pvhead h1{font-family:'Archivo',sans-serif;font-size:26px;font-weight:600;letter-spacing:-.5px}
@@ -214,8 +186,40 @@ button,input,select{font-family:inherit;font-size:inherit}
 /* ---------- BARRA DE AÇÃO ----------
    O que precisa de gente, com o numero na frente. Antes era preciso
    clicar em cada filtro para descobrir se havia alguem la dentro. */
-.acoesbar{display:flex;gap:9px;flex-wrap:wrap;align-items:stretch;
-  padding:13px 20px;border-bottom:1px solid var(--line-soft);background:var(--panel)}
+.acoesbar{display:flex;gap:26px;flex-wrap:wrap;align-items:flex-start;
+  padding:14px 20px;border-bottom:1px solid var(--line-soft);background:var(--panel)}
+
+/* Renovacao e Pendencias, separadas e nomeadas. Sem o titulo, cinco
+   numeros soltos nao diziam do que se tratava. */
+.secacao{display:flex;flex-direction:column;gap:8px}
+.secrot{display:flex;align-items:center;gap:8px;font-size:10.5px;
+  letter-spacing:1.6px;text-transform:uppercase;color:var(--muted-2)}
+.secrot svg{width:13px;height:13px;stroke:currentColor;fill:none;stroke-width:1.8;
+  stroke-linecap:round;stroke-linejoin:round}
+.secrot b{font-family:'Archivo',sans-serif;font-size:11px;font-weight:700;
+  color:var(--text-2);background:var(--panel-3);padding:1px 8px;border-radius:9px;letter-spacing:0}
+.seccards{display:flex;gap:9px;flex-wrap:wrap}
+
+/* Regua na home: as cinco faixas em sequencia, do vermelho ao azul. */
+.reguabox{display:grid;grid-template-columns:repeat(5,1fr);gap:9px;margin-bottom:22px}
+.reguacel{padding:16px 18px;border-radius:10px;border:1px solid var(--line-soft);
+  background:linear-gradient(160deg,var(--panel-2),var(--panel));
+  cursor:pointer;text-align:left;font:inherit;position:relative;overflow:hidden;
+  transition:transform .16s var(--mola),border-color .16s var(--mola),box-shadow .16s var(--mola)}
+.reguacel::before{content:'';position:absolute;left:0;right:0;top:0;height:2px}
+.reguacel.danger::before{background:var(--danger)}
+.reguacel.warn::before{background:var(--warn)}
+.reguacel.cool::before{background:var(--cool)}
+.reguacel b{display:block;font-family:'Archivo',sans-serif;font-size:28px;
+  font-weight:700;letter-spacing:-.8px;line-height:1}
+.reguacel.danger b{color:var(--danger)}
+.reguacel.warn b{color:var(--warn)}
+.reguacel.cool b{color:var(--cool)}
+.reguacel span{display:block;font-size:11.5px;color:var(--muted);margin-top:7px}
+.reguacel:hover{transform:translateY(-2px);border-color:var(--muted-2);
+  box-shadow:0 8px 22px -12px rgba(0,0,0,.7)}
+.reguacel.zero{opacity:.4}
+.reguacel.zero b{color:var(--muted-2)}
 .acard{display:flex;flex-direction:column;align-items:flex-start;gap:1px;
   padding:10px 15px;border-radius:9px;background:var(--panel-2);
   border:1px solid var(--line);cursor:pointer;text-align:left;font:inherit;
@@ -635,6 +639,9 @@ button,input,select{font-family:inherit;font-size:inherit}
 .ent3nums{display:flex;gap:14px;flex-wrap:wrap;margin-top:7px;font-size:11.5px;color:var(--muted)}
 .ent3nums b{color:var(--text);font-weight:600}
 .semcontrato{color:var(--warn)}
+.seminfo{margin:8px 0 2px;font-size:12px;color:var(--muted-2)}
+.antes{font-size:10.5px;letter-spacing:.5px;text-transform:uppercase;color:var(--muted-2);
+  border:1px solid var(--line);padding:1px 6px;border-radius:3px}
 .devendo{margin:9px 0 4px;padding:8px 12px;border-radius:var(--r);
   background:var(--warn-bg);border-left:2px solid var(--warn);
   font-size:12.5px;color:var(--text-2)}
@@ -794,7 +801,13 @@ button,input,select{font-family:inherit;font-size:inherit}
   .contagem{margin-left:0;width:100%}
 
   /* Barra de acao: rola de lado, cabe tudo. */
-  .acoesbar{padding:11px 14px;gap:8px;overflow-x:auto;flex-wrap:nowrap;
+  .reguabox{grid-template-columns:repeat(2,1fr);gap:7px}
+  .reguacel{padding:12px 14px}
+  .reguacel b{font-size:23px}
+  .secacao{width:100%}
+  .seccards{overflow-x:auto;flex-wrap:nowrap;scrollbar-width:none}
+  .seccards::-webkit-scrollbar{display:none}
+  .acoesbar{padding:11px 14px;gap:14px;overflow-x:visible;flex-wrap:wrap;
     scrollbar-width:none;-webkit-overflow-scrolling:touch}
   .acoesbar::-webkit-scrollbar{display:none}
   .acard{flex-shrink:0;padding:9px 13px;min-width:112px}
@@ -835,7 +848,6 @@ button,input,select{font-family:inherit;font-size:inherit}
   .searchbox{order:4;max-width:none;flex:1 1 100%}
   .turmasview{padding:16px 14px 50px;height:auto}
   .pgrid{grid-template-columns:1fr}
-  .tabprog{display:none}
   .herotitulo{font-size:32px;letter-spacing:-1px}
   .heroeyebrow{font-size:10px;letter-spacing:2.4px}
   .herosub{font-size:13px}
@@ -1221,7 +1233,7 @@ body::after{content:'';position:fixed;inset:0;pointer-events:none;z-index:0;
 
 @media print{
   body::after{display:none}
-  .tabprog,.acard,.pcard,.fichacx,.bt,.chip,.parc,.kpibar{
+  .acard,.pcard,.fichacx,.bt,.chip,.parc,.kpibar{
     background:#fff !important;box-shadow:none !important}
   .logo{-webkit-text-fill-color:#7a6220}
 }
@@ -1547,7 +1559,12 @@ function calcular(m){
                proxima: desteAluno.filter(s => s.dataD > HOJE).sort((x,y)=>x.dataD-y.dataD)[0] || null,
                ultima: lista[0] ? lista[0].dataD : null };
     }
-    const regs = EVENTOS.filter(c => c.tipo==='entrega' && c.cpf===m.cpf && c.programa===m.programa && c.entrega===e.nome)
+    /* So conta o que aconteceu depois que a pessoa entrou. Encontro
+       de marco nao e do aluno que entrou em agosto — nem como
+       presenca, nem como falta. */
+    const regs = EVENTOS.filter(c => c.tipo==='entrega' && c.cpf===m.cpf &&
+                         c.programa===m.programa && c.entrega===e.nome &&
+                         (!c.data || m.semData || c.data >= m.entrada))
                          .sort((x,y) => x.data < y.data ? 1 : -1);
     const pct = Math.min(100, Math.round(regs.length/e.esperado*100));
     return { nome:e.nome, esperado:e.esperado, realizado:e.realizado,
@@ -1557,23 +1574,19 @@ function calcular(m){
   /* O selo do programa compara participacao com o que foi REALIZADO.
      Cobrar do aluno presenca em encontro que a GH nao fez seria
      transferir para ele uma falha nossa. */
-  const entTotal = entregas.reduce((s,e) => {
-    const real = (e.realizado != null && e.realizado !== '') ? e.realizado : e.esperado;
-    return s + real;
-  }, 0);
-  const entFeito = entregas.reduce((s,e) => {
-    const real = (e.realizado != null && e.realizado !== '') ? e.realizado : e.esperado;
-    return s + Math.min(e.feito, real);
-  }, 0);
-  /* O que ficou devendo: prometido menos realizado, somado. */
-  const entDevendo = entregas.reduce((s,e) => {
-    const real = (e.realizado != null && e.realizado !== '') ? e.realizado : e.esperado;
-    return s + Math.max(0, e.esperado - real);
-  }, 0);
+  /* So entra na conta a entrega cujo realizado foi informado. Somar
+     o prometido no lugar dava "0 de 51" para quem talvez nao devesse
+     nada — o numero existia, mas nao significava nada. */
+  const comReal = entregas.filter(e =>
+    e.realizado != null && e.realizado !== '' && !isNaN(e.realizado));
+  const entTotal = comReal.reduce((s,e) => s + Number(e.realizado), 0);
+  const entFeito = comReal.reduce((s,e) => s + Math.min(e.feito, Number(e.realizado)), 0);
+  const entDevendo = comReal.reduce((s,e) => s + Math.max(0, e.esperado - Number(e.realizado)), 0);
+  const entSemInfo = entregas.length - comReal.length;
 
   return {...m, entradaD:entrada, renovD:renov, restam, decorrido, ciclo, tom,
           meses, pagas, parcelas, atrasadas, proxima, contratado, pago, aberto, atrasado, fin, ftom,
-          entregas, entTotal, entFeito, entDevendo, cond};
+          entregas, entTotal, entFeito, entDevendo, entSemInfo, cond};
 }
 
 const ORDEM = { danger:0, warn:1, ok:2, cool:3, off:4 };
@@ -1620,7 +1633,12 @@ function montarDados(){
   const acessos = ACESSOS.filter(x => x.mat === (p.matriculaFixa || ''));
   const mencoes = MENCOES_R.filter(x => x.mat === (p.matriculaFixa || ''))
                            .sort((a,b) => String(b.data).localeCompare(String(a.data)));
+  /* Evento anterior a entrada aparece marcado: e informacao util
+     (ele foi ao Monsterday antes de virar aluno), mas nao conta
+     como entrega do contrato. */
+  const entradaMin = ms.filter(m => !m.semData).map(m => m.entrada).sort()[0] || '';
   const eventos = PRESENCAS_EVT.filter(x => x.mat === (p.matriculaFixa || ''))
+                               .map(x => ({...x, antesDeEntrar: !!(entradaMin && x.data && x.data < entradaMin)}))
                                .sort((a,b) => String(b.data).localeCompare(String(a.data)));
   const diagnosticos = historico.filter(e => e.tipo === 'diagnostico');
   const fotos        = historico.filter(e => e.tipo === 'foto');
@@ -2163,29 +2181,54 @@ function setAcao(a){
 
 function montarBarraAcoes(){
   const c = contarSituacoes();
-  const cards = [
-    { k:'vencido', n:c.vencido, rot:'vencidos',   sub:'fora do ciclo',     cor:'danger' },
-    { k:'d30',     n:c.d30,     rot:'em 30 dias', sub:'ligar esta semana', cor:'danger' },
-    { k:'d60',     n:c.d60,     rot:'em 60 dias', sub:'agendar conversa',  cor:'warn' },
-    { k:'d90',     n:c.d90,     rot:'em 90 dias', sub:'começar a preparar',cor:'warn' },
-    { k:'d120',    n:c.d120,    rot:'em 120 dias',sub:'no radar',          cor:'cool' },
+  /* Duas secoes: renovacao e o resto. Antes tudo vinha numa fileira
+     so, e "111 em atraso" ao lado de "13 em 30 dias" misturava
+     financeiro com ciclo — sao conversas diferentes com o aluno. */
+  const renov = [
+    { k:'vencido', n:c.vencido, rot:'já venceram', sub:'fora do ciclo',      cor:'danger' },
+    { k:'d30',     n:c.d30,     rot:'em 30 dias',  sub:'ligar esta semana',  cor:'danger' },
+    { k:'d60',     n:c.d60,     rot:'em 60 dias',  sub:'agendar conversa',   cor:'warn' },
+    { k:'d90',     n:c.d90,     rot:'em 90 dias',  sub:'começar a preparar', cor:'warn' },
+    { k:'d120',    n:c.d120,    rot:'em 120 dias', sub:'no radar',           cor:'cool' }
+  ].filter(x => x.n > 0);
+
+  const outros = [
     { k:'atraso',            n:c.atraso,            rot:'em atraso',    sub:'parcela vencida',   cor:'danger' },
     { k:'semAcesso',         n:c.semAcesso,         rot:'sem acesso',   sub:'pagou e não entra', cor:'danger' },
     { k:'usandoSemContrato', n:c.usandoSemContrato, rot:'sem contrato', sub:'usando de graça',   cor:'danger' }
   ].filter(x => x.n > 0);
 
   const el = document.getElementById('acoesbar');
-  if(!cards.length){
+  if(!renov.length && !outros.length){
     el.innerHTML = `<div class="semacao">Nenhuma pendência: ${c.ativos} alunos ativos, todos em dia.</div>`;
     return;
   }
-  el.innerHTML = cards.map(x => `
+
+  const card = x => `
     <button class="acard ${x.cor} ${fAcao===x.k?'on':''}" onclick="setAcao('${x.k}')">
-      <b>${x.n}</b>
-      <span>${x.rot}</span>
-      <i>${x.sub}</i>
-    </button>`).join('') +
-    (fAcao ? `<button class="alimpa" onclick="setAcao('')">ver todos</button>` : '');
+      <b>${x.n}</b><span>${x.rot}</span><i>${x.sub}</i>
+    </button>`;
+
+  const totalRenov = renov.reduce((a,x)=>a+x.n,0);
+
+  el.innerHTML = `
+    ${renov.length ? `<section class="secacao">
+      <div class="secrot">
+        <svg viewBox="0 0 24 24"><path d="M21 12a9 9 0 1 1-2.6-6.4"/><path d="M21 3v6h-6"/></svg>
+        <span>Renovação</span>
+        <b>${totalRenov}</b>
+      </div>
+      <div class="seccards">${renov.map(card).join('')}</div>
+    </section>` : ''}
+    ${outros.length ? `<section class="secacao">
+      <div class="secrot">
+        <svg viewBox="0 0 24 24"><path d="M12 9v4M12 17h.01M10.3 3.9 1.8 18a2 2 0 0 0 1.7 3h17a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0z"/></svg>
+        <span>Pendências</span>
+        <b>${outros.reduce((a,x)=>a+x.n,0)}</b>
+      </div>
+      <div class="seccards">${outros.map(card).join('')}</div>
+    </section>` : ''}
+    ${fAcao ? `<button class="alimpa" onclick="setAcao('')">ver todos</button>` : ''}`;
 }
 
 function setAcesso(s){
@@ -2528,48 +2571,34 @@ function telaProgramas(){
       <button onclick="verAtrasados()">ver lista</button>
     </div>` : ''}
 
+    ${(() => {
+      const c2 = contarSituacoes();
+      const faixas = [
+        ['já venceram', c2.vencido, 'danger'],
+        ['30 dias',     c2.d30,     'danger'],
+        ['60 dias',     c2.d60,     'warn'],
+        ['90 dias',     c2.d90,     'warn'],
+        ['120 dias',    c2.d120,    'cool']
+      ];
+      const tot = faixas.reduce((a,x)=>a+x[1],0);
+      if(!tot) return '';
+      return `
+      <div class="secao">
+        <h2>Renovação</h2>
+        <span>${tot} contratos na régua</span>
+      </div>
+      <div class="reguabox">
+        ${faixas.map(([rot,n,cor]) => `
+          <button class="reguacel ${cor} ${n?'':'zero'}" onclick="irParaRenovacao('${rot}')">
+            <b>${n}</b>
+            <span>${rot}</span>
+          </button>`).join('')}
+      </div>`;
+    })()}
+
     <div class="secao">
       <h2>Programas</h2>
       <span>${nomes.length} programas</span>
-    </div>
-
-    <div class="tabprog">
-      <div class="tprow tphead">
-        <span>Programa</span>
-        <span class="dir">Turmas</span>
-        <span class="dir">Matrículas</span>
-        <span class="dir">Ativos</span>
-        <span class="dir">Vencidos</span>
-        <span class="dir">Atraso</span>
-        <span>Composição</span>
-      </div>
-      ${nomes.map((n, i) => {
-        const P = progs[n], c = contar(P.alunos);
-        const vivos = P.alunos.length - c.Cancelado;
-        /* Saude = ativos entre os contratos VIVOS. Contar cancelado no
-           divisor faria programa antigo parecer pior do que e; ignorar
-           o cancelado no numerador e o que mantem a conta honesta. */
-        const saude = vivos ? Math.round(c.Ativo / vivos * 100) : 0;
-        const partes = [['Ativo',c.Ativo,'ok'],['Vence em breve',c['Vence em breve'],'warn'],
-          ['Vencido',c.Vencido,'danger'],['Congelado',c.Congelado,'cool'],
-          ['Cancelado',c.Cancelado,'off']].filter(x=>x[1]);
-        const total = partes.reduce((a,x)=>a+x[1],0) || 1;
-        return `
-        <button class="tprow" style="animation-delay:${i*40}ms" onclick="abrirPrograma('${n.replace(/'/g,"\\'")}')">
-          <span class="tpnome">${n}</span>
-          <span class="dir mono cinza">${Object.keys(P.turmas).length}</span>
-          <span class="dir mono">${P.alunos.length}</span>
-          <span class="dir mono t-ok">${c.Ativo}</span>
-          <span class="dir mono ${c.Vencido?'t-danger':'cinza'}">${c.Vencido || '—'}</span>
-          <span class="dir mono ${c.atraso?'t-danger':'cinza'}">${c.atraso || '—'}</span>
-          <span class="tpcomp">
-            <span class="tpbar">
-              ${partes.map(([k,v,cc]) => `<i style="width:${(v/total*100).toFixed(2)}%;background:${COR[cc]}" title="${k}: ${v}"></i>`).join('')}
-            </span>
-            <b class="tppct ${saude>=70?'t-ok':saude>=40?'t-warn':'t-danger'}">${saude}%</b>
-          </span>
-        </button>`;
-      }).join('')}
     </div>
 
     <div class="pgrid">
@@ -2603,6 +2632,17 @@ function telaProgramas(){
         </button>`;
       }).join('')}
     </div>`;
+}
+
+/* Da regua da home direto para a lista filtrada. */
+function irParaRenovacao(rot){
+  const mapa = { 'já venceram':'vencido', '30 dias':'d30', '60 dias':'d60',
+                 '90 dias':'d90', '120 dias':'d120' };
+  document.getElementById('fprog').value = '';
+  document.getElementById('q').value = '';
+  sel = null;
+  verAba('alunos');
+  setAcao(mapa[rot] || '');
 }
 
 /* Atalho da home para a lista de quem esta devendo. */
@@ -2952,6 +2992,7 @@ function blocoResumo(p, st, dias){
               ${e.local ? `<span>${e.local}</span>` : ''}
               ${e.tipo ? `<span class="evttipo">${e.tipo}</span>` : ''}
               ${e.origem ? `<span class="t-muted">${e.origem}</span>` : ''}
+              ${e.antesDeEntrar ? `<span class="antes">antes de entrar</span>` : ''}
             </div>
           </div>
         </div>`).join('')}
@@ -3180,36 +3221,46 @@ function blocoEntregas(p){
     <div class="fin">
       <div class="fintop">
         <span class="finprog">${m.programa}</span>
-        <span class="badge b-${m.entFeito>=m.entTotal?'ok':m.entFeito/m.entTotal>=0.6?'warn':'danger'}">${m.entFeito} de ${m.entTotal}</span>
+        ${m.entTotal > 0
+          ? `<span class="badge b-${m.entFeito>=m.entTotal?'ok':m.entFeito/m.entTotal>=0.6?'warn':'danger'}">${m.entFeito} de ${m.entTotal}</span>`
+          : `<span class="badge b-off">sem registro</span>`}
       </div>
+      ${m.entSemInfo ? `<div class="seminfo">${m.entSemInfo} ${m.entSemInfo===1?'entrega sem':'entregas sem'} informação de quantas foram realizadas</div>` : ''}
       ${m.entDevendo > 0 ? `<div class="devendo">
         <b>${m.entDevendo}</b> ${m.entDevendo===1?'entrega prometida ainda não foi realizada':'entregas prometidas ainda não foram realizadas'} pela GH
       </div>` : ''}
       ${m.entregas.map(e => {
         const prometido = e.esperado || 0;
-        /* Sem realizado informado, assume-se que tudo foi entregue.
-           Melhor que fingir que faltou. */
-        const realizado = (e.realizado != null && e.realizado !== '') ? e.realizado : prometido;
+        /* Realizado so aparece quando ALGUEM informou. Antes eu
+           preenchia com o prometido, o que inventava entrega que
+           talvez nem tenha acontecido — e fazia o aluno parecer
+           faltoso em encontro que ninguem fez. */
+        const temReal = (e.realizado != null && e.realizado !== '' && !isNaN(e.realizado));
+        const realizado = temReal ? Number(e.realizado) : null;
         const foi = e.feito || 0;
-        const pctEntrega = prometido ? Math.min(100, Math.round(realizado / prometido * 100)) : 0;
-        const pctPresenca = realizado ? Math.min(100, Math.round(foi / realizado * 100)) : 0;
-        const devendo = prometido - realizado;
+        const devendo = temReal ? prometido - realizado : 0;
+        const pctEntrega = (temReal && prometido) ? Math.min(100, Math.round(realizado/prometido*100)) : 0;
+        const pctPresenca = (temReal && realizado) ? Math.min(100, Math.round(foi/realizado*100)) : 0;
         return `
         <div class="ent3">
           <div class="ent3topo">
             <span class="ent3nome">${e.nome}</span>
             ${devendo > 0 ? `<span class="ent3falta">faltam ${devendo}</span>` : ''}
           </div>
+          ${temReal ? `
           <div class="ent3barra">
             <div class="ent3bg">
               <div class="ent3feito" style="width:${pctEntrega}%"></div>
               <div class="ent3foi" style="width:${prometido ? Math.min(100, Math.round(foi/prometido*100)) : 0}%"></div>
             </div>
-          </div>
+          </div>` : ''}
           <div class="ent3nums">
-            <span><b>${prometido}</b> prometido${prometido===1?'':'s'}</span>
-            <span class="${devendo>0?'t-warn':'t-ok'}"><b>${realizado}</b> realizado${realizado===1?'':'s'}</span>
-            <span class="t-cool"><b>${foi}</b> participou${realizado?` · ${pctPresenca}%`:''}</span>
+            <span><b>${prometido}</b> ${prometido===1?'previsto':'previstos'} no contrato</span>
+            ${temReal
+              ? `<span class="${devendo>0?'t-warn':'t-ok'}"><b>${realizado}</b> realizado${realizado===1?'':'s'}</span>
+                 <span class="t-cool"><b>${foi}</b> participou${realizado?` · ${pctPresenca}%`:''}</span>`
+              : `<span class="t-muted">realizado não informado</span>
+                 ${foi ? `<span class="t-cool"><b>${foi}</b> presença${foi===1?'':'s'} registrada${foi===1?'':'s'}</span>` : ''}`}
             ${e.ultima ? `<span class="t-muted mono">última ${br(e.ultima)}</span>` : ''}
           </div>
         </div>`;
