@@ -526,6 +526,46 @@ button,input,select{font-family:inherit;font-size:inherit}
 .pt.futuro{background:var(--panel-3);border-color:var(--line)}
 .t-cool{color:var(--cool)}
 
+/* Entrega em tres camadas: a barra clara e o que a GH entregou,
+   a escura por cima e o que o aluno participou. */
+/* Mencoes: o recorte do resumo, com a classificacao por cor.
+   O trecho aparece inteiro de proposito — a classificacao por
+   palavra-chave erra, e quem le decide. */
+.mencoes{display:flex;flex-direction:column;gap:8px;margin-bottom:18px}
+.menc{border:1px solid var(--line-soft);border-left:2px solid var(--muted-2);
+  border-radius:0 var(--r) var(--r) 0;padding:11px 14px;background:var(--panel-2)}
+.menc.critico{border-left-color:var(--danger);background:var(--danger-bg)}
+.menc.atencao{border-left-color:var(--warn);background:var(--warn-bg)}
+.menc.bom{border-left-color:var(--ok)}
+.menctopo{display:flex;justify-content:space-between;align-items:baseline;gap:12px}
+.menctipo{font-size:10px;letter-spacing:1.3px;text-transform:uppercase;font-weight:600;color:var(--muted)}
+.menc.critico .menctipo{color:var(--danger)}
+.menc.atencao .menctipo{color:var(--warn)}
+.menc.bom .menctipo{color:var(--ok)}
+.mencdata{font-size:11px;color:var(--muted-2)}
+.menctrecho{font-size:13px;color:var(--text-2);margin-top:7px;line-height:1.6}
+.mencfonte{display:inline-block;margin-top:7px;font-size:11px;color:var(--muted-2);
+  text-decoration:none;border-bottom:1px dotted currentColor}
+.mencfonte:hover{color:var(--brass)}
+.mencmais{font-size:12px;color:var(--muted-2);padding:4px 2px}
+
+.ent3{padding:11px 0;border-bottom:1px solid var(--line-soft)}
+.ent3:last-child{border-bottom:none}
+.ent3topo{display:flex;justify-content:space-between;align-items:baseline;gap:12px}
+.ent3nome{font-size:13.5px;color:var(--text)}
+.ent3falta{font-size:10.5px;letter-spacing:.6px;text-transform:uppercase;font-weight:600;color:var(--warn)}
+.ent3barra{margin-top:8px}
+.ent3bg{position:relative;height:8px;border-radius:4px;background:var(--panel-3);overflow:hidden}
+.ent3feito{position:absolute;left:0;top:0;bottom:0;background:rgba(127,168,107,.4);border-radius:4px}
+.ent3foi{position:absolute;left:0;top:0;bottom:0;background:var(--cool);border-radius:4px}
+.ent3nums{display:flex;gap:14px;flex-wrap:wrap;margin-top:7px;font-size:11.5px;color:var(--muted)}
+.ent3nums b{color:var(--text);font-weight:600}
+.semcontrato{color:var(--warn)}
+.devendo{margin:9px 0 4px;padding:8px 12px;border-radius:var(--r);
+  background:var(--warn-bg);border-left:2px solid var(--warn);
+  font-size:12.5px;color:var(--text-2)}
+.devendo b{color:var(--warn)}
+
 .acessos{display:flex;flex-direction:column;gap:8px;margin-bottom:16px}
 .acesso{border:1px solid var(--line-soft);border-left:2px solid var(--muted-2);
   border-radius:0 var(--r) var(--r) 0;padding:11px 14px;background:var(--panel-2)}
@@ -617,6 +657,15 @@ button,input,select{font-family:inherit;font-size:inherit}
   .enr,.fin,.grid,.cell,.ses,.dtabela,.minigrid,.diagbox{
     background:#FFF !important;break-inside:avoid;page-break-inside:avoid}
   .enr,.fin,.contrato{border:1px solid #E4E4DF;margin-bottom:8px;padding:10px 12px}
+  .menc{background:#fff !important;border-color:#e8e8e4 !important}
+  .menc.critico{background:#FBEBEA !important;border-left-color:#A32017 !important}
+  .menc.atencao{background:#FBF6EA !important;border-left-color:#8A5E06 !important}
+  .menctrecho{color:#333} .mencdata,.mencfonte{color:#777}
+  .ent3{border-bottom-color:#e8e8e4}
+  .ent3bg{background:#eee}
+  .ent3feito{background:#c5dbb8}
+  .ent3foi{background:#1F4E79}
+  .ent3nums{color:#666} .ent3nums b{color:#111}
   .evts::before{background:#ddd}
   .evtponto{background:#7a6220 !important;box-shadow:0 0 0 3px #fff}
   .evtnome{color:#111} .evtmeta{color:#666}
@@ -913,6 +962,7 @@ let DIAGNOSTICOS = [];
 let CONTRATOS = [];
 let ACESSOS = [];
 let PRESENCAS_EVT = [];
+let MENCOES_R = [];
 const SESSOES = [];
 const PRESENCAS = [];
 
@@ -1106,6 +1156,7 @@ function calcular(m){
       const ausente  = lista.filter(s => s.presenca==='ausente').length;
       const semReg   = lista.filter(s => s.presenca==='sem registro').length;
       return { nome:e.nome, porSessao:true, esperado:e.esperado,
+               realizado: e.realizado,
                realizadas: realizadas.length, presente, ausente, semReg,
                feito: presente,
                pct: realizadas.length ? Math.round(presente/realizadas.length*100) : 0,
@@ -1117,15 +1168,30 @@ function calcular(m){
     const regs = EVENTOS.filter(c => c.tipo==='entrega' && c.cpf===m.cpf && c.programa===m.programa && c.entrega===e.nome)
                          .sort((x,y) => x.data < y.data ? 1 : -1);
     const pct = Math.min(100, Math.round(regs.length/e.esperado*100));
-    return { nome:e.nome, esperado:e.esperado, feito:regs.length, pct,
+    return { nome:e.nome, esperado:e.esperado, realizado:e.realizado,
+             feito:regs.length, pct,
              ultima: regs[0] ? d(regs[0].data) : null };
   });
-  const entTotal = entregas.reduce((s,e)=>s+e.esperado,0);
-  const entFeito = entregas.reduce((s,e)=>s+Math.min(e.feito,e.esperado),0);
+  /* O selo do programa compara participacao com o que foi REALIZADO.
+     Cobrar do aluno presenca em encontro que a GH nao fez seria
+     transferir para ele uma falha nossa. */
+  const entTotal = entregas.reduce((s,e) => {
+    const real = (e.realizado != null && e.realizado !== '') ? e.realizado : e.esperado;
+    return s + real;
+  }, 0);
+  const entFeito = entregas.reduce((s,e) => {
+    const real = (e.realizado != null && e.realizado !== '') ? e.realizado : e.esperado;
+    return s + Math.min(e.feito, real);
+  }, 0);
+  /* O que ficou devendo: prometido menos realizado, somado. */
+  const entDevendo = entregas.reduce((s,e) => {
+    const real = (e.realizado != null && e.realizado !== '') ? e.realizado : e.esperado;
+    return s + Math.max(0, e.esperado - real);
+  }, 0);
 
   return {...m, entradaD:entrada, renovD:renov, restam, decorrido, ciclo, tom,
           meses, pagas, parcelas, atrasadas, proxima, contratado, pago, aberto, atrasado, fin, ftom,
-          entregas, entTotal, entFeito, cond};
+          entregas, entTotal, entFeito, entDevendo, cond};
 }
 
 const ORDEM = { danger:0, warn:1, ok:2, cool:3, off:4 };
@@ -1170,6 +1236,8 @@ function montarDados(){
   const diag = DIAGNOSTICOS.find(x => x.mat === (p.matriculaFixa || ''));
   const contratos = CONTRATOS.filter(x => x.mat === (p.matriculaFixa || ''));
   const acessos = ACESSOS.filter(x => x.mat === (p.matriculaFixa || ''));
+  const mencoes = MENCOES_R.filter(x => x.mat === (p.matriculaFixa || ''))
+                           .sort((a,b) => String(b.data).localeCompare(String(a.data)));
   const eventos = PRESENCAS_EVT.filter(x => x.mat === (p.matriculaFixa || ''))
                                .sort((a,b) => String(b.data).localeCompare(String(a.data)));
   const diagnosticos = historico.filter(e => e.tipo === 'diagnostico');
@@ -1204,7 +1272,7 @@ function montarDados(){
 
   return {...p, matricula: p.matriculaFixa || matriculaDeCPF(p.cpfReal), matriculas:ms, tom: ms[0]?ms[0].tom:'off',
           totais, fin, finTom, historico, diagnosticos, fotos, financas,
-          nosGrupos, foraDoGrupo, diag, contratos, acessos, eventos};
+          nosGrupos, foraDoGrupo, diag, contratos, acessos, eventos, mencoes};
   });
 
 /* Duas pessoas com o mesmo miolo de CPF geram a mesma matrícula.
@@ -1460,12 +1528,40 @@ function carregar(j){
   }));
 
   /* Catalogo: quantas vezes cada entrega e esperada no ciclo. */
+  /* Tres numeros por entrega, nao dois:
+       prometido — o que o contrato diz
+       realizado — o que a GH de fato entregou
+       participou — quantas o aluno foi
+     Prometer 12 e realizar 7 e falha nossa; realizar 7 e o aluno ir a 4
+     e escolha dele. Misturar os dois esconde as duas coisas. */
   ENTREGAS = {};
+  const vistoCat = {};
   (j.catalogo || []).forEach(c => {
     const p = txt(c.PROGRAMA); if(!p) return;
+    const nome = txt(c.ENTREGA); if(!nome) return;
+    const k = p + '§' + nome.toUpperCase();
+    if(vistoCat[k]) return;
+    vistoCat[k] = true;
     if(!ENTREGAS[p]) ENTREGAS[p] = [];
-    ENTREGAS[p].push({ nome: txt(c.ENTREGA), esperado: num(c.QTD_NO_TEXTO) || 1 });
+    ENTREGAS[p].push({
+      nome: nome,
+      esperado: num(c.QTD_PROMETIDA) || num(c.QTD_NO_TEXTO) || 1,
+      realizado: num(c.REALIZADO)
+    });
   });
+
+  /* O que foi dito sobre o aluno nos resumos de mentoria. O time
+     escreve um resumo geral; o script separa por pessoa. */
+  MENCOES_R = (j.mencoes || []).filter(x => txt(x.MATRICULA)).map(x => ({
+    mat: txt(x.MATRICULA),
+    resumo: txt(x.RESUMO),
+    data: txt(x.DATA),
+    programa: txt(x.PROGRAMA),
+    tipo: txt(x.TIPO),
+    nivel: txt(x.NIVEL),
+    trecho: txt(x.TRECHO),
+    link: txt(x.LINK)
+  }));
 
   /* Presenca em evento presencial: Monsterday, MedMasterPlan,
      Scale or Die e afins. Vira a linha do tempo do aluno. */
@@ -2143,6 +2239,7 @@ function desenharFicha(p){
             </div>
             <div class="statuslinha">
               <span class="badge b-${st.tom}">${st.rot}</span>
+              ${(!p.contratos || !p.contratos.length) ? `<span class="badge b-warn" title="Nenhum arquivo de contrato encontrado no Drive para este aluno">sem contrato</span>` : ''}
               ${p.foraDoGrupo.length
                 ? `<span class="badge b-warn" title="Falta em: ${p.foraDoGrupo.join(', ')}">fora do grupo</span>`
                 : (p.nosGrupos.length ? `<span class="badge b-ok">no grupo</span>` : '')}
@@ -2242,6 +2339,21 @@ function blocoResumo(p, st, dias){
         : (p.diag.arquivo ? `<span class="diagarq">${p.diag.arquivo}</span>` : '')}
     </div>` : ''}
 
+    ${(p.mencoes && p.mencoes.length) ? `
+    <div class="sech">Nas mentorias <i>${p.mencoes.length}</i></div>
+    <div class="mencoes">
+      ${p.mencoes.slice(0, 8).map(m => `
+        <div class="menc ${m.nivel}">
+          <div class="menctopo">
+            <span class="menctipo">${m.tipo}</span>
+            <span class="mencdata mono">${(() => { const d2 = d(m.data); return dOk(d2) ? br(d2) : (m.data || ''); })()}</span>
+          </div>
+          <div class="menctrecho">${m.trecho}</div>
+          <a class="mencfonte" href="${m.link}" target="_blank" rel="noopener">${m.resumo}</a>
+        </div>`).join('')}
+      ${p.mencoes.length > 8 ? `<div class="mencmais">e mais ${p.mencoes.length - 8} menções</div>` : ''}
+    </div>` : ''}
+
     ${(p.eventos && p.eventos.length) ? `
     <div class="sech">Presença em eventos <i>${p.eventos.length}</i></div>
     <div class="evts">
@@ -2315,8 +2427,10 @@ function blocoDados(p, wa){
         'sem registro')}
       ${linha('Contrato', p.contratos && p.contratos.length
         ? p.contratos.map(c => `<a class="telink" href="${c.link}" target="_blank" rel="noopener">${c.arquivo}</a><i style="font-style:normal;color:var(--muted-2);font-size:11px"> · ${c.data}${c.pasta ? ' · ' + c.pasta : ''}</i>`).join('<br>')
-        : '', 'não encontrado no Drive')}
-      ${linha('Foto', p.foto ? 'no Drive' : `<a class="telink" href="${linkFoto(p.matricula)}" target="_blank" rel="noopener">enviar foto</a>${p.insta?` · <a class="telink" href="https://www.google.com/search?tbm=isch&q=${encodeURIComponent('@'+instaUser(p.insta))}" target="_blank" rel="noopener">buscar no Google</a>`:''}`)}
+        : `<span class="semcontrato">contrato não localizado na pasta do Drive</span>`)}
+      ${linha('Foto', p.foto
+        ? `<a class="telink" href="https://drive.google.com/file/d/${p.foto}/view" target="_blank" rel="noopener">abrir no Drive</a>`
+        : `<a class="telink" href="${linkFoto(p.matricula)}" target="_blank" rel="noopener">enviar foto</a>${p.insta?` · <a class="telink" href="https://www.google.com/search?tbm=isch&q=${encodeURIComponent('@'+instaUser(p.insta))}" target="_blank" rel="noopener">buscar no Google</a>`:''}`)}
     </div>`;
 }
 
@@ -2444,19 +2558,38 @@ function blocoEntregas(p){
         <span class="finprog">${m.programa}</span>
         <span class="badge b-${m.entFeito>=m.entTotal?'ok':m.entFeito/m.entTotal>=0.6?'warn':'danger'}">${m.entFeito} de ${m.entTotal}</span>
       </div>
-      ${m.entregas.map(e => e.porSessao ? `
-        <div class="ses">
-          <div class="sestopo">
-            <span class="sesnome">${e.nome}</span>
-            <span class="sesnums"><span>Realizadas <b>${e.realizadas} de ${e.esperado}</b></span></span>
+      ${m.entDevendo > 0 ? `<div class="devendo">
+        <b>${m.entDevendo}</b> ${m.entDevendo===1?'entrega prometida ainda não foi realizada':'entregas prometidas ainda não foram realizadas'} pela GH
+      </div>` : ''}
+      ${m.entregas.map(e => {
+        const prometido = e.esperado || 0;
+        /* Sem realizado informado, assume-se que tudo foi entregue.
+           Melhor que fingir que faltou. */
+        const realizado = (e.realizado != null && e.realizado !== '') ? e.realizado : prometido;
+        const foi = e.feito || 0;
+        const pctEntrega = prometido ? Math.min(100, Math.round(realizado / prometido * 100)) : 0;
+        const pctPresenca = realizado ? Math.min(100, Math.round(foi / realizado * 100)) : 0;
+        const devendo = prometido - realizado;
+        return `
+        <div class="ent3">
+          <div class="ent3topo">
+            <span class="ent3nome">${e.nome}</span>
+            ${devendo > 0 ? `<span class="ent3falta">faltam ${devendo}</span>` : ''}
           </div>
-        </div>` : `
-        <div class="ent">
-          <div class="entnome">${e.nome}</div>
-          <div class="entbar"><div style="width:${e.pct}%;background:${e.pct>=100?'var(--ok)':e.pct>=60?'var(--warn)':'var(--danger)'}"></div></div>
-          <div class="entnum mono">${e.feito}/${e.esperado}</div>
-          <div class="entdata mono">${e.ultima?br(e.ultima):'—'}</div>
-        </div>`).join('')}
+          <div class="ent3barra">
+            <div class="ent3bg">
+              <div class="ent3feito" style="width:${pctEntrega}%"></div>
+              <div class="ent3foi" style="width:${prometido ? Math.min(100, Math.round(foi/prometido*100)) : 0}%"></div>
+            </div>
+          </div>
+          <div class="ent3nums">
+            <span><b>${prometido}</b> prometido${prometido===1?'':'s'}</span>
+            <span class="${devendo>0?'t-warn':'t-ok'}"><b>${realizado}</b> realizado${realizado===1?'':'s'}</span>
+            <span class="t-cool"><b>${foi}</b> participou${realizado?` · ${pctPresenca}%`:''}</span>
+            ${e.ultima ? `<span class="t-muted mono">última ${br(e.ultima)}</span>` : ''}
+          </div>
+        </div>`;
+      }).join('')}
     </div>`).join('');
 }
 
